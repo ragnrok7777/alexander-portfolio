@@ -526,18 +526,6 @@ html[data-theme="light"] .nav-list {
   transform: scale(0.96);
 }
 
-.nav-num {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--accent);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
-}
-
-.nav-link:hover .nav-num,
-.nav-link.is-active .nav-num {
-  transform: translateX(-1px) scale(1.1);
-}
-
 .anime-icon-btn {
   transition:
     border-color 0.2s ease,
@@ -624,12 +612,6 @@ html[data-theme="light"] .nav-list {
   color: var(--text);
   font-weight: 700;
   font-size: 1rem;
-}
-
-.drawer-link span {
-  font-family: var(--font-mono);
-  color: var(--accent);
-  font-size: 0.82rem;
 }
 
 .drawer-tip {
