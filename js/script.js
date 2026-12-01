@@ -557,14 +557,12 @@
       const darkRgb = {
         crimson: "255, 117, 143",
         phantom: "56, 189, 248",
-        sage: "52, 211, 153",
-        astral: "251, 191, 36"
+        sage: "52, 211, 153"
       }[charId] || "255, 117, 143";
       const lightRgb = {
         crimson: "225, 29, 72",
         phantom: "2, 132, 199",
-        sage: "5, 150, 105",
-        astral: "217, 119, 6"
+        sage: "5, 150, 105"
       }[charId] || "225, 29, 72";
 
       ctx.save();
@@ -1109,14 +1107,6 @@
         role: "Motion & UI Sage",
         speaker: "ALEXANDER // TANJIRO",
         quote: '"Obsessed with silky-smooth 60fps UI choreography, minimal architecture, and clean Python-to-JavaScript craftsmanship from database to browser."'
-      },
-      astral: {
-        name: "Golden Astral",
-        seal: "光",
-        code: "ID // AG-ASTRAL",
-        role: "Creative Technologist",
-        speaker: "ALEXANDER // GOLDEN ASTRAL",
-        quote: '"Blending storytelling, generative Web Audio soundscapes, and serverless cloud infrastructure to craft digital worlds that feel unmistakably alive."'
       }
     };
 

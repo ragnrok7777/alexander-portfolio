@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v15" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v16" />
   <script>
     (function () {
       try {
@@ -21,7 +21,7 @@
           document.documentElement.setAttribute("data-theme", savedTheme);
         }
         var savedChar = localStorage.getItem("anime-character");
-        if (savedChar) {
+        if (savedChar === "crimson" || savedChar === "phantom" || savedChar === "sage") {
           document.documentElement.setAttribute("data-character", savedChar);
         }
       } catch (e) {}
@@ -750,20 +750,6 @@
             <h3 class="character-name">Tanjiro</h3>
             <span class="character-class">MOTION &amp; UI CRAFTSMAN // 風</span>
           </button>
-
-          <button type="button" class="character-card" data-character-choice="astral" style="--char-color: #f59e0b;">
-            <div class="character-card-top">
-              <span class="character-crest" aria-hidden="true">光</span>
-              <span class="character-state-pill">SELECT</span>
-            </div>
-            <h3 class="character-name">Golden Astral</h3>
-            <span class="character-class">CREATIVE TECHNOLOGIST // 光</span>
-            <p class="character-summary">Blends Web Audio soundscapes, serverless cloud deployments, and bold experimental experiences.</p>
-            <div class="character-traits">
-              <span class="tag-chip">Web Audio</span>
-              <span class="tag-chip">Vercel Cloud</span>
-            </div>
-          </button>
         </div>
       </div>
     </div>
@@ -793,6 +779,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v15"></script>
+  <script src="js/script.js?v=anime-v16"></script>
 </body>
 </html>

@@ -1914,21 +1914,6 @@ html[data-theme="light"][data-character="sage"] {
   --border-strong: rgba(5, 150, 105, 0.45);
 }
 
-html[data-character="astral"] {
-  --accent: #f59e0b;
-  --accent-soft: rgba(245, 158, 11, 0.14);
-  --accent-2: #fb7185;
-  --accent-2-soft: rgba(251, 113, 133, 0.14);
-  --border-strong: rgba(245, 158, 11, 0.48);
-}
-
-html[data-theme="light"][data-character="astral"] {
-  --accent: #d97706;
-  --accent-soft: rgba(217, 119, 6, 0.12);
-  --accent-2: #e11d48;
-  --border-strong: rgba(217, 119, 6, 0.45);
-}
-
 html[data-character="phantom"] .anime-art-stage {
   filter: hue-rotate(175deg) saturate(1.1);
 }
@@ -1937,12 +1922,8 @@ html[data-character="sage"] .anime-art-stage {
   filter: hue-rotate(125deg) saturate(1.05);
 }
 
-html[data-character="astral"] .anime-art-stage {
-  filter: hue-rotate(28deg) saturate(1.15);
-}
-
 .character-modal-card {
-  width: min(100%, 740px);
+  width: min(100%, 920px);
   opacity: 1 !important;
 }
 
@@ -1971,9 +1952,9 @@ html[data-character="astral"] .anime-art-stage {
   gap: 14px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .character-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
