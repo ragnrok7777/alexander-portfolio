@@ -27,10 +27,11 @@
         masterGain = audioCtx.createGain();
         masterGain.gain.setValueAtTime(currentVol, audioCtx.currentTime);
         masterGain.connect(audioCtx.destination);
+        audioCtx.addEventListener("statechange", updateBGMUI);
       }
     }
     if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
+      audioCtx.resume().catch(() => {});
     }
   }
 
@@ -280,7 +281,7 @@
     const STEP_LEN = 0.108; // ~138 BPM 16th-note arcade groove
 
     function step() {
-      if (!bgmPlaying || !audioCtx || !masterGain || document.hidden) return;
+      if (!bgmPlaying || !audioCtx || !masterGain || document.hidden || audioCtx.state !== "running") return;
       const idx = scoreIndex;
       scoreIndex = (scoreIndex + 1) % LEAD_SEQ.length;
 
@@ -362,8 +363,17 @@
   function updateBGMUI() {
     const icon = document.getElementById("bgm-btn-icon");
     const label = document.getElementById("bgm-btn-label");
-    if (icon) icon.textContent = bgmPlaying ? "⏹" : "▶";
-    if (label) label.textContent = bgmPlaying ? "BGM: ON" : "BGM: OFF";
+    const isAudible = bgmPlaying && audioCtx && audioCtx.state === "running";
+    if (icon) icon.textContent = isAudible ? "⏹" : "▶";
+    if (label) {
+      if (isAudible) {
+        label.textContent = "BGM: ON";
+      } else if (bgmPlaying) {
+        label.textContent = "BGM: TAP TO PLAY";
+      } else {
+        label.textContent = "BGM: OFF";
+      }
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -397,18 +407,35 @@
       bgmUserPaused = localStorage.getItem("rpg-bgm") === "off";
     } catch (e) {}
 
-    function autoStartAudioOnGesture(e) {
-      window.removeEventListener("pointerdown", autoStartAudioOnGesture);
-      window.removeEventListener("keydown", autoStartAudioOnGesture);
+    // Attempt immediate autoplay on visit; if browser suspends audio, unlock on first gesture
+    if (!bgmUserPaused) {
+      startChiptuneBGM();
+    }
+
+    let justUnlockedAudio = false;
+
+    function unlockAudioOnGesture(e) {
+      const wasSuspended = !audioCtx || audioCtx.state === "suspended";
       initAudioContext();
-      if (e?.target?.closest?.("#bgm-play-btn, #sfx-toggle")) return;
       if (!bgmUserPaused && !bgmPlaying) {
         startChiptuneBGM();
       }
+      if (wasSuspended && e?.target?.closest?.("#bgm-play-btn")) {
+        justUnlockedAudio = true;
+        window.setTimeout(() => { justUnlockedAudio = false; }, 200);
+      }
+      if (audioCtx && audioCtx.state === "running") {
+        window.removeEventListener("pointerdown", unlockAudioOnGesture);
+        window.removeEventListener("keydown", unlockAudioOnGesture);
+        window.removeEventListener("touchstart", unlockAudioOnGesture);
+        window.removeEventListener("click", unlockAudioOnGesture);
+      }
     }
 
-    window.addEventListener("pointerdown", autoStartAudioOnGesture, { passive: true });
-    window.addEventListener("keydown", autoStartAudioOnGesture, { passive: true });
+    window.addEventListener("pointerdown", unlockAudioOnGesture, { passive: true });
+    window.addEventListener("keydown", unlockAudioOnGesture, { passive: true });
+    window.addEventListener("touchstart", unlockAudioOnGesture, { passive: true });
+    window.addEventListener("click", unlockAudioOnGesture, { passive: true });
 
     if (sfxBtn && sfxText) {
       sfxBtn.addEventListener("click", () => {
@@ -422,6 +449,15 @@
     if (bgmBtn) {
       bgmBtn.addEventListener("click", () => {
         playBeep(650, 0.04);
+        if (justUnlockedAudio || (bgmPlaying && audioCtx && audioCtx.state === "suspended")) {
+          justUnlockedAudio = false;
+          bgmUserPaused = false;
+          try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
+          initAudioContext();
+          updateBGMUI();
+          showToast("8-Bit BGM Playing");
+          return;
+        }
         if (bgmPlaying) {
           bgmUserPaused = true;
           try { localStorage.setItem("rpg-bgm", "off"); } catch (e) {}
