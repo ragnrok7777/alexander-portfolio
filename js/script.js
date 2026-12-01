@@ -507,6 +507,10 @@
       time += 1;
 
       const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
 
       // 1. Draw Clouds
       clouds.forEach((cl) => {

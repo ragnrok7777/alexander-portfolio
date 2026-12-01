@@ -167,6 +167,10 @@ a, button, input, textarea, select, [role="button"], .pixel-btn, .quest-screen-f
   opacity: 0.75;
 }
 
+html[data-theme="light"] .rpg-canvas {
+  display: none;
+}
+
 /* --------------------------------------------------------------------------
    5. Pixel Box & UI Containers
    -------------------------------------------------------------------------- */
