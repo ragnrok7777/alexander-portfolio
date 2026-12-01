@@ -924,6 +924,13 @@
         const active = navList.querySelector(".nav-link.is-active");
         moveSliderTo(active);
       });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          const active = navList.querySelector(".nav-link.is-active");
+          moveSliderTo(active);
+        });
+      }
     }
 
     // Track active section smoothly while scrolling
