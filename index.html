@@ -12,13 +12,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v5" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v6" />
   <script>
     (function () {
       try {
         var savedTheme = localStorage.getItem("rpg-theme");
         if (savedTheme === "light" || savedTheme === "dark") {
           document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedChar = localStorage.getItem("anime-character");
+        if (savedChar) {
+          document.documentElement.setAttribute("data-character", savedChar);
         }
       } catch (e) {}
     })();
@@ -42,7 +46,7 @@
     <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a href="#hero" class="brand-lockup" aria-label="Home">
-        <span class="brand-seal" aria-hidden="true">印</span>
+        <span class="brand-seal" id="brand-seal" aria-hidden="true">印</span>
         <div class="brand-meta">
           <span class="brand-title">ALEXANDER</span>
           <span class="brand-sub">FULL-STACK // 開発者</span>
@@ -61,6 +65,10 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="anime-icon-btn character-select-trigger" id="hud-character-btn" title="Choose Your Character">
+          <span class="btn-text">⚔ Character</span>
+        </button>
+
         <button type="button" class="anime-icon-btn" id="sfx-toggle" title="Toggle Anime UI Sound Effects">
           <span class="btn-text" id="sfx-toggle-text">SFX: ON</span>
         </button>
@@ -112,7 +120,7 @@
 
           <!-- Visual Novel / Dialogue Quote Strip -->
           <div class="vn-quote-strip dialogue-box">
-            <span class="vn-speaker">ALEXANDER GEORGE</span>
+            <span class="vn-speaker" id="vn-speaker">ALEXANDER GEORGE</span>
             <p class="vn-text" id="typewriter-text">
               "I'm an IMCA student building clean full-stack web apps, intelligent bots, and expressive digital interfaces with Python, Flask, and modern JavaScript."
             </p>
@@ -123,6 +131,10 @@
               <span class="btn-bg"></span>
               <span class="btn-label">Explore Works ↗</span>
             </a>
+            <button type="button" class="anime-btn anime-btn-ghost character-select-trigger" id="character-open-btn">
+              <span class="btn-bg"></span>
+              <span class="btn-label">Choose Your Character</span>
+            </button>
             <button type="button" class="anime-btn anime-btn-ghost" id="resume-open-btn">
               <span class="btn-bg"></span>
               <span class="btn-label">Character Dossier (CV)</span>
@@ -138,7 +150,7 @@
         <aside class="hero-visual-card">
           <div class="anime-frame-card">
             <div class="frame-top-bar">
-              <span class="frame-code">ID // AG-021</span>
+              <span class="frame-code" id="hero-frame-code">ID // AG-CRIMSON</span>
               <span class="frame-status live-pulse">● OPEN TO COLLAB</span>
             </div>
 
@@ -195,7 +207,7 @@
             <div class="frame-spec-grid">
               <div class="spec-cell">
                 <span class="spec-label">ROLE</span>
-                <span class="spec-val">IMCA &amp; Full-Stack</span>
+                <span class="spec-val" id="hero-role-spec">IMCA &amp; Full-Stack</span>
               </div>
               <div class="spec-cell">
                 <span class="spec-label">BASE</span>
@@ -687,6 +699,81 @@
     </div>
   </div>
 
+  <!-- =====================================================================
+       CHOOSE YOUR CHARACTER MODAL
+       ===================================================================== -->
+  <div class="anime-modal-backdrop" id="character-modal" aria-hidden="true" role="dialog" aria-labelledby="character-modal-title">
+    <div class="anime-panel anime-modal-card character-modal-card">
+      <div class="panel-mini-head">
+        <span class="mini-head-title" id="character-modal-title">⚔ SELECT PERSONA // CHOOSE YOUR CHARACTER</span>
+        <button type="button" class="modal-close-btn" id="character-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body-pad">
+        <p class="character-intro-text">
+          Choose which persona of Alexander leads this portfolio. Switching character transforms the anime aura, Torii scene tint, seal emblem, and opening quote.
+        </p>
+
+        <div class="character-grid" id="character-grid">
+          <button type="button" class="character-card is-selected" data-character-choice="crimson" style="--char-color: #ff4d6d;">
+            <div class="character-card-top">
+              <span class="character-crest" aria-hidden="true">印</span>
+              <span class="character-state-pill">ACTIVE FORM</span>
+            </div>
+            <h3 class="character-name">Crimson Blade</h3>
+            <span class="character-class">FULL-STACK ARCHITECT // 火</span>
+            <p class="character-summary">Balanced end-to-end builder across Python APIs, clean CSS interfaces, and fast web products.</p>
+            <div class="character-traits">
+              <span class="tag-chip">Python &amp; Flask</span>
+              <span class="tag-chip">Full-Stack</span>
+            </div>
+          </button>
+
+          <button type="button" class="character-card" data-character-choice="phantom" style="--char-color: #06b6d4;">
+            <div class="character-card-top">
+              <span class="character-crest" aria-hidden="true">電</span>
+              <span class="character-state-pill">SELECT</span>
+            </div>
+            <h3 class="character-name">Cyber Phantom</h3>
+            <span class="character-class">AI &amp; BOT OPERATOR // 電</span>
+            <p class="character-summary">High-speed automation specialist crafting Telegram bots, OAuth pipelines, and live telemetry.</p>
+            <div class="character-traits">
+              <span class="tag-chip">AI Bots</span>
+              <span class="tag-chip">Telemetry API</span>
+            </div>
+          </button>
+
+          <button type="button" class="character-card" data-character-choice="sage" style="--char-color: #10b981;">
+            <div class="character-card-top">
+              <span class="character-crest" aria-hidden="true">風</span>
+              <span class="character-state-pill">SELECT</span>
+            </div>
+            <h3 class="character-name">Jade Sage</h3>
+            <span class="character-class">MOTION &amp; UI CRAFTSMAN // 風</span>
+            <p class="character-summary">Focused on expressive 60fps UI motion, fluid visual novel storytelling, and responsive precision.</p>
+            <div class="character-traits">
+              <span class="tag-chip">Anime Motion</span>
+              <span class="tag-chip">ES6+ &amp; CSS</span>
+            </div>
+          </button>
+
+          <button type="button" class="character-card" data-character-choice="astral" style="--char-color: #f59e0b;">
+            <div class="character-card-top">
+              <span class="character-crest" aria-hidden="true">光</span>
+              <span class="character-state-pill">SELECT</span>
+            </div>
+            <h3 class="character-name">Golden Astral</h3>
+            <span class="character-class">CREATIVE TECHNOLOGIST // 光</span>
+            <p class="character-summary">Blends Web Audio soundscapes, serverless cloud deployments, and bold experimental experiences.</p>
+            <div class="character-traits">
+              <span class="tag-chip">Web Audio</span>
+              <span class="tag-chip">Vercel Cloud</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="anime-toast" id="rpg-toast" role="status" aria-live="polite">
     <span id="toast-message">System Ready</span>
@@ -711,6 +798,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v3"></script>
+  <script src="js/script.js?v=anime-v6"></script>
 </body>
 </html>

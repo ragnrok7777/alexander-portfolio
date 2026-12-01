@@ -461,38 +461,53 @@
   /* ------------------------------------------------------------------------
      6. Dialogue Typewriter Animation
      ------------------------------------------------------------------------ */
-  function initTypewriter() {
+  let activeTypingTimer = null;
+
+  function runTypewriter(customText) {
     const el = document.getElementById("typewriter-text");
     if (!el) return;
 
-    const fullText = el.textContent.trim();
+    if (activeTypingTimer) {
+      clearTimeout(activeTypingTimer);
+      activeTypingTimer = null;
+    }
+
+    const fullText = (customText || el.textContent).trim();
     el.textContent = "";
     let charIdx = 0;
-    let typingTimer = null;
 
     function typeChar() {
       if (charIdx < fullText.length) {
         el.textContent += fullText[charIdx];
         charIdx += 1;
-        // Soft Visual Novel text tick
         if (charIdx % 5 === 0) {
           playAnimeTone(880, 0.03, 0.025, "sine");
         }
-        typingTimer = setTimeout(typeChar, 22);
+        activeTypingTimer = setTimeout(typeChar, 18);
+      } else {
+        activeTypingTimer = null;
       }
     }
 
     typeChar();
 
-    // Click on dialogue box skips to full text
-    el.closest(".dialogue-box")?.addEventListener("click", () => {
-      if (charIdx < fullText.length) {
-        clearTimeout(typingTimer);
-        el.textContent = fullText;
-        charIdx = fullText.length;
-        playAnimeClick();
-      }
-    });
+    const box = el.closest(".dialogue-box");
+    if (box && !box.dataset.skipBound) {
+      box.dataset.skipBound = "1";
+      box.addEventListener("click", () => {
+        if (activeTypingTimer) {
+          clearTimeout(activeTypingTimer);
+          activeTypingTimer = null;
+          el.textContent = el.dataset.targetQuote || fullText;
+          playAnimeClick();
+        }
+      });
+    }
+    el.dataset.targetQuote = fullText;
+  }
+
+  function initTypewriter() {
+    runTypewriter();
   }
 
   /* ------------------------------------------------------------------------
@@ -538,12 +553,26 @@
     }
 
     function drawPetal(p, isLight) {
+      const charId = document.documentElement.getAttribute("data-character") || "crimson";
+      const darkRgb = {
+        crimson: "255, 117, 143",
+        phantom: "56, 189, 248",
+        sage: "52, 211, 153",
+        astral: "251, 191, 36"
+      }[charId] || "255, 117, 143";
+      const lightRgb = {
+        crimson: "225, 29, 72",
+        phantom: "2, 132, 199",
+        sage: "5, 150, 105",
+        astral: "217, 119, 6"
+      }[charId] || "225, 29, 72";
+
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.fillStyle = isLight
-        ? `rgba(225, 29, 72, ${(p.alpha * 0.5).toFixed(2)})`
-        : `rgba(255, 117, 143, ${(p.alpha * 0.75).toFixed(2)})`;
+        ? `rgba(${lightRgb}, ${(p.alpha * 0.5).toFixed(2)})`
+        : `rgba(${darkRgb}, ${(p.alpha * 0.75).toFixed(2)})`;
 
       ctx.beginPath();
       ctx.moveTo(0, -p.size);
@@ -1047,9 +1076,153 @@
   }
 
   /* ------------------------------------------------------------------------
+     Choose Your Character Persona Selector
+     ------------------------------------------------------------------------ */
+  function initCharacterSelector() {
+    const modal = document.getElementById("character-modal");
+    const closeBtn = document.getElementById("character-modal-close");
+    const hudBtn = document.getElementById("hud-character-btn");
+    const triggers = document.querySelectorAll(".character-select-trigger");
+    const cards = document.querySelectorAll(".character-card[data-character-choice]");
+
+    const CHARACTERS = {
+      crimson: {
+        name: "Crimson Blade",
+        seal: "印",
+        code: "ID // AG-CRIMSON",
+        role: "IMCA & Full-Stack",
+        speaker: "ALEXANDER // CRIMSON BLADE",
+        quote: '"I\'m an IMCA student building clean full-stack web apps, intelligent bots, and expressive digital interfaces with Python, Flask, and modern JavaScript."'
+      },
+      phantom: {
+        name: "Cyber Phantom",
+        seal: "電",
+        code: "ID // AG-PHANTOM",
+        role: "AI & Bot Operator",
+        speaker: "ALEXANDER // CYBER PHANTOM",
+        quote: '"Automating intelligence across Telegram bots, telemetry pipelines, and real-time APIs—turning raw backend logic into effortless user experiences."'
+      },
+      sage: {
+        name: "Jade Sage",
+        seal: "風",
+        code: "ID // AG-JADE",
+        role: "Motion & UI Sage",
+        speaker: "ALEXANDER // JADE SAGE",
+        quote: '"Obsessed with silky-smooth 60fps UI choreography, minimal architecture, and clean Python-to-JavaScript craftsmanship from database to browser."'
+      },
+      astral: {
+        name: "Golden Astral",
+        seal: "光",
+        code: "ID // AG-ASTRAL",
+        role: "Creative Technologist",
+        speaker: "ALEXANDER // GOLDEN ASTRAL",
+        quote: '"Blending storytelling, generative Web Audio soundscapes, and serverless cloud infrastructure to craft digital worlds that feel unmistakably alive."'
+      }
+    };
+
+    function applyCharacter(charId, options = {}) {
+      const { animate = false, silent = false } = options;
+      const cfg = CHARACTERS[charId] || CHARACTERS.crimson;
+      const key = CHARACTERS[charId] ? charId : "crimson";
+
+      document.documentElement.setAttribute("data-character", key);
+      try {
+        localStorage.setItem("anime-character", key);
+      } catch (e) {}
+
+      const sealEl = document.getElementById("brand-seal");
+      const codeEl = document.getElementById("hero-frame-code");
+      const roleEl = document.getElementById("hero-role-spec");
+      const speakerEl = document.getElementById("vn-speaker");
+      const typeEl = document.getElementById("typewriter-text");
+      const hudText = hudBtn?.querySelector(".btn-text");
+
+      if (sealEl) sealEl.textContent = cfg.seal;
+      if (codeEl) codeEl.textContent = cfg.code;
+      if (roleEl) roleEl.textContent = cfg.role;
+      if (speakerEl) speakerEl.textContent = cfg.speaker;
+      if (hudText) hudText.textContent = `${cfg.seal} ${cfg.name}`;
+
+      if (typeEl) {
+        if (animate) {
+          runTypewriter(cfg.quote);
+        } else {
+          typeEl.textContent = cfg.quote;
+        }
+      }
+
+      cards.forEach((card) => {
+        const isMatch = card.getAttribute("data-character-choice") === key;
+        card.classList.toggle("is-selected", isMatch);
+        const pill = card.querySelector(".character-state-pill");
+        if (pill) pill.textContent = isMatch ? "ACTIVE FORM" : "SELECT";
+      });
+
+      if (!silent) {
+        playAnimeSuccess();
+        showToast(`CHARACTER // ${cfg.name.toUpperCase()}`);
+      }
+    }
+
+    function openCharacterModal() {
+      if (!modal) return;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      playAnimeChime();
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCharacterModal() {
+      if (!modal) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      playAnimeClick();
+      document.body.style.overflow = "";
+    }
+
+    triggers.forEach((btn) => {
+      btn.addEventListener("click", openCharacterModal);
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeCharacterModal);
+
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeCharacterModal();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeCharacterModal();
+        }
+      });
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("mouseenter", playAnimeHover);
+      card.addEventListener("click", (e) => {
+        const choice = card.getAttribute("data-character-choice");
+        if (!choice) return;
+        const rect = card.getBoundingClientRect();
+        createClickSparkles(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
+        applyCharacter(choice, { animate: true, silent: false });
+        setTimeout(closeCharacterModal, 240);
+      });
+    });
+
+    // Apply persisted persona quietly before initTypewriter runs
+    let savedChar = "crimson";
+    try {
+      savedChar = localStorage.getItem("anime-character") || "crimson";
+    } catch (e) {}
+    applyCharacter(savedChar, { animate: false, silent: true });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialization
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
+    initCharacterSelector();
     initNavMotion();
     initHeroCardTilt();
     initScrollReveals();
