@@ -87,6 +87,86 @@
     });
   }
 
+  // Naruto Rasengan Chakra Charge + Wind Nature Impact SFX
+  function playRasenganSFX() {
+    if (!sfxEnabled) return;
+    try {
+      initAudioContext();
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+
+      // 1. Rising spiraling chakra core hum
+      const coreOsc = audioCtx.createOscillator();
+      const coreGain = audioCtx.createGain();
+      coreOsc.type = "sine";
+      coreOsc.frequency.setValueAtTime(190, now);
+      coreOsc.frequency.exponentialRampToValueAtTime(760, now + 0.92);
+      coreOsc.frequency.exponentialRampToValueAtTime(140, now + 1.45);
+      coreGain.gain.setValueAtTime(0.01, now);
+      coreGain.gain.linearRampToValueAtTime(0.2, now + 0.55);
+      coreGain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+      coreOsc.connect(coreGain);
+      coreGain.connect(masterGain);
+      coreOsc.start(now);
+      coreOsc.stop(now + 1.6);
+
+      // 2. High-speed swirling harmonic whistle
+      const swirlOsc = audioCtx.createOscillator();
+      const swirlGain = audioCtx.createGain();
+      swirlOsc.type = "triangle";
+      swirlOsc.frequency.setValueAtTime(380, now);
+      swirlOsc.frequency.exponentialRampToValueAtTime(1320, now + 0.9);
+      swirlGain.gain.setValueAtTime(0.005, now);
+      swirlGain.gain.linearRampToValueAtTime(0.11, now + 0.72);
+      swirlGain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+      swirlOsc.connect(swirlGain);
+      swirlGain.connect(masterGain);
+      swirlOsc.start(now);
+      swirlOsc.stop(now + 1.2);
+
+      // 3. Swirling wind rush noise
+      const bufferSize = Math.floor(audioCtx.sampleRate * 1.4);
+      const noiseBuf = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noiseSrc = audioCtx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.value = 3.2;
+      filter.frequency.setValueAtTime(420, now);
+      filter.frequency.exponentialRampToValueAtTime(2400, now + 0.92);
+      filter.frequency.exponentialRampToValueAtTime(320, now + 1.38);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.01, now);
+      noiseGain.gain.linearRampToValueAtTime(0.22, now + 0.85);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+
+      noiseSrc.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      noiseSrc.start(now);
+      noiseSrc.stop(now + 1.42);
+
+      // 4. Impact shockwave burst at 0.92s
+      const boomOsc = audioCtx.createOscillator();
+      const boomGain = audioCtx.createGain();
+      boomOsc.type = "sine";
+      boomOsc.frequency.setValueAtTime(150, now + 0.92);
+      boomOsc.frequency.exponentialRampToValueAtTime(42, now + 1.45);
+      boomGain.gain.setValueAtTime(0.001, now + 0.92);
+      boomGain.gain.linearRampToValueAtTime(0.32, now + 0.95);
+      boomGain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+      boomOsc.connect(boomGain);
+      boomGain.connect(masterGain);
+      boomOsc.start(now + 0.92);
+      boomOsc.stop(now + 1.52);
+    } catch (e) {}
+  }
+
   /* ------------------------------------------------------------------------
      Original Anime City-Pop / Lo-Fi Synth Soundtrack
      4 Layers: Rhodes Maj7 Chords + Bell/Flute Melody + Sub Bass + Soft Groove
@@ -552,15 +632,17 @@
       createPetals();
     }
 
-    function drawPetal(p, isLight) {
-      const charId = document.documentElement.getAttribute("data-character") || "crimson";
-      const darkRgb = {
-        crimson: "255, 117, 143",
+    function drawPetal(p, isLight, idx) {
+      const charId = document.documentElement.getAttribute("data-character") || "studio";
+      let darkRgb = {
+        studio: "255, 117, 143",
+        naruto: idx % 4 === 0 ? "56, 189, 248" : "255, 128, 36",
         phantom: "56, 189, 248",
         sage: "52, 211, 153"
       }[charId] || "255, 117, 143";
-      const lightRgb = {
-        crimson: "225, 29, 72",
+      let lightRgb = {
+        studio: "225, 29, 72",
+        naruto: idx % 4 === 0 ? "2, 132, 199" : "234, 88, 12",
         phantom: "2, 132, 199",
         sage: "5, 150, 105"
       }[charId] || "225, 29, 72";
@@ -569,14 +651,21 @@
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.fillStyle = isLight
-        ? `rgba(${lightRgb}, ${(p.alpha * 0.5).toFixed(2)})`
-        : `rgba(${darkRgb}, ${(p.alpha * 0.75).toFixed(2)})`;
+        ? `rgba(${lightRgb}, ${(p.alpha * 0.55).toFixed(2)})`
+        : `rgba(${darkRgb}, ${(p.alpha * 0.8).toFixed(2)})`;
 
-      ctx.beginPath();
-      ctx.moveTo(0, -p.size);
-      ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.5, p.size * 0.75, p.size * 0.65, 0, p.size);
-      ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.65, -p.size * 0.85, -p.size * 0.5, 0, -p.size);
-      ctx.fill();
+      if (charId === "naruto") {
+        // Rising Kurama fire ember / chakra spark
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size * 0.48, p.size * 0.9, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.5, p.size * 0.75, p.size * 0.65, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.65, -p.size * 0.85, -p.size * 0.5, 0, -p.size);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -585,17 +674,24 @@
 
       if (!document.hidden) {
         const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        const isNaruto = document.documentElement.getAttribute("data-character") === "naruto";
         petals.forEach((p, idx) => {
           p.swayPhase += p.swaySpeed;
-          p.x += p.vx + Math.sin(p.swayPhase) * 0.35;
-          p.y += p.vy;
+          p.x += (isNaruto ? -p.vx * 0.6 : p.vx) + Math.sin(p.swayPhase) * 0.4;
+          p.y += isNaruto ? -p.vy * 1.15 : p.vy;
           p.rot += p.vRot;
 
-          if (p.y > height + 24 || p.x < -30) {
+          if (isNaruto) {
+            if (p.y < -24 || p.x > width + 30) {
+              petals[idx] = createPetal(false);
+              petals[idx].y = height + 20;
+              petals[idx].x = Math.random() * width;
+            }
+          } else if (p.y > height + 24 || p.x < -30) {
             petals[idx] = createPetal(false);
             petals[idx].x = Math.random() * (width + 120);
           }
-          drawPetal(p, isLight);
+          drawPetal(p, isLight, idx);
         });
       }
 
@@ -1074,28 +1170,184 @@
   }
 
   /* ------------------------------------------------------------------------
+     Naruto Rasengan Animation Engine (60fps Chakra Canvas + SFX + Shake)
+     ------------------------------------------------------------------------ */
+  let triggerRasenganFn = null;
+
+  function initRasenganJutsu() {
+    const stage = document.getElementById("rasengan-stage");
+    const canvas = document.getElementById("rasengan-canvas");
+    const heroBtn = document.getElementById("hero-rasengan-btn");
+    const hudBtn = document.getElementById("hud-rasengan-btn");
+    const mainEl = document.getElementById("main-content");
+    if (!stage || !canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    let animId = null;
+    let timeoutId = null;
+    let isRunning = false;
+
+    function launchRasengan() {
+      if (isRunning) return;
+      isRunning = true;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+
+      // Restart CSS keyframe choreography cleanly
+      stage.classList.remove("is-active");
+      void stage.offsetWidth;
+      stage.classList.add("is-active");
+
+      playRasenganSFX();
+
+      // Build swirling spiral chakra streams
+      const particles = Array.from({ length: 76 }, (_, i) => ({
+        angle: (Math.PI * 2 * i) / 76 + Math.random() * 0.4,
+        radius: 170 + Math.random() * 240,
+        speed: 0.08 + Math.random() * 0.1,
+        size: 1.8 + Math.random() * 2.8,
+        burstVx: (Math.random() - 0.5) * 18,
+        burstVy: (Math.random() - 0.5) * 18,
+        color: i % 5 === 0 ? "#fbbf24" : i % 2 === 0 ? "#e0f2fe" : "#38bdf8"
+      }));
+
+      const startTime = performance.now();
+      let shook = false;
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / 1850);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Impact trigger around 0.92s
+        if (elapsed >= 920 && !shook && mainEl) {
+          shook = true;
+          mainEl.classList.remove("rasengan-shake");
+          void mainEl.offsetWidth;
+          mainEl.classList.add("rasengan-shake");
+        }
+
+        particles.forEach((p) => {
+          ctx.save();
+          if (elapsed < 920) {
+            // Phase 1: Spiral condensation into Rasengan core
+            const t = elapsed / 920;
+            p.angle += p.speed * (1 + t * 2.8);
+            const r = p.radius * (1 - t * 0.86);
+            const px = cx + Math.cos(p.angle) * r;
+            const py = cy + Math.sin(p.angle) * r;
+
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.size;
+            ctx.globalAlpha = Math.min(0.95, 0.25 + t * 0.8);
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            const tailAngle = p.angle - 0.35;
+            ctx.lineTo(cx + Math.cos(tailAngle) * (r + 18), cy + Math.sin(tailAngle) * (r + 18));
+            ctx.stroke();
+          } else {
+            // Phase 2: Radial wind shockwave burst
+            const bt = (elapsed - 920) / 930;
+            const px = cx + Math.cos(p.angle) * (24 + bt * 560) + p.burstVx * bt * 12;
+            const py = cy + Math.sin(p.angle) * (24 + bt * 560) + p.burstVy * bt * 12;
+
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = Math.max(0, 1 - bt * 1.15);
+            ctx.beginPath();
+            ctx.arc(px, py, p.size * (1.4 - bt * 0.6), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        if (progress < 1) {
+          animId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      if (animId) cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(frame);
+
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        stage.classList.remove("is-active");
+        if (mainEl) mainEl.classList.remove("rasengan-shake");
+        isRunning = false;
+      }, 1860);
+    }
+
+    triggerRasenganFn = launchRasengan;
+
+    [heroBtn, hudBtn].forEach((btn) => {
+      if (btn) {
+        btn.addEventListener("click", (e) => {
+          const rect = btn.getBoundingClientRect();
+          createClickSparkles(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
+          launchRasengan();
+        });
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector(".anime-modal-backdrop.is-open")) return;
+      if ((e.key === "r" || e.key === "R") && document.documentElement.getAttribute("data-character") === "naruto") {
+        e.preventDefault();
+        launchRasengan();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Choose Your Character Persona Selector
      ------------------------------------------------------------------------ */
   function initCharacterSelector() {
     const modal = document.getElementById("character-modal");
     const closeBtn = document.getElementById("character-modal-close");
+    const resetBtn = document.getElementById("character-reset-btn");
     const hudBtn = document.getElementById("hud-character-btn");
+    const heroRasenganBtn = document.getElementById("hero-rasengan-btn");
+    const hudRasenganBtn = document.getElementById("hud-rasengan-btn");
+    const narutoStage = document.getElementById("naruto-hero-stage");
     const triggers = document.querySelectorAll(".character-select-trigger");
     const cards = document.querySelectorAll(".character-card[data-character-choice]");
 
     const CHARACTERS = {
-      crimson: {
-        name: "Naruto",
+      studio: {
+        name: "Default",
         seal: "印",
-        code: "ID // AG-NARUTO",
+        epPill: "EPISODE 01",
+        epJp: "オープニング — FULL-STACK ARCHITECT",
+        code: "ID // AG-021",
+        status: "● OPEN TO COLLAB",
         role: "IMCA & Full-Stack",
-        speaker: "ALEXANDER // NARUTO",
+        speaker: "ALEXANDER GEORGE",
         quote: '"I\'m an IMCA student building clean full-stack web apps, intelligent bots, and expressive digital interfaces with Python, Flask, and modern JavaScript."'
+      },
+      naruto: {
+        name: "Naruto",
+        seal: "火",
+        epPill: "SEVENTH HOKAGE",
+        epJp: "木ノ葉隠れの里 — HIDDEN LEAF CHAKRA MODE",
+        code: "KONOHA // 7TH HOKAGE",
+        status: "● WILL OF FIRE ACTIVE",
+        role: "Kurama Full-Stack",
+        speaker: "NARUTO UZUMAKI // 七代目火影",
+        quote: '"I never go back on my word—that\'s my nindo! Crafting resilient full-stack web apps, blazing APIs, and Rasengan-powered motion UI with relentless energy."'
       },
       phantom: {
         name: "Luffy",
         seal: "電",
+        epPill: "GEAR FIFTH",
+        epJp: "麦わらの一味 — AI & BOT OPERATOR",
         code: "ID // AG-LUFFY",
+        status: "● BOUNDLESS MODE",
         role: "AI & Bot Operator",
         speaker: "ALEXANDER // LUFFY",
         quote: '"Automating intelligence across Telegram bots, telemetry pipelines, and real-time APIs—turning raw backend logic into effortless user experiences."'
@@ -1103,7 +1355,10 @@
       sage: {
         name: "Tanjiro",
         seal: "風",
+        epPill: "HINOKAMI",
+        epJp: "鬼殺隊 — MOTION & UI CRAFTSMAN",
         code: "ID // AG-TANJIRO",
+        status: "● WATER & FLAME",
         role: "Motion & UI Sage",
         speaker: "ALEXANDER // TANJIRO",
         quote: '"Obsessed with silky-smooth 60fps UI choreography, minimal architecture, and clean Python-to-JavaScript craftsmanship from database to browser."'
@@ -1112,26 +1367,45 @@
 
     function applyCharacter(charId, options = {}) {
       const { animate = false, silent = false } = options;
-      const cfg = CHARACTERS[charId] || CHARACTERS.crimson;
-      const key = CHARACTERS[charId] ? charId : "crimson";
+      const key = CHARACTERS[charId] ? charId : "studio";
+      const cfg = CHARACTERS[key];
+      const isNaruto = key === "naruto";
 
-      document.documentElement.setAttribute("data-character", key);
-      try {
-        localStorage.setItem("anime-character", key);
-      } catch (e) {}
+      if (key === "studio") {
+        document.documentElement.removeAttribute("data-character");
+        try {
+          localStorage.removeItem("anime-character");
+        } catch (e) {}
+      } else {
+        document.documentElement.setAttribute("data-character", key);
+        try {
+          localStorage.setItem("anime-character", key);
+        } catch (e) {}
+      }
 
       const sealEl = document.getElementById("brand-seal");
+      const epPillEl = document.getElementById("ep-pill");
+      const epJpEl = document.getElementById("ep-jp");
       const codeEl = document.getElementById("hero-frame-code");
+      const statusEl = document.getElementById("hero-frame-status");
       const roleEl = document.getElementById("hero-role-spec");
       const speakerEl = document.getElementById("vn-speaker");
       const typeEl = document.getElementById("typewriter-text");
       const hudText = hudBtn?.querySelector(".btn-text");
 
       if (sealEl) sealEl.textContent = cfg.seal;
+      if (epPillEl) epPillEl.textContent = cfg.epPill;
+      if (epJpEl) epJpEl.textContent = cfg.epJp;
       if (codeEl) codeEl.textContent = cfg.code;
+      if (statusEl) statusEl.textContent = cfg.status;
       if (roleEl) roleEl.textContent = cfg.role;
       if (speakerEl) speakerEl.textContent = cfg.speaker;
       if (hudText) hudText.textContent = `${cfg.seal} Character`;
+
+      // Toggle Naruto-exclusive UI (Hero Naruto Stage + Rasengan Jutsu Buttons)
+      if (heroRasenganBtn) heroRasenganBtn.hidden = !isNaruto;
+      if (hudRasenganBtn) hudRasenganBtn.hidden = !isNaruto;
+      if (narutoStage) narutoStage.hidden = !isNaruto;
 
       if (typeEl) {
         if (animate) {
@@ -1149,8 +1423,13 @@
       });
 
       if (!silent) {
-        playAnimeSuccess();
-        showToast(`CHARACTER // ${cfg.name.toUpperCase()}`);
+        if (isNaruto && triggerRasenganFn) {
+          triggerRasenganFn();
+          showToast("NARUTO THEME ACTIVATED // PRESS [R] OR RASENGAN!");
+        } else {
+          playAnimeSuccess();
+          showToast(key === "studio" ? "THEME // DEFAULT ANIME STUDIO" : `CHARACTER // ${cfg.name.toUpperCase()}`);
+        }
       }
     }
 
@@ -1176,6 +1455,13 @@
 
     if (closeBtn) closeBtn.addEventListener("click", closeCharacterModal);
 
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        applyCharacter("studio", { animate: true, silent: false });
+        setTimeout(closeCharacterModal, 220);
+      });
+    }
+
     if (modal) {
       modal.addEventListener("click", (e) => {
         if (e.target === modal) closeCharacterModal();
@@ -1196,14 +1482,15 @@
         const rect = card.getBoundingClientRect();
         createClickSparkles(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
         applyCharacter(choice, { animate: true, silent: false });
-        setTimeout(closeCharacterModal, 240);
+        setTimeout(closeCharacterModal, 220);
       });
     });
 
     // Apply persisted persona quietly before initTypewriter runs
-    let savedChar = "crimson";
+    let savedChar = "studio";
     try {
-      savedChar = localStorage.getItem("anime-character") || "crimson";
+      const stored = localStorage.getItem("anime-character");
+      if (stored && CHARACTERS[stored]) savedChar = stored;
     } catch (e) {}
     applyCharacter(savedChar, { animate: false, silent: true });
   }
@@ -1212,6 +1499,7 @@
      Initialization
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
+    initRasenganJutsu();
     initCharacterSelector();
     initNavMotion();
     initHeroCardTilt();

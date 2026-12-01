@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v16" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v17" />
   <script>
     (function () {
       try {
@@ -21,7 +21,7 @@
           document.documentElement.setAttribute("data-theme", savedTheme);
         }
         var savedChar = localStorage.getItem("anime-character");
-        if (savedChar === "crimson" || savedChar === "phantom" || savedChar === "sage") {
+        if (savedChar === "naruto" || savedChar === "phantom" || savedChar === "sage") {
           document.documentElement.setAttribute("data-character", savedChar);
         }
       } catch (e) {}
@@ -65,6 +65,11 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="anime-icon-btn naruto-only-btn" id="hud-rasengan-btn" title="Unleash Rasengan [R]" hidden>
+          <span class="rasengan-mini-orb" aria-hidden="true"></span>
+          <span class="btn-text">Rasengan</span>
+        </button>
+
         <button type="button" class="anime-icon-btn character-select-trigger" id="hud-character-btn" title="Choose Your Character">
           <span class="btn-text">⚔ Character</span>
         </button>
@@ -108,9 +113,9 @@
         <!-- Left: Editorial Hero Intro -->
         <div class="hero-intro">
           <div class="episode-badge">
-            <span class="ep-pill">EPISODE 01</span>
+            <span class="ep-pill" id="ep-pill">EPISODE 01</span>
             <span class="ep-divider">//</span>
-            <span class="ep-jp">オープニング — FULL-STACK ARCHITECT</span>
+            <span class="ep-jp" id="ep-jp">オープニング — FULL-STACK ARCHITECT</span>
           </div>
 
           <h1 class="hero-title">
@@ -131,6 +136,10 @@
               <span class="btn-bg"></span>
               <span class="btn-label">Explore Works ↗</span>
             </a>
+            <button type="button" class="anime-btn anime-btn-rasengan naruto-only-btn" id="hero-rasengan-btn" hidden>
+              <span class="btn-bg"></span>
+              <span class="btn-label">🌀 Unleash Rasengan</span>
+            </button>
             <button type="button" class="anime-btn anime-btn-ghost character-select-trigger" id="character-open-btn">
               <span class="btn-bg"></span>
               <span class="btn-label">Choose Your Character</span>
@@ -150,13 +159,18 @@
         <aside class="hero-visual-card">
           <div class="anime-frame-card">
             <div class="frame-top-bar">
-              <span class="frame-code" id="hero-frame-code">ID // AG-NARUTO</span>
-              <span class="frame-status live-pulse">● OPEN TO COLLAB</span>
+              <span class="frame-code" id="hero-frame-code">ID // AG-021</span>
+              <span class="frame-status live-pulse" id="hero-frame-status">● OPEN TO COLLAB</span>
             </div>
 
-            <!-- Custom Anime Torii / Sunset SVG Artwork -->
+            <!-- Custom Anime Torii / Sunset SVG Artwork + Naruto Dedicated Artwork -->
             <div class="anime-art-stage">
-              <svg viewBox="0 0 360 220" class="anime-hero-svg" aria-hidden="true">
+              <div class="naruto-hero-stage" id="naruto-hero-stage" hidden>
+                <img src="assets/images/naruto.avif" alt="Naruto Uzumaki Kurama Mode" class="naruto-hero-img" />
+                <div class="naruto-chakra-ring" aria-hidden="true"></div>
+                <div class="naruto-stage-badge">火影 // KURAMA MODE</div>
+              </div>
+              <svg viewBox="0 0 360 220" class="anime-hero-svg" id="default-hero-svg" aria-hidden="true">
                 <defs>
                   <linearGradient id="animeSky" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#13172b"/>
@@ -715,13 +729,13 @@
         </p>
 
         <div class="character-grid" id="character-grid">
-          <button type="button" class="character-card character-card-has-bg is-selected" data-character-choice="crimson" style="--char-color: #ff4d6d;">
+          <button type="button" class="character-card character-card-has-bg" data-character-choice="naruto" style="--char-color: #ff6b1a;">
             <img src="assets/images/naruto.avif" alt="" class="character-card-bg-blur" aria-hidden="true" />
             <img src="assets/images/naruto.avif" alt="" class="character-card-bg-img" aria-hidden="true" />
             <span class="character-card-scrim" aria-hidden="true"></span>
             <div class="character-card-top">
-              <span class="character-crest" aria-hidden="true">印</span>
-              <span class="character-state-pill">ACTIVE FORM</span>
+              <span class="character-crest" aria-hidden="true">火</span>
+              <span class="character-state-pill">SELECT</span>
             </div>
             <h3 class="character-name">Naruto</h3>
             <span class="character-class">FULL-STACK ARCHITECT // 火</span>
@@ -751,6 +765,28 @@
             <span class="character-class">MOTION &amp; UI CRAFTSMAN // 風</span>
           </button>
         </div>
+
+        <div class="dossier-actions">
+          <button type="button" class="anime-btn anime-btn-ghost" id="character-reset-btn">
+            <span class="btn-bg"></span>
+            <span class="btn-label">↺ Reset Default Theme</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Rasengan Jutsu Animation Stage -->
+  <div class="rasengan-stage" id="rasengan-stage" aria-hidden="true">
+    <canvas id="rasengan-canvas" class="rasengan-canvas"></canvas>
+    <div class="rasengan-core-wrap">
+      <div class="rasengan-shockwave"></div>
+      <div class="rasengan-ring rasengan-ring-outer"></div>
+      <div class="rasengan-ring rasengan-ring-inner"></div>
+      <div class="rasengan-orb"></div>
+      <div class="rasengan-caption">
+        <span class="rasengan-jp">螺旋丸</span>
+        <span class="rasengan-en">RASENGAN!</span>
       </div>
     </div>
   </div>
@@ -779,6 +815,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v16"></script>
+  <script src="js/script.js?v=anime-v17"></script>
 </body>
 </html>
