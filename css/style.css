@@ -1884,21 +1884,6 @@ html[data-theme="light"] .anime-frame-card:hover {
 /* --------------------------------------------------------------------------
    15. Anime Character Personas & Character Select Modal
    -------------------------------------------------------------------------- */
-html[data-character="phantom"] {
-  --accent: #06b6d4;
-  --accent-soft: rgba(6, 182, 212, 0.14);
-  --accent-2: #818cf8;
-  --accent-2-soft: rgba(129, 140, 248, 0.14);
-  --border-strong: rgba(6, 182, 212, 0.48);
-}
-
-html[data-theme="light"][data-character="phantom"] {
-  --accent: #0284c7;
-  --accent-soft: rgba(2, 132, 199, 0.12);
-  --accent-2: #4f46e5;
-  --border-strong: rgba(2, 132, 199, 0.45);
-}
-
 html[data-character="sage"] {
   --accent: #10b981;
   --accent-soft: rgba(16, 185, 129, 0.14);
@@ -1912,10 +1897,6 @@ html[data-theme="light"][data-character="sage"] {
   --accent-soft: rgba(5, 150, 105, 0.12);
   --accent-2: #0d9488;
   --border-strong: rgba(5, 150, 105, 0.45);
-}
-
-html[data-character="phantom"] .anime-art-stage {
-  filter: hue-rotate(175deg) saturate(1.1);
 }
 
 html[data-character="sage"] .anime-art-stage {
@@ -2508,7 +2489,289 @@ main.rasengan-shake {
 @media (prefers-reduced-motion: reduce) {
   .naruto-chakra-ring,
   .rasengan-mini-orb,
-  .anime-btn-rasengan {
+  .anime-btn-rasengan,
+  .luffy-cloud-halo,
+  .luffy-mini-cloud,
+  .anime-btn-luffy {
     animation: none !important;
   }
+}
+
+/* --------------------------------------------------------------------------
+   17. Full Luffy (Gear 5 Sun God Nika) Mode & Bajrang Gun Animation
+   -------------------------------------------------------------------------- */
+html[data-character="phantom"] {
+  --bg: #070614;
+  --bg-elevated: #110f24;
+  --surface: rgba(19, 17, 40, 0.88);
+  --surface-solid: #14122b;
+  --surface-hover: #1e1a3d;
+  --glass: rgba(7, 6, 20, 0.9);
+
+  --accent: #c084fc;
+  --accent-soft: rgba(192, 132, 252, 0.16);
+  --accent-2: #ef4444;
+  --accent-2-soft: rgba(239, 68, 68, 0.15);
+  --gold: #fbbf24;
+  --border: rgba(248, 250, 252, 0.18);
+  --border-strong: rgba(192, 132, 252, 0.52);
+}
+
+html[data-character="phantom"] body {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 15% 10%, rgba(192, 132, 252, 0.16), transparent 70%),
+    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(239, 68, 68, 0.13), transparent 70%);
+}
+
+html[data-theme="light"][data-character="phantom"] {
+  --bg: #f8f7ff;
+  --bg-elevated: #ede9fe;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-hover: #f3e8ff;
+  --glass: rgba(248, 247, 255, 0.94);
+
+  --accent: #9333ea;
+  --accent-soft: rgba(147, 51, 234, 0.12);
+  --accent-2: #dc2626;
+  --accent-2-soft: rgba(220, 38, 38, 0.12);
+  --border: rgba(147, 51, 234, 0.2);
+  --border-strong: rgba(147, 51, 234, 0.48);
+}
+
+html[data-theme="light"][data-character="phantom"] body {
+  background-image:
+    radial-gradient(ellipse 68% 48% at 15% 10%, rgba(147, 51, 234, 0.08), transparent 70%),
+    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(220, 38, 38, 0.07), transparent 70%);
+}
+
+html[data-character="phantom"] .brand-seal {
+  background: linear-gradient(135deg, #f8fafc, #c084fc);
+  color: #1e1b4b;
+  box-shadow: 0 0 22px rgba(248, 250, 252, 0.45), 0 0 12px rgba(192, 132, 252, 0.55);
+}
+
+html[data-character="phantom"] .anime-frame-card {
+  border-color: rgba(248, 250, 252, 0.35);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48), 0 0 32px rgba(192, 132, 252, 0.24);
+}
+
+/* Rubber-hose elastic bounce physics across panels in Gear 5 */
+html[data-character="phantom"] .anime-panel:hover {
+  transform: translateY(-6px) scale(1.012);
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html[data-character="phantom"] .title-accent {
+  background: linear-gradient(90deg, #ffffff, #e9d5ff, #fbbf24, #ef4444, #ffffff);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.luffy-only-btn[hidden] {
+  display: none !important;
+}
+
+html[data-character="phantom"] .luffy-only-btn {
+  display: inline-flex;
+}
+
+.anime-btn-luffy {
+  background: linear-gradient(135deg, #f8fafc, #e9d5ff);
+  border-color: #ffffff;
+  color: #1e1b4b;
+  box-shadow: 0 8px 26px rgba(248, 250, 252, 0.35), 0 0 16px rgba(192, 132, 252, 0.4);
+  animation: luffyBtnBounce 2.2s ease-in-out infinite;
+}
+
+.anime-btn-luffy .btn-bg {
+  background: linear-gradient(135deg, #dc2626, #f59e0b);
+}
+
+.anime-btn-luffy:hover {
+  border-color: #fbbf24;
+  color: #ffffff;
+  transform: translateY(-4px) scale(1.04);
+}
+
+.anime-btn-luffy:hover .btn-bg {
+  transform: translateX(0) skewX(0deg);
+}
+
+.luffy-mini-cloud {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 30%, #c084fc 80%, #ef4444 100%);
+  box-shadow: 0 0 10px #ffffff, 0 0 16px rgba(192, 132, 252, 0.85);
+  animation: luffyDrumBeat 1.2s ease-in-out infinite;
+}
+
+#hud-luffy-btn {
+  border-color: rgba(248, 250, 252, 0.45);
+  color: #f3e8ff;
+  background: rgba(192, 132, 252, 0.16);
+}
+
+html[data-theme="light"] #hud-luffy-btn {
+  color: #6b21a8;
+  background: rgba(147, 51, 234, 0.1);
+}
+
+.luffy-hero-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #070614;
+}
+
+.luffy-hero-stage[hidden] {
+  display: none;
+}
+
+html[data-character="phantom"] #default-hero-svg {
+  display: none;
+}
+
+html[data-character="phantom"] .luffy-hero-stage {
+  display: block;
+}
+
+.luffy-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anime-frame-card:hover .luffy-hero-img {
+  transform: scale(1.07);
+}
+
+.luffy-cloud-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210px;
+  height: 210px;
+  margin-left: -105px;
+  margin-top: -105px;
+  border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+  border: 2.5px dashed rgba(248, 250, 252, 0.42);
+  box-shadow: inset 0 0 32px rgba(192, 132, 252, 0.35), 0 0 28px rgba(239, 68, 68, 0.25);
+  animation: spinCCW 12s linear infinite;
+  pointer-events: none;
+}
+
+.luffy-stage-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(7, 6, 20, 0.86);
+  border: 1px solid rgba(248, 250, 252, 0.5);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Fullscreen Gear 5 Liberation & Bajrang Gun Animation Stage */
+.luffy-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, rgba(192, 132, 252, 0.25), rgba(7, 6, 20, 0.9) 70%);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.luffy-stage.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.luffy-sun-orb {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #ffffff 0%, #f3e8ff 32%, #c084fc 62%, #ef4444 88%, transparent 100%);
+  box-shadow:
+    0 0 36px #ffffff,
+    0 0 72px #e9d5ff,
+    0 0 130px #ef4444;
+  transform: scale(0.14);
+  opacity: 0;
+}
+
+.luffy-stage.is-active .luffy-sun-orb {
+  animation: luffySunBurst 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.luffy-hagoromo-ring {
+  position: absolute;
+  width: 236px;
+  height: 236px;
+  border-radius: 42% 58% 48% 52% / 54% 46% 54% 46%;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-bottom-color: #ef4444;
+  box-shadow: 0 0 28px rgba(248, 250, 252, 0.65), inset 0 0 24px rgba(192, 132, 252, 0.55);
+  opacity: 0;
+}
+
+.luffy-stage.is-active .luffy-hagoromo-ring {
+  opacity: 1;
+  animation: spinCCW 0.55s linear infinite, rasenganRingScale 1.9s ease-out forwards;
+}
+
+.luffy-stage.is-active .rasengan-shockwave {
+  border-color: #ffffff;
+  box-shadow: 0 0 44px #ef4444, inset 0 0 32px #fbbf24;
+  animation: rasenganWave 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.luffy-stage.is-active .rasengan-caption {
+  animation: rasenganCaptionPop 1.9s ease forwards;
+}
+
+.luffy-stage .rasengan-jp {
+  color: #fbbf24;
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.9);
+}
+
+.luffy-stage .rasengan-en {
+  color: #ffffff;
+  text-shadow: 0 0 18px #c084fc, 0 0 36px #ef4444;
+}
+
+@keyframes luffyBtnBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(248, 250, 252, 0.5), 0 0 18px rgba(239, 68, 68, 0.4); }
+}
+
+@keyframes luffyDrumBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.3); }
+  50% { transform: scale(0.95); }
+  75% { transform: scale(1.22); }
+}
+
+@keyframes luffySunBurst {
+  0% { transform: scale(0.14); opacity: 0; }
+  22% { transform: scale(0.82); opacity: 1; }
+  45% { transform: scale(0.68); opacity: 1; }
+  58% { transform: scale(1.9); opacity: 1; }
+  100% { transform: scale(2.8); opacity: 0; }
 }

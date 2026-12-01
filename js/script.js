@@ -167,6 +167,54 @@
     } catch (e) {}
   }
 
+  // Luffy Gear 5 "Drums of Liberation" Rhythm + Conqueror's Haki Lightning SFX
+  function playLuffyLiberationSFX() {
+    if (!sfxEnabled) return;
+    try {
+      initAudioContext();
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+
+      // 1. Drums of Liberation heartbeat rhythm: DOOM... dut-da-DA! (0.00, 0.28, 0.44, 0.62) + heavy Bajrang beat (0.94)
+      const beats = [
+        { t: 0.00, fStart: 135, fEnd: 46, dur: 0.24, vol: 0.34 },
+        { t: 0.28, fStart: 175, fEnd: 65, dur: 0.14, vol: 0.24 },
+        { t: 0.44, fStart: 175, fEnd: 65, dur: 0.14, vol: 0.24 },
+        { t: 0.62, fStart: 155, fEnd: 50, dur: 0.26, vol: 0.34 },
+        { t: 0.94, fStart: 195, fEnd: 38, dur: 0.56, vol: 0.42 }
+      ];
+
+      beats.forEach((b) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(b.fStart, now + b.t);
+        osc.frequency.exponentialRampToValueAtTime(b.fEnd, now + b.t + b.dur);
+        gain.gain.setValueAtTime(b.vol, now + b.t);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + b.t + b.dur);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now + b.t);
+        osc.stop(now + b.t + b.dur + 0.02);
+      });
+
+      // 2. Conqueror's Haki red lightning snap & celestial joy bell chord at 0.94s
+      const joyNotes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+      joyNotes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + 0.94 + i * 0.03);
+        gain.gain.setValueAtTime(0.11, now + 0.94 + i * 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now + 0.94 + i * 0.03);
+        osc.stop(now + 1.58);
+      });
+    } catch (e) {}
+  }
+
   /* ------------------------------------------------------------------------
      Original Anime City-Pop / Lo-Fi Synth Soundtrack
      4 Layers: Rhodes Maj7 Chords + Bell/Flute Melody + Sub Bass + Soft Groove
@@ -637,13 +685,13 @@
       let darkRgb = {
         studio: "255, 117, 143",
         naruto: idx % 4 === 0 ? "56, 189, 248" : "255, 128, 36",
-        phantom: "56, 189, 248",
+        phantom: idx % 4 === 0 ? "239, 68, 68" : "248, 250, 252",
         sage: "52, 211, 153"
       }[charId] || "255, 117, 143";
       let lightRgb = {
         studio: "225, 29, 72",
         naruto: idx % 4 === 0 ? "2, 132, 199" : "234, 88, 12",
-        phantom: "2, 132, 199",
+        phantom: idx % 4 === 0 ? "220, 38, 38" : "147, 51, 234",
         sage: "5, 150, 105"
       }[charId] || "225, 29, 72";
 
@@ -658,6 +706,12 @@
         // Rising Kurama fire ember / chakra spark
         ctx.beginPath();
         ctx.ellipse(0, 0, p.size * 0.48, p.size * 0.9, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (charId === "phantom") {
+        // Rising Gear 5 Hagoromo cloud puff & Conqueror spark
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+        ctx.arc(p.size * 0.45, 1, p.size * 0.45, 0, Math.PI * 2);
         ctx.fill();
       } else {
         ctx.beginPath();
@@ -674,14 +728,15 @@
 
       if (!document.hidden) {
         const isLight = document.documentElement.getAttribute("data-theme") === "light";
-        const isNaruto = document.documentElement.getAttribute("data-character") === "naruto";
+        const charId = document.documentElement.getAttribute("data-character") || "studio";
+        const risesUp = charId === "naruto" || charId === "phantom";
         petals.forEach((p, idx) => {
           p.swayPhase += p.swaySpeed;
-          p.x += (isNaruto ? -p.vx * 0.6 : p.vx) + Math.sin(p.swayPhase) * 0.4;
-          p.y += isNaruto ? -p.vy * 1.15 : p.vy;
+          p.x += (risesUp ? -p.vx * 0.6 : p.vx) + Math.sin(p.swayPhase) * 0.4;
+          p.y += risesUp ? -p.vy * 1.15 : p.vy;
           p.rot += p.vRot;
 
-          if (isNaruto) {
+          if (risesUp) {
             if (p.y < -24 || p.x > width + 30) {
               petals[idx] = createPetal(false);
               petals[idx].y = height + 20;
@@ -1305,6 +1360,158 @@
   }
 
   /* ------------------------------------------------------------------------
+     Luffy Gear 5 Animation Engine (Drums of Liberation + Conqueror's Lightning)
+     ------------------------------------------------------------------------ */
+  let triggerLuffyFn = null;
+
+  function initLuffyJutsu() {
+    const stage = document.getElementById("luffy-stage");
+    const canvas = document.getElementById("luffy-canvas");
+    const heroBtn = document.getElementById("hero-luffy-btn");
+    const hudBtn = document.getElementById("hud-luffy-btn");
+    const mainEl = document.getElementById("main-content");
+    if (!stage || !canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    let animId = null;
+    let timeoutId = null;
+    let isRunning = false;
+
+    function drawHakiBolt(x1, y1, x2, y2, color, width) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      const segments = 6;
+      for (let s = 1; s < segments; s++) {
+        const t = s / segments;
+        const jx = x1 + (x2 - x1) * t + (Math.random() - 0.5) * 42;
+        const jy = y1 + (y2 - y1) * t + (Math.random() - 0.5) * 42;
+        ctx.lineTo(jx, jy);
+      }
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function launchGear5() {
+      if (isRunning) return;
+      isRunning = true;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+
+      stage.classList.remove("is-active");
+      void stage.offsetWidth;
+      stage.classList.add("is-active");
+
+      playLuffyLiberationSFX();
+
+      const sparks = Array.from({ length: 64 }, (_, i) => ({
+        angle: (Math.PI * 2 * i) / 64 + Math.random() * 0.35,
+        dist: 180 + Math.random() * 240,
+        size: 3 + Math.random() * 6,
+        color: i % 4 === 0 ? "#fbbf24" : i % 2 === 0 ? "#ef4444" : "#ffffff"
+      }));
+
+      const startTime = performance.now();
+      let shook = false;
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / 1900);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Crackling Conqueror's Haki lightning bolts converging or radiating
+        if (elapsed % 60 < 35) {
+          for (let b = 0; b < 5; b++) {
+            const ang = Math.random() * Math.PI * 2;
+            const rOuter = elapsed < 940 ? 320 : 520;
+            const ex = cx + Math.cos(ang) * rOuter;
+            const ey = cy + Math.sin(ang) * rOuter;
+            drawHakiBolt(cx, cy, ex, ey, b % 2 === 0 ? "#ef4444" : "#090b14", b % 2 === 0 ? 3.5 : 5.5);
+            drawHakiBolt(cx, cy, ex, ey, "#ffffff", 1.2);
+          }
+        }
+
+        if (elapsed >= 940 && !shook && mainEl) {
+          shook = true;
+          mainEl.classList.remove("rasengan-shake");
+          void mainEl.offsetWidth;
+          mainEl.classList.add("rasengan-shake");
+        }
+
+        sparks.forEach((s) => {
+          ctx.save();
+          if (elapsed < 940) {
+            const t = elapsed / 940;
+            const curR = s.dist * (1 - t * 0.8);
+            const px = cx + Math.cos(s.angle + t * 2.2) * curR;
+            const py = cy + Math.sin(s.angle + t * 2.2) * curR;
+            ctx.fillStyle = s.color;
+            ctx.globalAlpha = 0.35 + t * 0.65;
+            ctx.beginPath();
+            ctx.arc(px, py, s.size * 0.65, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const bt = (elapsed - 940) / 960;
+            const px = cx + Math.cos(s.angle) * (28 + bt * 620);
+            const py = cy + Math.sin(s.angle) * (28 + bt * 620);
+            ctx.fillStyle = s.color;
+            ctx.globalAlpha = Math.max(0, 1 - bt * 1.15);
+            ctx.beginPath();
+            ctx.arc(px, py, s.size * (1.2 - bt * 0.5), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        if (progress < 1) {
+          animId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      if (animId) cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(frame);
+
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        stage.classList.remove("is-active");
+        if (mainEl) mainEl.classList.remove("rasengan-shake");
+        isRunning = false;
+      }, 1910);
+    }
+
+    triggerLuffyFn = launchGear5;
+
+    [heroBtn, hudBtn].forEach((btn) => {
+      if (btn) {
+        btn.addEventListener("click", (e) => {
+          const rect = btn.getBoundingClientRect();
+          createClickSparkles(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
+          launchGear5();
+        });
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector(".anime-modal-backdrop.is-open")) return;
+      if ((e.key === "r" || e.key === "R") && document.documentElement.getAttribute("data-character") === "phantom") {
+        e.preventDefault();
+        launchGear5();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Choose Your Character Persona Selector
      ------------------------------------------------------------------------ */
   function initCharacterSelector() {
@@ -1315,6 +1522,9 @@
     const heroRasenganBtn = document.getElementById("hero-rasengan-btn");
     const hudRasenganBtn = document.getElementById("hud-rasengan-btn");
     const narutoStage = document.getElementById("naruto-hero-stage");
+    const heroLuffyBtn = document.getElementById("hero-luffy-btn");
+    const hudLuffyBtn = document.getElementById("hud-luffy-btn");
+    const luffyStage = document.getElementById("luffy-hero-stage");
     const triggers = document.querySelectorAll(".character-select-trigger");
     const cards = document.querySelectorAll(".character-card[data-character-choice]");
 
@@ -1343,14 +1553,14 @@
       },
       phantom: {
         name: "Luffy",
-        seal: "電",
-        epPill: "GEAR FIFTH",
-        epJp: "麦わらの一味 — AI & BOT OPERATOR",
-        code: "ID // AG-LUFFY",
-        status: "● BOUNDLESS MODE",
-        role: "AI & Bot Operator",
-        speaker: "ALEXANDER // LUFFY",
-        quote: '"Automating intelligence across Telegram bots, telemetry pipelines, and real-time APIs—turning raw backend logic into effortless user experiences."'
+        seal: "麦",
+        epPill: "GEAR FIFTH // NIKA",
+        epJp: "解放のドラム — DRUMS OF LIBERATION",
+        code: "BOUNTY // 3,000,000,000",
+        status: "● DRUMS OF LIBERATION",
+        role: "Sun God Full-Stack",
+        speaker: "MONKEY D. LUFFY // JOY BOY",
+        quote: '"Shishishi! As long as I\'m alive, there are infinite possibilities! Crafting liberating web apps, fearless AI bots, and elastic 60fps motion that feels free!"'
       },
       sage: {
         name: "Tanjiro",
@@ -1370,6 +1580,7 @@
       const key = CHARACTERS[charId] ? charId : "studio";
       const cfg = CHARACTERS[key];
       const isNaruto = key === "naruto";
+      const isLuffy = key === "phantom";
 
       if (key === "studio") {
         document.documentElement.removeAttribute("data-character");
@@ -1402,10 +1613,15 @@
       if (speakerEl) speakerEl.textContent = cfg.speaker;
       if (hudText) hudText.textContent = `${cfg.seal} Character`;
 
-      // Toggle Naruto-exclusive UI (Hero Naruto Stage + Rasengan Jutsu Buttons)
+      // Toggle Naruto-exclusive UI
       if (heroRasenganBtn) heroRasenganBtn.hidden = !isNaruto;
       if (hudRasenganBtn) hudRasenganBtn.hidden = !isNaruto;
       if (narutoStage) narutoStage.hidden = !isNaruto;
+
+      // Toggle Luffy-exclusive UI
+      if (heroLuffyBtn) heroLuffyBtn.hidden = !isLuffy;
+      if (hudLuffyBtn) hudLuffyBtn.hidden = !isLuffy;
+      if (luffyStage) luffyStage.hidden = !isLuffy;
 
       if (typeEl) {
         if (animate) {
@@ -1426,6 +1642,9 @@
         if (isNaruto && triggerRasenganFn) {
           triggerRasenganFn();
           showToast("NARUTO THEME ACTIVATED // PRESS [R] OR RASENGAN!");
+        } else if (isLuffy && triggerLuffyFn) {
+          triggerLuffyFn();
+          showToast("GEAR 5 NIKA ACTIVATED // PRESS [R] OR GEAR 5!");
         } else {
           playAnimeSuccess();
           showToast(key === "studio" ? "THEME // DEFAULT ANIME STUDIO" : `CHARACTER // ${cfg.name.toUpperCase()}`);
@@ -1500,6 +1719,7 @@
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
     initRasenganJutsu();
+    initLuffyJutsu();
     initCharacterSelector();
     initNavMotion();
     initHeroCardTilt();

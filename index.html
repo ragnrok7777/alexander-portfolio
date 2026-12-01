@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v17" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v18" />
   <script>
     (function () {
       try {
@@ -68,6 +68,11 @@
         <button type="button" class="anime-icon-btn naruto-only-btn" id="hud-rasengan-btn" title="Unleash Rasengan [R]" hidden>
           <span class="rasengan-mini-orb" aria-hidden="true"></span>
           <span class="btn-text">Rasengan</span>
+        </button>
+
+        <button type="button" class="anime-icon-btn luffy-only-btn" id="hud-luffy-btn" title="Gear 5: Bajrang Gun [R]" hidden>
+          <span class="luffy-mini-cloud" aria-hidden="true"></span>
+          <span class="btn-text">Gear 5</span>
         </button>
 
         <button type="button" class="anime-icon-btn character-select-trigger" id="hud-character-btn" title="Choose Your Character">
@@ -140,6 +145,10 @@
               <span class="btn-bg"></span>
               <span class="btn-label">🌀 Unleash Rasengan</span>
             </button>
+            <button type="button" class="anime-btn anime-btn-luffy luffy-only-btn" id="hero-luffy-btn" hidden>
+              <span class="btn-bg"></span>
+              <span class="btn-label">⚡ Gear 5: Bajrang Gun</span>
+            </button>
             <button type="button" class="anime-btn anime-btn-ghost character-select-trigger" id="character-open-btn">
               <span class="btn-bg"></span>
               <span class="btn-label">Choose Your Character</span>
@@ -163,12 +172,17 @@
               <span class="frame-status live-pulse" id="hero-frame-status">● OPEN TO COLLAB</span>
             </div>
 
-            <!-- Custom Anime Torii / Sunset SVG Artwork + Naruto Dedicated Artwork -->
+            <!-- Custom Anime Torii / Sunset SVG Artwork + Character Dedicated Stages -->
             <div class="anime-art-stage">
               <div class="naruto-hero-stage" id="naruto-hero-stage" hidden>
                 <img src="assets/images/naruto.avif" alt="Naruto Uzumaki Kurama Mode" class="naruto-hero-img" />
                 <div class="naruto-chakra-ring" aria-hidden="true"></div>
                 <div class="naruto-stage-badge">火影 // KURAMA MODE</div>
+              </div>
+              <div class="luffy-hero-stage" id="luffy-hero-stage" hidden>
+                <img src="assets/images/lufy.avif" alt="Monkey D. Luffy Gear 5 Nika" class="luffy-hero-img" />
+                <div class="luffy-cloud-halo" aria-hidden="true"></div>
+                <div class="luffy-stage-badge">太陽の神ニカ // GEAR 5</div>
               </div>
               <svg viewBox="0 0 360 220" class="anime-hero-svg" id="default-hero-svg" aria-hidden="true">
                 <defs>
@@ -791,6 +805,20 @@
     </div>
   </div>
 
+  <!-- Fullscreen Luffy Gear 5 Liberation & Bajrang Gun Animation Stage -->
+  <div class="luffy-stage" id="luffy-stage" aria-hidden="true">
+    <canvas id="luffy-canvas" class="rasengan-canvas"></canvas>
+    <div class="rasengan-core-wrap">
+      <div class="rasengan-shockwave"></div>
+      <div class="luffy-hagoromo-ring"></div>
+      <div class="luffy-sun-orb"></div>
+      <div class="rasengan-caption">
+        <span class="rasengan-jp">解放のドラム // GEAR 5</span>
+        <span class="rasengan-en">BAJRANG GUN!</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="anime-toast" id="rpg-toast" role="status" aria-live="polite">
     <span id="toast-message">System Ready</span>
@@ -815,6 +843,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v17"></script>
+  <script src="js/script.js?v=anime-v18"></script>
 </body>
 </html>
