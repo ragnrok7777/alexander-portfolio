@@ -129,11 +129,6 @@ body {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath fill='%2309090b' d='M0,0 L0,18 L4,14 L7,21 L10,19 L7,13 L13,13 Z'/%3E%3Cpath fill='%23d4af7a' d='M1,1 L1,15 L4,12 L7,19 L9,18 L6,12 L11,12 Z'/%3E%3Cpath fill='%23f4f4f5' d='M2,2 L2,12 L4,10 L6,15 L7,14 L5,10 L9,10 Z'/%3E%3C/svg%3E"), auto;
 }
 
-html[data-theme="light"] body {
-  background-image: radial-gradient(#d8d0bf 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
 a, button, input, textarea, select, [role="button"], .pixel-btn, .quest-screen-frame {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath fill='%2309090b' d='M6,0 L10,0 L10,4 L14,4 L14,8 L18,8 L18,12 L14,12 L14,16 L10,16 L10,20 L6,20 L6,16 L2,16 L2,12 L6,12 L6,8 L2,8 L2,4 L6,4 Z'/%3E%3Cpath fill='%23ebd2aa' d='M7,1 L9,1 L9,5 L13,5 L13,9 L17,9 L17,11 L13,11 L13,15 L9,15 L9,19 L7,19 L7,15 L3,15 L3,11 L7,11 L7,9 L3,9 L3,5 L7,5 Z'/%3E%3Cpath fill='%23d4af7a' d='M8,8 L12,8 L12,12 L8,12 Z'/%3E%3C/svg%3E"), pointer;
 }
