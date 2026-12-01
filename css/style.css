@@ -362,6 +362,23 @@ body.crt-enabled .crt-overlay {
     0 4px 16px var(--gta-pink-glow);
 }
 
+html[data-theme="light"] .pixel-btn-secondary {
+  background-color: var(--rpg-surface);
+  color: var(--gta-cyan);
+  text-shadow: none;
+  box-shadow:
+    inset -2px -2px 0px 0px rgba(0, 0, 0, 0.12),
+    inset 2px 2px 0px 0px rgba(0, 139, 163, 0.12),
+    0 4px 0px 0px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="light"] .pixel-btn-secondary:hover {
+  background-color: var(--rpg-gold-dim);
+  border-color: var(--gta-pink);
+  color: var(--gta-pink);
+  text-shadow: none;
+}
+
 .pixel-btn-sm {
   font-size: 0.55rem;
   padding: 6px 10px;
@@ -549,7 +566,7 @@ body.crt-enabled .crt-overlay {
 .hud-link {
   font-family: var(--font-pixel);
   font-size: 0.62rem;
-  color: #fff0f7;
+  color: var(--text-main);
   text-decoration: none;
   padding: 6px 10px;
   border: 1px solid transparent;
@@ -575,6 +592,13 @@ body.crt-enabled .crt-overlay {
   text-shadow: 0 0 8px var(--gta-pink-glow);
 }
 
+html[data-theme="light"] .hud-link:hover,
+html[data-theme="light"] .mobile-hud-link:hover {
+  color: var(--text-main);
+  background-color: var(--rpg-gold-dim);
+  text-shadow: none;
+}
+
 .hud-controls {
   display: flex;
   align-items: center;
@@ -593,7 +617,7 @@ body.crt-enabled .crt-overlay {
   right: 0;
   bottom: 0;
   z-index: 95;
-  background-color: rgba(9, 12, 16, 0.98);
+  background-color: var(--rpg-glass);
   padding: 24px var(--gutter);
   display: flex;
   flex-direction: column;
@@ -799,9 +823,13 @@ body.crt-enabled .crt-overlay {
   font-family: var(--font-retro);
   font-size: 1.55rem;
   line-height: 1.45;
-  color: #ffffff;
+  color: var(--text-main);
   min-height: 80px;
   text-shadow: 0 0 3px rgba(255, 255, 255, 0.4);
+}
+
+html[data-theme="light"] .dialogue-text {
+  text-shadow: none;
 }
 
 .dialogue-actions {

@@ -18,6 +18,7 @@
   let bgmPlaying = false;
   let bgmIntervalId = null;
   let currentVol = 0.75; // Louder, punchier arcade volume
+  let triggerMarioJumpRef = null;
 
   function initAudioContext() {
     if (!audioCtx) {
@@ -898,14 +899,20 @@
 
     // Interactive jumps on user input!
     window.addEventListener("click", (e) => {
-      // If not clicking a form control or button, Mario jumps!
-      if (!["INPUT", "TEXTAREA", "BUTTON", "A"].includes(e.target.tagName)) {
+      // Skip interactive controls, modals, and audio widget
+      if (!e.target.closest("button, a, input, textarea, select, label, .rpg-modal-backdrop, .arcade-cabinet-backdrop, .rpg-audio-widget")) {
         triggerMarioJump();
       }
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.code === "Space" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+      const activeTag = document.activeElement?.tagName;
+      const modalOpen = document.querySelector(".rpg-modal-backdrop.is-open, .arcade-cabinet-backdrop.is-open");
+      if (
+        e.code === "Space" &&
+        !modalOpen &&
+        !["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(activeTag)
+      ) {
         e.preventDefault();
         triggerMarioJump();
       }
@@ -930,6 +937,7 @@
       playBeep(700, 0.05);
       const isOpen = drawer.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", String(isOpen));
+      drawer.setAttribute("aria-hidden", String(!isOpen));
       menuBtn.querySelector("span").textContent = isOpen ? "✕" : "☰";
     });
 
@@ -937,6 +945,7 @@
       link.addEventListener("click", () => {
         drawer.classList.remove("is-open");
         menuBtn.setAttribute("aria-expanded", "false");
+        drawer.setAttribute("aria-hidden", "true");
         menuBtn.querySelector("span").textContent = "☰";
       });
     });
@@ -971,8 +980,10 @@
     let konamiIndex = 0;
 
     window.addEventListener("keydown", (e) => {
-      // Ignore if typing inside input or textarea
-      if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+      // Ignore if typing inside input/textarea, using modifier keys, or modal is open
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector(".rpg-modal-backdrop.is-open, .arcade-cabinet-backdrop.is-open")) return;
 
       // Section shortcuts
       if (keyMap[e.key]) {
@@ -995,11 +1006,11 @@
           playFanfare();
           showToast("★ CHEAT CODE UNLOCKED: 9999 HP & INFINITE MANA! ★");
 
-          // Temporarily boost HP & MP bars visually
+          // Boost HP & MP meter values visually
           const hpBar = document.querySelector(".hp-bar");
           const mpBar = document.querySelector(".mp-bar");
-          const hpVal = document.querySelector(".hp-text");
-          const mpVal = document.querySelector(".mp-text");
+          const hpVal = document.querySelector(".meter-val.hp-text");
+          const mpVal = document.querySelector(".meter-val.mp-text");
 
           if (hpBar) hpBar.style.boxShadow = "0 0 15px #ff5252";
           if (mpBar) mpBar.style.boxShadow = "0 0 15px #448aff";
@@ -1007,7 +1018,7 @@
           if (mpVal) mpVal.textContent = "9999 / 9999 (INFINITE)";
         }
       } else {
-        konamiIndex = 0;
+        konamiIndex = e.key === "ArrowUp" ? 1 : 0;
       }
     });
   }
@@ -1029,7 +1040,7 @@
       const message = (document.getElementById("message")?.value || "").trim();
 
       status.className = "form-status is-success";
-      status.textContent = "DISPATCH TRANSMITTED! PREPARING COURIER...";
+      status.textContent = "OPENING YOUR EMAIL CLIENT TO SEND DISPATCH...";
 
       // Open mailto fallback client
       const subject = encodeURIComponent(`[Quest Proposal] From ${name}`);
@@ -1287,6 +1298,9 @@
       isGameOver = false;
       isStageClear = false;
       coins = [];
+      keys.left = false;
+      keys.right = false;
+      keys.jump = false;
 
       if (overlay) overlay.style.display = "none";
 
@@ -1310,11 +1324,11 @@
         { x: 764, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
         { x: 796, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
 
-        // Staircase to Flagpole
-        { x: 1100, y: 260, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
-        { x: 1132, y: 228, w: 32, h: 64, isHit: false, bounceY: 0, type: "brick" },
-        { x: 1164, y: 196, w: 32, h: 96, isHit: false, bounceY: 0, type: "brick" },
-        { x: 1196, y: 164, w: 32, h: 128, isHit: false, bounceY: 0, type: "brick" }
+        // Staircase to Flagpole (flush with ground y=300)
+        { x: 1100, y: 260, w: 32, h: 40, isHit: false, bounceY: 0, type: "brick" },
+        { x: 1132, y: 228, w: 32, h: 72, isHit: false, bounceY: 0, type: "brick" },
+        { x: 1164, y: 196, w: 32, h: 104, isHit: false, bounceY: 0, type: "brick" },
+        { x: 1196, y: 164, w: 32, h: 136, isHit: false, bounceY: 0, type: "brick" }
       ];
 
       // Enemies (Goombas)
@@ -1353,6 +1367,9 @@
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
       isRunning = false;
+      keys.left = false;
+      keys.right = false;
+      keys.jump = false;
       if (gameLoopId) cancelAnimationFrame(gameLoopId);
       playBeep(420, 0.08, "square");
     }
@@ -1374,8 +1391,15 @@
 
     // Keyboard controls for game
     window.addEventListener("keydown", (e) => {
-      // Global shortcut [G] opens game if not in input
-      if ((e.key === "g" || e.key === "G") && !modal.classList.contains("is-open") && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+      // Global shortcut [G] opens game if not in input, no modifier, and no modal open
+      if (
+        (e.key === "g" || e.key === "G") &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !document.querySelector(".rpg-modal-backdrop.is-open, .arcade-cabinet-backdrop.is-open") &&
+        !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)
+      ) {
         openArcade();
         return;
       }
@@ -1405,6 +1429,12 @@
       if (!isRunning) return;
       if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+    });
+
+    window.addEventListener("blur", () => {
+      keys.left = false;
+      keys.right = false;
+      keys.jump = false;
     });
 
     // Mobile touch controls for arcade modal
@@ -1526,7 +1556,37 @@
         player.vx = Math.max(-player.speed, Math.min(player.speed, player.vx));
         player.vx *= 0.85;
 
+        // Horizontal movement & world bounds
         player.x += player.vx;
+        const maxWorldX = goalFlag.castleX + 100 - player.w;
+        if (player.x < 0) {
+          player.x = 0;
+          player.vx = 0;
+        } else if (player.x > maxWorldX) {
+          player.x = maxWorldX;
+          player.vx = 0;
+        }
+
+        // Horizontal collision with blocks (prevents walking through staircase/platforms)
+        blocks.forEach((b) => {
+          const by = b.y + b.bounceY;
+          if (
+            player.y + player.h > by + 4 &&
+            player.y < by + b.h - 4 &&
+            player.x + player.w > b.x &&
+            player.x < b.x + b.w
+          ) {
+            if (player.vx > 0) {
+              player.x = b.x - player.w;
+              player.vx = 0;
+            } else if (player.vx < 0) {
+              player.x = b.x + b.w;
+              player.vx = 0;
+            }
+          }
+        });
+
+        // Vertical movement & gravity
         player.y += player.vy;
         player.vy += player.gravity;
 
@@ -1545,18 +1605,19 @@
           player.grounded = false;
         }
 
-        // Platform & Block Collisions
+        // Vertical Platform & Block Collisions
         blocks.forEach((b) => {
           if (b.bounceY < 0) b.bounceY += 1;
 
           // Mario hits block from underside
           if (
             player.vy < 0 &&
-            player.x + player.w > b.x &&
-            player.x < b.x + b.w &&
+            player.x + player.w > b.x + 2 &&
+            player.x < b.x + b.w - 2 &&
             player.y <= b.y + b.h &&
             player.y >= b.y + b.h - 14
           ) {
+            player.y = b.y + b.h;
             player.vy = 2; // Bounce Mario head down
             b.bounceY = -8;
             if (!b.isHit && b.type === "mystery") {
@@ -1577,8 +1638,8 @@
           // Mario lands on top of block
           if (
             player.vy >= 0 &&
-            player.x + player.w > b.x + 4 &&
-            player.x < b.x + b.w - 4 &&
+            player.x + player.w > b.x + 2 &&
+            player.x < b.x + b.w - 2 &&
             player.y + player.h >= b.y + b.bounceY &&
             player.y + player.h <= b.y + b.bounceY + 14
           ) {
