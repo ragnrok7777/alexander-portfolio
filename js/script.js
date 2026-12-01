@@ -35,7 +35,59 @@
     }
   }
 
-  // Play short 8-bit retro sound blip
+  // Smooth Anime UI Tone Helper (soft envelope, zero harsh square buzz)
+  function playAnimeTone(freq, duration = 0.14, volume = 0.14, type = "sine", delay = 0) {
+    if (!sfxEnabled) return;
+    try {
+      initAudioContext();
+      if (!audioCtx || !masterGain || audioCtx.state !== "running") return;
+
+      const t = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(volume, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(t);
+      osc.stop(t + duration + 0.01);
+    } catch (e) {}
+  }
+
+  // Soft Crystalline Anime UI Hover Tick
+  function playAnimeHover() {
+    playAnimeTone(1174.66, 0.055, 0.045, "sine"); // D6 whisper ping
+  }
+
+  // Crisp Koto / Glass Pluck on Anime Button & Chip Click
+  function playAnimeClick() {
+    playAnimeTone(587.33, 0.11, 0.14, "triangle"); // D5 body
+    playAnimeTone(1174.66, 0.09, 0.07, "sine");    // D6 harmonic
+  }
+
+  // Japanese Pentatonic Anime Chime (Modals, Theme Switch, Skill Resonance)
+  function playAnimeChime() {
+    const scale = [587.33, 659.25, 880.0, 987.77, 1174.66]; // D5 E5 A5 B5 D6 (Yo scale)
+    scale.forEach((f, idx) => {
+      playAnimeTone(f, 0.24, 0.11, "sine", idx * 0.055);
+      playAnimeTone(f * 0.5, 0.22, 0.05, "triangle", idx * 0.055);
+    });
+  }
+
+  // Sparkling Anime Transmission / Success Chord
+  function playAnimeSuccess() {
+    const chord = [523.25, 659.25, 783.99, 987.77, 1174.66]; // Cmaj9 sparkle
+    chord.forEach((f, idx) => {
+      playAnimeTone(f, 0.34, 0.11, "sine", idx * 0.06);
+    });
+  }
+
+  // Bonus Mini-Game Retro SFX (used only inside the Mario mini-game modal)
   function playBeep(freq = 600, duration = 0.06, type = "square") {
     if (!sfxEnabled) return;
     try {
@@ -47,7 +99,7 @@
       osc.type = type;
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
-      gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
 
       osc.connect(gain);
@@ -58,14 +110,13 @@
     } catch (e) {}
   }
 
-  // Play 8-bit Quest Loot / Level-Up Jingle
   function playFanfare() {
     if (!sfxEnabled) return;
     try {
       initAudioContext();
       if (!audioCtx || !masterGain) return;
 
-      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+      const notes = [523.25, 659.25, 783.99, 1046.5];
       notes.forEach((freq, index) => {
         const startTime = audioCtx.currentTime + index * 0.11;
         const osc = audioCtx.createOscillator();
@@ -74,7 +125,7 @@
         osc.type = "square";
         osc.frequency.setValueAtTime(freq, startTime);
 
-        gain.gain.setValueAtTime(0.32, startTime);
+        gain.gain.setValueAtTime(0.26, startTime);
         gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.18);
 
         osc.connect(gain);
@@ -86,7 +137,6 @@
     } catch (e) {}
   }
 
-  // Play classic Mario 2-tone coin chime (B5 -> E6)
   function playCoinChime() {
     if (!sfxEnabled) return;
     try {
@@ -98,7 +148,7 @@
       osc.type = "square";
       osc.frequency.setValueAtTime(987.77, t);
       osc.frequency.setValueAtTime(1318.51, t + 0.08);
-      gain.gain.setValueAtTime(0.35, t);
+      gain.gain.setValueAtTime(0.28, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
       osc.connect(gain);
       gain.connect(masterGain);
@@ -160,56 +210,54 @@
   }
 
   /* ------------------------------------------------------------------------
-     Classic Upbeat 8-Bit Arcade / RPG Adventure Theme
-     4-Channel Synth: Lead (Square) + Octave Bass (Triangle) + Arp + Drums
+     Original Anime City-Pop / Lo-Fi Synth Soundtrack
+     4 Layers: Rhodes Maj7 Chords + Bell/Flute Melody + Sub Bass + Soft Groove
      ------------------------------------------------------------------------ */
   const NOTE = {
-    G2: 98.00, A2: 110.00, B2: 123.47,
+    E2: 82.41, F2: 87.31, G2: 98.00, A2: 110.00, B2: 123.47,
     C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
     C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
     C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
-    C6: 1046.50, R: 0
+    C6: 1046.50, D6: 1174.66, R: 0
   };
 
-  // 64-step (4 bars x 16 sixteenth notes) energetic arcade loop
+  // Expressive 64-step Anime Opening Melody (Fmaj7 -> G6 -> Em7 -> Am9)
   const LEAD_SEQ = [
-    // Bar 1 (C Major)
-    NOTE.E5, NOTE.R, NOTE.E5, NOTE.R, NOTE.G5, NOTE.R, NOTE.E5, NOTE.D5,
-    NOTE.C5, NOTE.R, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.R, NOTE.E5, NOTE.R,
-    // Bar 2 (F Major -> G Major)
-    NOTE.A5, NOTE.R, NOTE.G5, NOTE.F5, NOTE.E5, NOTE.R, NOTE.C5, NOTE.R,
-    NOTE.D5, NOTE.R, NOTE.E5, NOTE.D5, NOTE.B4, NOTE.R, NOTE.G4, NOTE.R,
-    // Bar 3 (A Minor -> F Major)
-    NOTE.E5, NOTE.R, NOTE.G5, NOTE.R, NOTE.A5, NOTE.R, NOTE.C6, NOTE.R,
-    NOTE.A5, NOTE.G5, NOTE.F5, NOTE.E5, NOTE.D5, NOTE.R, NOTE.F5, NOTE.R,
-    // Bar 4 (G Major Turnaround -> C)
-    NOTE.G5, NOTE.R, NOTE.E5, NOTE.D5, NOTE.C5, NOTE.R, NOTE.D5, NOTE.E5,
-    NOTE.G5, NOTE.R, NOTE.B4, NOTE.D5, NOTE.C5, NOTE.R, NOTE.R, NOTE.R
+    // Bar 1 (Fmaj7): warm uplifting phrase
+    NOTE.E5, NOTE.R, NOTE.G5, NOTE.R, NOTE.A5, NOTE.R, NOTE.R, NOTE.G5,
+    NOTE.E5, NOTE.R, NOTE.D5, NOTE.R, NOTE.C5, NOTE.R, NOTE.D5, NOTE.R,
+    // Bar 2 (G6): soaring rise
+    NOTE.D5, NOTE.R, NOTE.E5, NOTE.R, NOTE.G5, NOTE.R, NOTE.A5, NOTE.R,
+    NOTE.B5, NOTE.R, NOTE.A5, NOTE.R, NOTE.G5, NOTE.R, NOTE.R, NOTE.R,
+    // Bar 3 (Em7): emotional turn
+    NOTE.B5, NOTE.R, NOTE.C6, NOTE.R, NOTE.B5, NOTE.R, NOTE.G5, NOTE.R,
+    NOTE.E5, NOTE.R, NOTE.G5, NOTE.R, NOTE.A5, NOTE.R, NOTE.R, NOTE.R,
+    // Bar 4 (Am9): gentle resolution
+    NOTE.G5, NOTE.R, NOTE.E5, NOTE.R, NOTE.D5, NOTE.R, NOTE.C5, NOTE.R,
+    NOTE.D5, NOTE.R, NOTE.E5, NOTE.R, NOTE.C5, NOTE.R, NOTE.R, NOTE.R
   ];
 
   const BASS_SEQ = [
-    // Bar 1 (C octave bounce)
-    NOTE.C3, NOTE.R, NOTE.C4, NOTE.R, NOTE.G2, NOTE.R, NOTE.G3, NOTE.R,
-    NOTE.C3, NOTE.R, NOTE.C4, NOTE.R, NOTE.G2, NOTE.C3, NOTE.E3, NOTE.G3,
-    // Bar 2 (F -> G)
-    NOTE.F3, NOTE.R, NOTE.F4, NOTE.R, NOTE.C3, NOTE.R, NOTE.F3, NOTE.R,
-    NOTE.G3, NOTE.R, NOTE.D4, NOTE.R, NOTE.G2, NOTE.R, NOTE.B2, NOTE.D3,
-    // Bar 3 (Am -> F)
-    NOTE.A2, NOTE.R, NOTE.A3, NOTE.R, NOTE.E3, NOTE.R, NOTE.A3, NOTE.R,
-    NOTE.F3, NOTE.R, NOTE.C4, NOTE.R, NOTE.D3, NOTE.R, NOTE.F3, NOTE.A3,
-    // Bar 4 (G -> C)
-    NOTE.G3, NOTE.R, NOTE.D4, NOTE.R, NOTE.G2, NOTE.R, NOTE.G3, NOTE.R,
-    NOTE.C3, NOTE.R, NOTE.G2, NOTE.R, NOTE.C3, NOTE.R, NOTE.G2, NOTE.R
+    // Bar 1 (Fmaj7)
+    NOTE.F2, NOTE.R, NOTE.R, NOTE.R, NOTE.R, NOTE.R, NOTE.F2, NOTE.R,
+    NOTE.C3, NOTE.R, NOTE.R, NOTE.R, NOTE.F2, NOTE.R, NOTE.R, NOTE.R,
+    // Bar 2 (G6)
+    NOTE.G2, NOTE.R, NOTE.R, NOTE.R, NOTE.R, NOTE.R, NOTE.G2, NOTE.R,
+    NOTE.D3, NOTE.R, NOTE.R, NOTE.R, NOTE.G2, NOTE.R, NOTE.R, NOTE.R,
+    // Bar 3 (Em7)
+    NOTE.E2, NOTE.R, NOTE.R, NOTE.R, NOTE.R, NOTE.R, NOTE.E2, NOTE.R,
+    NOTE.B2, NOTE.R, NOTE.R, NOTE.R, NOTE.E2, NOTE.R, NOTE.R, NOTE.R,
+    // Bar 4 (Am9)
+    NOTE.A2, NOTE.R, NOTE.R, NOTE.R, NOTE.R, NOTE.R, NOTE.A2, NOTE.R,
+    NOTE.E3, NOTE.R, NOTE.R, NOTE.R, NOTE.G2, NOTE.R, NOTE.R, NOTE.R
   ];
 
-  const ARP_CHORDS = [
-    [NOTE.C4, NOTE.E4, NOTE.G4], // Bar 1
-    [NOTE.F4, NOTE.A4, NOTE.C5], // Bar 2a
-    [NOTE.G4, NOTE.B4, NOTE.D5], // Bar 2b
-    [NOTE.A4, NOTE.C5, NOTE.E5], // Bar 3a
-    [NOTE.F4, NOTE.A4, NOTE.C5], // Bar 3b
-    [NOTE.G4, NOTE.B4, NOTE.D5], // Bar 4a
-    [NOTE.C4, NOTE.E4, NOTE.G4], // Bar 4b
+  // Lush Anime Maj7 / Add9 Electric Piano Chords (triggered on each bar)
+  const ANIME_CHORDS = [
+    [NOTE.F3, NOTE.A3, NOTE.C4, NOTE.E4], // Fmaj7
+    [NOTE.G3, NOTE.B3, NOTE.D4, NOTE.E4], // G6
+    [NOTE.E3, NOTE.G3, NOTE.B3, NOTE.D4], // Em7
+    [NOTE.A3, NOTE.C4, NOTE.E4, NOTE.B4], // Am9
   ];
 
   let scoreIndex = 0;
@@ -226,33 +274,33 @@
     }
   }
 
-  function playKick(now) {
+  function playWarmKick(now) {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(145, now);
-    osc.frequency.exponentialRampToValueAtTime(42, now + 0.08);
-    gain.gain.setValueAtTime(0.28, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(115, now);
+    osc.frequency.exponentialRampToValueAtTime(40, now + 0.12);
+    gain.gain.setValueAtTime(0.26, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
     osc.connect(gain);
     gain.connect(masterGain);
     osc.start(now);
-    osc.stop(now + 0.095);
+    osc.stop(now + 0.15);
   }
 
-  function playSnare(now, isHat) {
+  function playSoftPerc(now, isShaker) {
     ensureNoiseBuffer();
     if (!noiseBuffer) return;
     const src = audioCtx.createBufferSource();
     src.buffer = noiseBuffer;
 
     const filter = audioCtx.createBiquadFilter();
-    filter.type = "highpass";
-    filter.frequency.setValueAtTime(isHat ? 5500 : 1600, now);
+    filter.type = isShaker ? "highpass" : "bandpass";
+    filter.frequency.setValueAtTime(isShaker ? 6500 : 1900, now);
 
     const gain = audioCtx.createGain();
-    const dur = isHat ? 0.028 : 0.085;
-    gain.gain.setValueAtTime(isHat ? 0.05 : 0.12, now);
+    const dur = isShaker ? 0.032 : 0.095;
+    gain.gain.setValueAtTime(isShaker ? 0.025 : 0.075, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
 
     src.connect(filter);
@@ -262,14 +310,20 @@
     src.stop(now + dur);
   }
 
-  function getChordForStep(step) {
-    if (step < 16) return ARP_CHORDS[0];
-    if (step < 24) return ARP_CHORDS[1];
-    if (step < 32) return ARP_CHORDS[2];
-    if (step < 40) return ARP_CHORDS[3];
-    if (step < 48) return ARP_CHORDS[4];
-    if (step < 56) return ARP_CHORDS[5];
-    return ARP_CHORDS[6];
+  function playRhodesChord(chord, now, dur) {
+    chord.forEach((freq) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    });
   }
 
   function startChiptuneBGM() {
@@ -278,7 +332,7 @@
     bgmPlaying = true;
     updateBGMUI();
 
-    const STEP_LEN = 0.108; // ~138 BPM 16th-note arcade groove
+    const STEP_LEN = 0.144; // ~104 BPM relaxed anime lo-fi groove
 
     function step() {
       if (!bgmPlaying || !audioCtx || !masterGain || document.hidden || audioCtx.state !== "running") return;
@@ -288,61 +342,69 @@
       const now = audioCtx.currentTime;
       const leadNote = LEAD_SEQ[idx];
       const bassNote = BASS_SEQ[idx];
-      const chord = getChordForStep(idx);
-      const arpNote = chord[idx % chord.length];
+      const barIdx = Math.floor(idx / 16);
 
       try {
-        // Channel 1: Lead Melody (Square Wave)
-        if (leadNote > 0) {
-          const leadOsc = audioCtx.createOscillator();
-          const leadGain = audioCtx.createGain();
-          leadOsc.type = "square";
-          leadOsc.frequency.setValueAtTime(leadNote, now);
-          leadGain.gain.setValueAtTime(0.11, now);
-          leadGain.gain.exponentialRampToValueAtTime(0.001, now + STEP_LEN * 1.45);
-          leadOsc.connect(leadGain);
-          leadGain.connect(masterGain);
-          leadOsc.start(now);
-          leadOsc.stop(now + STEP_LEN * 1.5);
+        // Layer 1: Warm Rhodes Maj7/Add9 Chord Pad (on beat 1 & gentle re-pluck on beat 3)
+        if (idx % 16 === 0) {
+          playRhodesChord(ANIME_CHORDS[barIdx], now, STEP_LEN * 14);
+        } else if (idx % 16 === 8) {
+          playRhodesChord(ANIME_CHORDS[barIdx], now, STEP_LEN * 7);
         }
 
-        // Channel 2: Warm NES Triangle Bass
+        // Layer 2: Expressive Anime Flute/Bell Lead
+        if (leadNote > 0) {
+          const leadOsc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const leadGain = audioCtx.createGain();
+
+          leadOsc.type = "triangle";
+          leadOsc.frequency.setValueAtTime(leadNote, now);
+          overtone.type = "sine";
+          overtone.frequency.setValueAtTime(leadNote * 2, now);
+
+          const overGain = audioCtx.createGain();
+          overGain.gain.setValueAtTime(0.22, now);
+
+          leadGain.gain.setValueAtTime(0.0001, now);
+          leadGain.gain.linearRampToValueAtTime(0.11, now + 0.018);
+          leadGain.gain.exponentialRampToValueAtTime(0.0001, now + STEP_LEN * 3.1);
+
+          leadOsc.connect(leadGain);
+          overtone.connect(overGain);
+          overGain.connect(leadGain);
+          leadGain.connect(masterGain);
+
+          leadOsc.start(now);
+          overtone.start(now);
+          leadOsc.stop(now + STEP_LEN * 3.2);
+          overtone.stop(now + STEP_LEN * 3.2);
+        }
+
+        // Layer 3: Warm Round Sub-Bass
         if (bassNote > 0) {
           const bassOsc = audioCtx.createOscillator();
           const bassGain = audioCtx.createGain();
-          bassOsc.type = "triangle";
+          bassOsc.type = "sine";
           bassOsc.frequency.setValueAtTime(bassNote, now);
-          bassGain.gain.setValueAtTime(0.24, now);
-          bassGain.gain.exponentialRampToValueAtTime(0.001, now + STEP_LEN * 1.3);
+          bassGain.gain.setValueAtTime(0.0001, now);
+          bassGain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+          bassGain.gain.exponentialRampToValueAtTime(0.0001, now + STEP_LEN * 3.5);
           bassOsc.connect(bassGain);
           bassGain.connect(masterGain);
           bassOsc.start(now);
-          bassOsc.stop(now + STEP_LEN * 1.35);
+          bassOsc.stop(now + STEP_LEN * 3.6);
         }
 
-        // Channel 3: Shimmering 8-Bit Arpeggio Backing
-        if (idx % 2 === 0 && arpNote > 0) {
-          const arpOsc = audioCtx.createOscillator();
-          const arpGain = audioCtx.createGain();
-          arpOsc.type = "square";
-          arpOsc.frequency.setValueAtTime(arpNote, now);
-          arpGain.gain.setValueAtTime(0.035, now);
-          arpGain.gain.exponentialRampToValueAtTime(0.001, now + STEP_LEN * 0.9);
-          arpOsc.connect(arpGain);
-          arpGain.connect(masterGain);
-          arpOsc.start(now);
-          arpOsc.stop(now + STEP_LEN * 0.95);
-        }
-
-        // Channel 4: 8-Bit Drum Groove (Kick on 1/3, Snare on 2/4, Hats on offbeats)
+        // Layer 4: Smooth Anime Lo-Fi Drums
         const beatPos = idx % 16;
-        if (beatPos === 0 || beatPos === 8 || beatPos === 10) {
-          playKick(now);
+        if (beatPos === 0 || beatPos === 10) {
+          playWarmKick(now);
         }
         if (beatPos === 4 || beatPos === 12) {
-          playSnare(now, false);
+          playSoftPerc(now, false);
         } else if (beatPos % 2 === 0) {
-          playSnare(now, true);
+          playSoftPerc(now, true);
         }
       } catch (e) {}
     }
@@ -395,7 +457,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Sound Effects & BGM Control
+     3. Anime Sound Effects & Soundtrack Control
      ------------------------------------------------------------------------ */
   function initAudioControls() {
     const sfxBtn = document.getElementById("sfx-toggle");
@@ -407,7 +469,6 @@
       bgmUserPaused = localStorage.getItem("rpg-bgm") === "off";
     } catch (e) {}
 
-    // Attempt immediate autoplay on visit; if browser suspends audio, unlock on first gesture
     if (!bgmUserPaused) {
       startChiptuneBGM();
     }
@@ -441,33 +502,33 @@
       sfxBtn.addEventListener("click", () => {
         sfxEnabled = !sfxEnabled;
         sfxText.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
-        if (sfxEnabled) playBeep(750, 0.06);
-        showToast(sfxEnabled ? "Sound FX: ON" : "Sound FX: MUTED");
+        if (sfxEnabled) playAnimeChime();
+        showToast(sfxEnabled ? "Anime SFX: ON" : "Anime SFX: MUTED");
       });
     }
 
     if (bgmBtn) {
       bgmBtn.addEventListener("click", () => {
-        playBeep(650, 0.04);
+        playAnimeClick();
         if (justUnlockedAudio || (bgmPlaying && audioCtx && audioCtx.state === "suspended")) {
           justUnlockedAudio = false;
           bgmUserPaused = false;
           try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
           initAudioContext();
           updateBGMUI();
-          showToast("8-Bit BGM Playing");
+          showToast("Anime Soundtrack Playing");
           return;
         }
         if (bgmPlaying) {
           bgmUserPaused = true;
           try { localStorage.setItem("rpg-bgm", "off"); } catch (e) {}
           stopChiptuneBGM();
-          showToast("8-Bit BGM Paused");
+          showToast("Soundtrack Paused");
         } else {
           bgmUserPaused = false;
           try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
           startChiptuneBGM();
-          showToast("8-Bit BGM Playing");
+          showToast("Anime Soundtrack Playing");
         }
       });
     }
@@ -481,11 +542,10 @@
       });
     }
 
-    // Attach click sound to all buttons & links with .pixel-btn
-    document.querySelectorAll(".pixel-btn, .hud-link").forEach((el) => {
-      el.addEventListener("click", () => {
-        playBeep(880, 0.04, "square");
-      });
+    // Attach crisp anime UI hover & click chimes across all anime interactive elements
+    document.querySelectorAll(".anime-btn, .anime-pill-btn, .anime-icon-btn, .nav-link, .channel-row").forEach((el) => {
+      el.addEventListener("mouseenter", playAnimeHover);
+      el.addEventListener("click", playAnimeClick);
     });
   }
 
@@ -509,7 +569,7 @@
     updateLabel(current);
 
     themeBtn.addEventListener("click", () => {
-      playBeep(1100, 0.07, "triangle");
+      playAnimeChime();
       const active = root.getAttribute("data-theme") === "light" ? "light" : "dark";
       const next = active === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
@@ -536,11 +596,11 @@
       if (charIdx < fullText.length) {
         el.textContent += fullText[charIdx];
         charIdx += 1;
-        // Subtle blip on letters occasionally
-        if (charIdx % 4 === 0) {
-          playBeep(320, 0.02, "triangle");
+        // Soft Visual Novel text tick
+        if (charIdx % 5 === 0) {
+          playAnimeTone(880, 0.03, 0.025, "sine");
         }
-        typingTimer = setTimeout(typeChar, 24);
+        typingTimer = setTimeout(typeChar, 22);
       }
     }
 
@@ -552,7 +612,7 @@
         clearTimeout(typingTimer);
         el.textContent = fullText;
         charIdx = fullText.length;
-        playBeep(600, 0.04);
+        playAnimeClick();
       }
     });
   }
@@ -700,39 +760,39 @@
       // Ignore if typing inside input/textarea, using modifier keys, or modal is open
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (document.querySelector(".rpg-modal-backdrop.is-open, .arcade-cabinet-backdrop.is-open")) return;
+      if (document.querySelector(".anime-modal-backdrop.is-open, .arcade-cabinet-backdrop.is-open")) return;
 
       // Section shortcuts
       if (keyMap[e.key]) {
         e.preventDefault();
         const target = document.querySelector(keyMap[e.key]);
         if (target) {
-          playBeep(920, 0.07);
+          playAnimeClick();
           target.scrollIntoView({ behavior: "smooth" });
-          showToast(`NAVIGATING TO [${keyMap[e.key].replace("#", "").toUpperCase()}]`);
+          showToast(`CHAPTER // ${keyMap[e.key].replace("#", "").toUpperCase()}`);
         }
       }
 
       // Konami code detection
       if (e.key.toLowerCase() === KONAMI[konamiIndex].toLowerCase()) {
         konamiIndex += 1;
-        playBeep(450 + konamiIndex * 80, 0.05);
+        playAnimeTone(523.25 + konamiIndex * 65, 0.08, 0.09, "triangle");
 
         if (konamiIndex === KONAMI.length) {
           konamiIndex = 0;
-          playFanfare();
-          showToast("★ CHEAT CODE UNLOCKED: 9999 HP & INFINITE MANA! ★");
+          playAnimeSuccess();
+          showToast("★ LIMIT BREAK UNLOCKED // OVERDRIVE MODE ★");
 
-          // Boost HP & MP meter values visually
-          const hpBar = document.querySelector(".hp-bar");
-          const mpBar = document.querySelector(".mp-bar");
-          const hpVal = document.querySelector(".meter-val.hp-text");
-          const mpVal = document.querySelector(".meter-val.mp-text");
-
-          if (hpBar) hpBar.style.boxShadow = "0 0 15px #ff5252";
-          if (mpBar) mpBar.style.boxShadow = "0 0 15px #448aff";
-          if (hpVal) hpVal.textContent = "9999 / 9999 (GOD MODE)";
-          if (mpVal) mpVal.textContent = "9999 / 9999 (INFINITE)";
+          // Highlight the hero anime showcase card
+          const frameCard = document.querySelector(".anime-frame-card");
+          const frameStatus = document.querySelector(".frame-status");
+          if (frameCard) {
+            frameCard.style.boxShadow = "0 0 36px rgba(255, 77, 109, 0.45)";
+            frameCard.style.borderColor = "#ff4d6d";
+          }
+          if (frameStatus) {
+            frameStatus.textContent = "★ OVERDRIVE // LIMIT BREAK ★";
+          }
         }
       } else {
         konamiIndex = e.key === "ArrowUp" ? 1 : 0;
@@ -750,7 +810,7 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      playFanfare();
+      playAnimeSuccess();
 
       const name = (document.getElementById("name")?.value || "").trim();
       const email = (document.getElementById("email")?.value || "").trim();
@@ -860,14 +920,14 @@
     function openModal() {
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
-      playBeep(780, 0.08, "square");
+      playAnimeChime();
       document.body.style.overflow = "hidden";
     }
 
     function closeModal() {
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
-      playBeep(420, 0.08, "square");
+      playAnimeClick();
       document.body.style.overflow = "";
     }
 
@@ -888,7 +948,7 @@
       copyBtn.addEventListener("click", () => {
         const email = emailEl.textContent || "ag8634557@gmail.com";
         navigator.clipboard.writeText(email).then(() => {
-          playFanfare();
+          playAnimeSuccess();
           const origText = copyBtn.innerHTML;
           copyBtn.innerHTML = "<span>✔ COPIED TO CLIPBOARD!</span>";
           setTimeout(() => {
@@ -1193,7 +1253,7 @@
         !e.ctrlKey &&
         !e.metaKey &&
         !e.altKey &&
-        !document.querySelector(".rpg-modal-backdrop.is-open, .arcade-cabinet-backdrop.is-open") &&
+        !document.querySelector(".anime-modal-backdrop.is-open, .arcade-cabinet-backdrop.is-open") &&
         !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)
       ) {
         openArcade();
@@ -1761,11 +1821,44 @@
   }
 
   /* ------------------------------------------------------------------------
+     Anime Skill Chips Interactive Pentatonic Feedback
+     ------------------------------------------------------------------------ */
+  function initSkillChips() {
+    const chips = document.querySelectorAll(".skill-chip");
+    if (!chips.length) return;
+
+    const pentatonic = [587.33, 659.25, 783.99, 880.0, 987.77, 1174.66, 1318.51, 1567.98];
+
+    chips.forEach((chip, index) => {
+      chip.addEventListener("mouseenter", () => {
+        playAnimeHover();
+      });
+
+      chip.addEventListener("click", (e) => {
+        const note = pentatonic[index % pentatonic.length];
+        playAnimeTone(note, 0.18, 0.12, "triangle");
+        playAnimeTone(note * 1.5, 0.14, 0.05, "sine", 0.04);
+
+        const rect = chip.getBoundingClientRect();
+        const x = e.clientX || rect.left + rect.width / 2;
+        const y = e.clientY || rect.top + rect.height / 2;
+        createClickSparkles(x, y);
+
+        const label = chip.textContent.trim();
+        if (label) {
+          showToast(`SKILL // ${label.toUpperCase()}`);
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialization
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
     initArcadeGameCounters();
     initClickSparkles();
+    initSkillChips();
     initResumeModal();
     initPlayableArcadeGame();
     initAudioControls();

@@ -1,103 +1,67 @@
 /* ==========================================================================
-   ALEXANDER // ANIME HUD & VISUAL NOVEL PORTFOLIO STYLESHEET
+   ALEXANDER GEORGE // ORIGINAL ANIME STUDIO PORTFOLIO STYLESHEET
    Themes: Tokyo Midnight (Dark) & Kyoto Sakura Paper (Light)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Design Tokens & Dual Anime Themes
+   1. Design Tokens
    -------------------------------------------------------------------------- */
 :root {
-  /* Tokyo Midnight Anime Palette (Default) */
-  --rpg-bg: #0b0d17;
-  --rpg-bg-alt: #121526;
-  --rpg-surface: #15192b;
-  --rpg-surface-hover: #1d2238;
-  --rpg-glass: rgba(11, 13, 23, 0.88);
+  /* Tokyo Midnight (Dark Default) */
+  --bg: #090b14;
+  --bg-elevated: #111424;
+  --surface: rgba(18, 22, 38, 0.86);
+  --surface-solid: #14182a;
+  --surface-hover: #1b2139;
+  --glass: rgba(9, 11, 20, 0.86);
 
-  /* Anime Accents: Sakura Crimson, Sky Spirit & Amber Gold */
-  --gta-pink: #ff4d6d;
-  --gta-pink-glow: rgba(255, 77, 109, 0.16);
-  --gta-orange: #f97316;
-  --gta-yellow: #fbbf24;
-  --gta-cyan: #38bdf8;
-  --gta-cyan-glow: rgba(56, 189, 248, 0.16);
-  --gta-purple: #a78bfa;
+  --accent: #ff4d6d;
+  --accent-soft: rgba(255, 77, 109, 0.14);
+  --accent-2: #38bdf8;
+  --accent-2-soft: rgba(56, 189, 248, 0.12);
+  --gold: #fbbf24;
+  --emerald: #4ade80;
 
-  /* Semantic Mappings */
-  --rpg-gold: #ff4d6d;
-  --rpg-gold-light: #ff758f;
-  --rpg-gold-dim: rgba(255, 77, 109, 0.12);
-  --rpg-gold-border: #ff4d6d;
-
-  /* Status Bars */
-  --rpg-hp: #ff4d6d;
-  --rpg-hp-bg: rgba(255, 77, 109, 0.18);
-  --rpg-mp: #38bdf8;
-  --rpg-mp-bg: rgba(56, 189, 248, 0.18);
-  --rpg-exp: #fbbf24;
-  --rpg-exp-bg: rgba(251, 191, 36, 0.18);
-  --rpg-purple: #c4b5fd;
-
-  /* Text Hierarchy */
-  --text-main: #f8fafc;
+  --text: #f8fafc;
   --text-muted: #94a3b8;
   --text-dim: #64748b;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(255, 77, 109, 0.45);
 
-  /* Panel Outlines */
-  --pixel-border-color: #262c45;
-  --pixel-highlight: rgba(255, 77, 109, 0.28);
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
-  /* Typography */
-  --font-pixel: "Chakra Petch", sans-serif;
-  --font-screen: "Chakra Petch", sans-serif;
-  --font-retro: "Plus Jakarta Sans", sans-serif;
-  --font-mono: "Plus Jakarta Sans", sans-serif;
-  --font-code: "JetBrains Mono", monospace;
-
-  /* Layout */
   --header-h: 72px;
-  --container-w: 1160px;
-  --gutter: 20px;
+  --container-w: 1180px;
+  --gutter: 24px;
 }
 
-/* Kyoto Sakura Paper (Light Day Theme) */
+/* Kyoto Sakura Paper (Light Theme) */
 html[data-theme="light"] {
-  --rpg-bg: #faf7f5;
-  --rpg-bg-alt: #f2ece9;
-  --rpg-surface: #ffffff;
-  --rpg-surface-hover: #fff1f2;
-  --rpg-glass: rgba(250, 247, 245, 0.92);
+  --bg: #faf6f3;
+  --bg-elevated: #f2ebe6;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-hover: #fff1f2;
+  --glass: rgba(250, 246, 243, 0.92);
 
-  --gta-pink: #e11d48;
-  --gta-pink-glow: rgba(225, 29, 72, 0.12);
-  --gta-orange: #ea580c;
-  --gta-yellow: #d97706;
-  --gta-cyan: #0284c7;
-  --gta-cyan-glow: rgba(2, 132, 199, 0.12);
+  --accent: #e11d48;
+  --accent-soft: rgba(225, 29, 72, 0.1);
+  --accent-2: #0284c7;
+  --accent-2-soft: rgba(2, 132, 199, 0.1);
+  --gold: #d97706;
+  --emerald: #16a34a;
 
-  --rpg-gold: #e11d48;
-  --rpg-gold-light: #be123c;
-  --rpg-gold-dim: rgba(225, 29, 72, 0.09);
-  --rpg-gold-border: #e11d48;
-
-  --rpg-hp: #e11d48;
-  --rpg-hp-bg: rgba(225, 29, 72, 0.12);
-  --rpg-mp: #0284c7;
-  --rpg-mp-bg: rgba(2, 132, 199, 0.12);
-  --rpg-exp: #d97706;
-  --rpg-exp-bg: rgba(217, 119, 6, 0.12);
-  --rpg-purple: #7c3aed;
-
-  --text-main: #0f172a;
+  --text: #0f172a;
   --text-muted: #475569;
   --text-dim: #64748b;
-
-  --pixel-border-color: #d6d3d1;
-  --pixel-highlight: rgba(225, 29, 72, 0.2);
+  --border: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(225, 29, 72, 0.45);
 }
 
 /* --------------------------------------------------------------------------
-   2. Reset & Global Base
+   2. Reset & Base
    -------------------------------------------------------------------------- */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -107,8 +71,8 @@ html[data-theme="light"] {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 20px);
-  background-color: var(--rpg-bg);
+  scroll-padding-top: calc(var(--header-h) + 24px);
+  background-color: var(--bg);
   color-scheme: dark;
 }
 
@@ -117,60 +81,82 @@ html[data-theme="light"] {
 }
 
 body {
-  background-color: var(--rpg-bg);
-  background-image: radial-gradient(circle at 18% 12%, rgba(255, 77, 109, 0.08), transparent 42%),
-                    radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.07), transparent 45%);
-  color: var(--text-main);
-  font-family: var(--font-mono);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 8%, rgba(255, 77, 109, 0.11), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 85% 20%, rgba(56, 189, 248, 0.08), transparent 70%);
+  color: var(--text);
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  position: relative;
   min-height: 100vh;
 }
 
 html[data-theme="light"] body {
-  background-image: radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.06), transparent 42%),
-                    radial-gradient(circle at 85% 20%, rgba(2, 132, 199, 0.05), transparent 45%);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 8%, rgba(225, 29, 72, 0.07), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 85% 20%, rgba(2, 132, 199, 0.06), transparent 70%);
 }
 
-.pixel-click-sparkle {
+.anime-canvas {
   position: fixed;
-  width: 6px;
-  height: 6px;
-  border-radius: 50% 0 50% 0;
-  pointer-events: none;
-  z-index: 9999;
-  animation: sparkleBurst 0.45s ease-out forwards;
-}
-
-@keyframes sparkleBurst {
-  0% {
-    transform: translate(0, 0) scale(1.2) rotate(0deg);
-    opacity: 0.95;
-  }
-  100% {
-    transform: translate(var(--dx), var(--dy)) scale(0.25) rotate(120deg);
-    opacity: 0;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   3. Background Canvas (Drifting Sakura Petals)
-   -------------------------------------------------------------------------- */
-.rpg-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
   z-index: 0;
   pointer-events: none;
 }
 
+/* Vertical Japanese Side Rail */
+.anime-side-rail {
+  display: none;
+}
+
+@media (min-width: 1320px) {
+  .anime-side-rail {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--text-dim);
+    user-select: none;
+  }
+
+  .rail-line {
+    width: 1px;
+    height: 54px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+}
+
+.pixel-click-sparkle {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 70% 0 70% 0;
+  pointer-events: none;
+  z-index: 9999;
+  animation: petalSparkle 0.55s ease-out forwards;
+}
+
+@keyframes petalSparkle {
+  0% { transform: translate(0, 0) scale(1.2) rotate(0deg); opacity: 0.95; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.25) rotate(140deg); opacity: 0; }
+}
+
 /* --------------------------------------------------------------------------
-   4. Anime UI Containers & Section Headers
+   3. Layout Containers & Section Headers
    -------------------------------------------------------------------------- */
 .container {
   width: min(100% - (var(--gutter) * 2), var(--container-w));
@@ -182,295 +168,225 @@ html[data-theme="light"] body {
 .section {
   position: relative;
   z-index: 2;
-  padding-block: 68px;
+  padding-block: 72px;
 }
 
-.section-title-wrap {
-  margin-bottom: 32px;
-  padding-left: 14px;
-  border-left: 4px solid var(--gta-pink);
+.section-head {
+  margin-bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.section-sub {
-  font-family: var(--font-code);
-  font-size: 0.78rem;
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 700;
+  color: var(--accent);
   letter-spacing: 0.14em;
-  color: var(--gta-pink);
-  display: block;
-  margin-bottom: 4px;
-  text-transform: uppercase;
 }
 
 .section-heading {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: clamp(1.35rem, 3.2vw, 2rem);
-  letter-spacing: 0.03em;
-  color: var(--text-main);
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.15;
 }
 
-/* Anime HUD Card Panel */
-.pixel-box {
-  background-color: var(--rpg-surface);
-  border: 1.5px solid var(--pixel-border-color);
-  border-radius: 2px 16px 2px 16px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+/* Base Anime Glass Panel */
+.anime-panel {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pixel-box:hover {
-  border-color: var(--gta-pink);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--pixel-highlight);
+.anime-panel:hover {
+  border-color: var(--border-strong);
 }
 
-html[data-theme="light"] .pixel-box {
-  border: 2px solid #1e293b;
-  box-shadow: 5px 5px 0px rgba(30, 41, 59, 0.14);
+html[data-theme="light"] .anime-panel {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
 }
 
-html[data-theme="light"] .pixel-box:hover {
-  border-color: var(--gta-pink);
-  box-shadow: 5px 5px 0px rgba(225, 29, 72, 0.25);
-}
-
-.pixel-box-header {
+.panel-mini-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 11px 16px;
-  background-color: var(--rpg-bg-alt);
-  border-bottom: 1.5px solid var(--pixel-border-color);
-  font-family: var(--font-pixel);
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mini-head-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  color: var(--gta-pink);
-}
-
-html[data-theme="light"] .pixel-box-header {
-  border-bottom: 2px solid #1e293b;
-}
-
-.box-title {
-  text-transform: uppercase;
-  color: var(--gta-pink);
-}
-
-.status-indicator {
-  font-family: var(--font-code);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #4ade80;
-  letter-spacing: 0.06em;
-}
-
-html[data-theme="light"] .status-indicator {
-  color: #16a34a;
-}
-
-.pixel-box-content {
-  padding: 20px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
 }
 
 /* --------------------------------------------------------------------------
-   5. Anime Katana-Cut Buttons & Controls
+   4. Original Anime Katana-Sweep Buttons
    -------------------------------------------------------------------------- */
-.pixel-btn {
+.anime-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-family: var(--font-pixel);
+  padding: 12px 22px;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  padding: 10px 16px;
-  color: var(--text-main);
-  background-color: var(--rpg-surface);
-  border: 1.5px solid var(--pixel-border-color);
-  border-radius: 2px 10px 2px 10px;
-  cursor: pointer;
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
   text-decoration: none;
-  text-transform: uppercase;
-  user-select: none;
-  transition: background-color 0.14s, border-color 0.14s, transform 0.1s, box-shadow 0.14s, color 0.14s;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.pixel-btn:hover {
-  background-color: var(--rpg-surface-hover);
-  border-color: var(--gta-pink);
-  color: var(--gta-pink);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+.anime-btn .btn-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateX(-102%) skewX(-12deg);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
 }
 
-.pixel-btn:active {
-  transform: translateY(1px);
+.anime-btn .btn-label {
+  position: relative;
+  z-index: 1;
 }
 
-.pixel-btn-primary {
-  background: linear-gradient(135deg, #ff4d6d 0%, #e11d48 100%);
+.anime-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
-  border-color: #ff758f;
-  box-shadow: 0 6px 18px rgba(255, 77, 109, 0.28);
+  box-shadow: 0 8px 24px rgba(255, 77, 109, 0.28);
 }
 
-.pixel-btn-primary:hover {
-  background: linear-gradient(135deg, #ff637f 0%, #f43f5e 100%);
+.anime-btn-primary .btn-bg {
+  background: #0f172a;
+}
+
+html[data-theme="light"] .anime-btn-primary .btn-bg {
+  background: #1e293b;
+}
+
+.anime-btn-primary:hover .btn-bg {
+  transform: translateX(0) skewX(0deg);
+}
+
+.anime-btn-primary:hover {
+  border-color: var(--text);
   color: #ffffff;
-  border-color: #fda4af;
-  box-shadow: 0 8px 22px rgba(255, 77, 109, 0.4);
+  transform: translateY(-2px);
 }
 
-.pixel-btn-secondary {
-  background-color: var(--rpg-bg-alt);
-  border-color: var(--pixel-border-color);
-  color: var(--text-main);
+.anime-btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
 }
 
-.pixel-btn-secondary:hover {
-  background-color: var(--rpg-gold-dim);
-  border-color: var(--gta-pink);
-  color: var(--gta-pink);
-}
-
-html[data-theme="light"] .pixel-btn {
-  border-width: 2px;
-  border-color: #1e293b;
-  box-shadow: 3px 3px 0px rgba(30, 41, 59, 0.16);
-}
-
-html[data-theme="light"] .pixel-btn-primary {
-  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+.anime-btn-ghost:hover {
+  border-color: var(--accent);
   color: #ffffff;
-  border-color: #1e293b;
-  box-shadow: 3px 3px 0px #1e293b;
+  transform: translateY(-2px);
 }
 
-html[data-theme="light"] .pixel-btn-primary:hover {
-  color: #ffffff;
-  box-shadow: 4px 4px 0px #1e293b;
+.anime-btn-ghost:hover .btn-bg {
+  transform: translateX(0) skewX(0deg);
 }
 
-html[data-theme="light"] .pixel-btn-secondary {
-  background-color: #ffffff;
-  color: #0f172a;
-}
-
-html[data-theme="light"] .pixel-btn-secondary:hover {
-  background-color: #fff1f2;
-  border-color: #e11d48;
-  color: #e11d48;
-}
-
-.pixel-btn-sm {
-  font-size: 0.7rem;
-  padding: 6px 11px;
-}
-
-.pixel-btn-block {
+.anime-btn-full {
   width: 100%;
 }
 
-/* --------------------------------------------------------------------------
-   6. Anime Rank Tags & Badges
-   -------------------------------------------------------------------------- */
-.rpg-tag {
-  display: inline-block;
-  font-family: var(--font-code);
-  font-size: 0.68rem;
+.anime-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 4px;
-  border: 1px solid currentColor;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-.tag-gold {
-  color: var(--gta-pink);
-  background-color: rgba(255, 77, 109, 0.1);
-  border-color: rgba(255, 77, 109, 0.4);
+.anime-pill-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
-.tag-green {
-  color: #4ade80;
-  background-color: rgba(74, 222, 128, 0.1);
-  border-color: rgba(74, 222, 128, 0.35);
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
 }
 
-.tag-blue {
-  color: var(--gta-cyan);
-  background-color: rgba(56, 189, 248, 0.1);
-  border-color: rgba(56, 189, 248, 0.35);
+.mini-score-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0.85;
 }
 
-.tag-purple {
-  color: var(--rpg-purple);
-  background-color: rgba(167, 139, 250, 0.1);
-  border-color: rgba(167, 139, 250, 0.35);
+.anime-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
 }
 
-html[data-theme="light"] .tag-gold {
-  color: #be123c;
-  background-color: rgba(225, 29, 72, 0.09);
-  border-color: rgba(225, 29, 72, 0.35);
-}
-
-html[data-theme="light"] .tag-green {
-  color: #15803d;
-  background-color: rgba(21, 128, 61, 0.09);
-  border-color: rgba(21, 128, 61, 0.35);
-}
-
-html[data-theme="light"] .tag-blue {
-  color: #0369a1;
-  background-color: rgba(2, 132, 199, 0.09);
-  border-color: rgba(2, 132, 199, 0.35);
-}
-
-html[data-theme="light"] .tag-purple {
-  color: #6d28d9;
-  background-color: rgba(124, 58, 237, 0.09);
-  border-color: rgba(124, 58, 237, 0.35);
-}
-
-.live-pulse {
-  animation: pulseBlink 1.6s infinite;
-}
-
-@keyframes pulseBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
+.anime-icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* --------------------------------------------------------------------------
-   7. Anime HUD Top Bar / Navigation
+   5. Floating Header & Mobile Drawer
    -------------------------------------------------------------------------- */
-.hud-header {
+.anime-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: var(--header-h);
   z-index: 100;
-  background-color: var(--rpg-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1.5px solid var(--pixel-border-color);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
 }
 
-html[data-theme="light"] .hud-header {
-  border-bottom: 2px solid #1e293b;
-}
-
-.hud-inner {
+.header-inner {
   height: 100%;
   display: flex;
   align-items: center;
@@ -478,7 +394,7 @@ html[data-theme="light"] .hud-header {
   gap: 14px;
 }
 
-.hud-brand {
+.brand-lockup {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -486,889 +402,809 @@ html[data-theme="light"] .hud-header {
   color: inherit;
 }
 
-.hud-avatar-icon {
-  font-size: 1.65rem;
-  line-height: 1;
+.brand-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(255, 77, 109, 0.3);
 }
 
-.hud-brand-text {
+.brand-meta {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  line-height: 1.15;
 }
 
-.hud-player-name {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--text-main);
-  letter-spacing: 0.08em;
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
 }
 
-.hud-player-class {
-  font-family: var(--font-code);
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--gta-pink);
-  letter-spacing: 0.06em;
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--accent);
 }
 
-/* Arcade Mini-Game HUD Stats */
-.hud-arcade-stats {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
+.main-nav {
+  display: none;
 }
 
-.hud-stat-pill {
+.nav-list {
   display: flex;
   align-items: center;
   gap: 6px;
-  background-color: var(--rpg-surface);
-  border: 1px solid var(--pixel-border-color);
+  list-style: none;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
   border-radius: 6px;
-  padding: 4px 9px;
-  font-family: var(--font-code);
-  font-size: 0.72rem;
-  font-weight: 700;
-  transition: transform 0.15s, border-color 0.15s;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s, background-color 0.15s;
 }
 
-.hud-arcade-stats:hover .hud-stat-pill {
-  border-color: var(--gta-pink);
-  transform: translateY(-1px);
+.nav-link:hover {
+  color: var(--text);
+  background: var(--accent-soft);
 }
 
-.hud-coin-pill {
-  color: var(--gta-yellow);
+.nav-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
 }
 
-.hud-coin-pill.coin-bump {
-  animation: coinBump 0.25s ease-out;
-  border-color: var(--gta-yellow);
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-@keyframes coinBump {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.15); }
-  100% { transform: scale(1); }
+.mobile-toggle-btn {
+  display: inline-flex;
 }
 
-.hud-score-pill {
-  color: var(--text-main);
-}
-
-.hud-stat-label {
-  font-size: 0.65rem;
-  color: var(--gta-pink);
-}
-
-@media (max-width: 580px) {
-  .hud-score-pill {
+@media (max-width: 560px) {
+  .mini-score-chip {
     display: none;
   }
 }
 
-.hud-nav {
-  display: none;
-}
-
-.hud-nav-list {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  list-style: none;
-}
-
-.hud-link {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.78rem;
-  color: var(--text-main);
-  text-decoration: none;
-  padding: 6px 10px;
-  border-radius: 4px;
-  border: 1px solid transparent;
-  transition: color 0.14s, border-color 0.14s, background-color 0.14s;
-  letter-spacing: 0.05em;
-}
-
-.hud-link:hover {
-  color: var(--gta-pink);
-  border-color: var(--gta-pink);
-  background-color: var(--rpg-gold-dim);
-}
-
-.link-key {
-  font-family: var(--font-code);
-  font-size: 0.7rem;
-  color: var(--gta-pink);
-  margin-right: 4px;
-}
-
-.hud-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.hud-menu-btn {
-  display: inline-flex;
-}
-
-/* Mobile Anime Drawer */
-.mobile-hud {
+/* Mobile Drawer */
+.mobile-drawer {
   position: fixed;
   top: var(--header-h);
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 95;
-  background-color: var(--rpg-glass);
-  backdrop-filter: blur(14px);
-  padding: 24px var(--gutter);
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  padding: 28px var(--gutter);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   transform: translateY(-100%);
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s;
-  border-bottom: 2px solid var(--gta-pink);
+  transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s;
 }
 
-.mobile-hud.is-open {
+.mobile-drawer.is-open {
   transform: translateY(0);
   opacity: 1;
   visibility: visible;
 }
 
-.mobile-hud-banner {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--gta-pink);
-  text-align: center;
+.drawer-header {
   padding-bottom: 12px;
-  border-bottom: 1px dashed var(--pixel-border-color);
-  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
 }
 
-.mobile-hud-list {
+.drawer-jp {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+.drawer-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.mobile-hud-link {
+.drawer-link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--text-main);
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
   text-decoration: none;
-  padding: 12px 14px;
-  background-color: var(--rpg-surface);
-  border: 1.5px solid var(--pixel-border-color);
-  border-radius: 2px 12px 2px 12px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1rem;
 }
 
-.mobile-hud-link span {
-  font-family: var(--font-code);
-  color: var(--gta-pink);
+.drawer-link span {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 0.82rem;
 }
 
-.mobile-hud-link:hover {
-  border-color: var(--gta-pink);
-  color: var(--gta-pink);
-  background-color: var(--rpg-gold-dim);
-}
-
-.status-tip {
-  font-family: var(--font-code);
+.drawer-tip {
+  font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: var(--text-muted);
+  color: var(--text-dim);
+  margin-top: auto;
   text-align: center;
 }
 
 /* --------------------------------------------------------------------------
-   8. Hero Section: Character Status & Visual Novel Dialogue
+   6. Hero Section: Original Anime Opening & Torii Showcase
    -------------------------------------------------------------------------- */
 .hero-section {
-  padding-top: calc(var(--header-h) + 42px);
-  padding-bottom: 84px;
+  padding-top: calc(var(--header-h) + 54px);
+  padding-bottom: 72px;
 }
 
-.hero-layout {
+.hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
-}
-
-.player-card-body {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.player-portrait-wrap {
-  display: flex;
+  gap: 40px;
   align-items: center;
-  gap: 18px;
 }
 
-.player-sprite-box {
-  width: 82px;
-  height: 82px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, var(--rpg-bg-alt), rgba(255, 77, 109, 0.14));
-  border: 2px solid var(--gta-pink);
-  border-radius: 4px 16px 4px 16px;
-  font-size: 2.3rem;
-  flex-shrink: 0;
+.episode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
 }
 
-.player-identity {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.anime-jp-tag {
-  font-family: var(--font-code);
-  font-size: 0.7rem;
+.ep-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-weight: 700;
-  color: var(--gta-pink);
-  letter-spacing: 0.1em;
+  border: 1px solid var(--border-strong);
 }
 
-.player-name {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
-  color: var(--text-main);
-  letter-spacing: 0.03em;
-  line-height: 1.15;
+.ep-divider {
+  color: var(--text-dim);
 }
 
-.player-subtitle {
-  font-family: var(--font-pixel);
-  font-size: 0.85rem;
-  font-weight: 600;
+.ep-jp {
   color: var(--text-muted);
   letter-spacing: 0.06em;
 }
 
-.badge-row {
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+
+.title-line {
+  display: block;
+}
+
+.title-accent {
+  color: var(--accent);
+}
+
+/* Visual Novel Quote Strip */
+.vn-quote-strip {
+  padding: 16px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 26px;
+  cursor: pointer;
+}
+
+.vn-speaker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.vn-text {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  min-height: 52px;
+}
+
+.hero-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-/* Slanted Anime HUD Meters */
-.stat-meters {
-  display: flex;
-  flex-direction: column;
   gap: 12px;
-  background-color: var(--rpg-bg-alt);
+}
+
+/* Right: Torii Artwork Card */
+.anime-frame-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   padding: 16px;
-  border: 1px solid var(--pixel-border-color);
-  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
-.meter-row {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+html[data-theme="light"] .anime-frame-card {
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
 }
 
-.meter-label-wrap {
+.frame-top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: var(--font-code);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.hp-text { color: var(--rpg-hp); }
-.mp-text { color: var(--rpg-mp); }
-.exp-text { color: var(--rpg-exp); }
-
-.meter-bar-track {
-  height: 10px;
-  background-color: var(--rpg-bg);
-  border: 1px solid var(--pixel-border-color);
-  transform: skewX(-16deg);
-  overflow: hidden;
-  padding: 1px;
-}
-
-.meter-bar-fill {
-  height: 100%;
-  transition: width 0.6s ease;
-}
-
-.hp-bar { background: linear-gradient(90deg, #e11d48, #ff4d6d); }
-.mp-bar { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-.exp-bar { background: linear-gradient(90deg, #d97706, #fbbf24); }
-
-/* Visual Novel Dialogue Box */
-.dialogue-box {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.dialogue-body {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  flex: 1;
-}
-
-.dialogue-speaker {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 4px 14px;
-  background: var(--gta-pink);
-  color: #ffffff;
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  transform: skewX(-12deg);
-}
-
-.speaker-name {
-  display: inline-block;
-  transform: skewX(12deg);
-}
-
-.dialogue-text {
-  font-family: var(--font-retro);
-  font-size: 1.06rem;
-  line-height: 1.75;
-  color: var(--text-main);
-  min-height: 92px;
-}
-
-.dialogue-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: auto;
-}
-
-.dialogue-footer {
-  padding: 10px 18px;
-  background-color: var(--rpg-bg-alt);
-  border-top: 1px dashed var(--pixel-border-color);
-}
-
-.cheat-hint {
-  font-family: var(--font-code);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-/* --------------------------------------------------------------------------
-   9. About Section: Character Dossier & Radio
-   -------------------------------------------------------------------------- */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
-
-.pixel-lead {
-  font-family: var(--font-pixel);
-  font-weight: 600;
-  font-size: 1.12rem;
-  color: var(--gta-pink);
   margin-bottom: 12px;
-  line-height: 1.45;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
 }
 
-.pixel-body {
-  font-size: 0.95rem;
+.frame-code {
   color: var(--text-muted);
-  line-height: 1.75;
-  margin-bottom: 22px;
+  font-weight: 700;
 }
 
-.buffs-grid {
+.frame-status {
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.live-pulse {
+  animation: pulseBlink 1.8s infinite;
+}
+
+@keyframes pulseBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.anime-art-stage {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.anime-hero-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.frame-spec-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 
-.buff-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background-color: var(--rpg-bg-alt);
-  padding: 12px 14px;
-  border: 1px solid var(--pixel-border-color);
-  border-radius: 6px;
-}
-
-.buff-icon {
-  font-size: 1.25rem;
-  line-height: 1;
-}
-
-.buff-details {
+.spec-cell {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.buff-title {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.8rem;
-  color: var(--text-main);
-  letter-spacing: 0.04em;
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
 }
 
-.buff-desc {
+.spec-val {
   font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   7. About Section: Character File & Kanji Pillars
+   -------------------------------------------------------------------------- */
+.about-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.about-bio-panel {
+  padding: 26px;
+}
+
+.panel-lead {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.32rem;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.panel-body {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+
+.kanji-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.pillar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.pillar-kanji {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.pillar-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.pillar-desc {
+  font-size: 0.83rem;
   color: var(--text-muted);
 }
 
-.about-sidebar {
+.about-side-col {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-/* Spotify Radio */
-.jukebox-status-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  font-family: var(--font-code);
-  font-size: 0.75rem;
-  color: var(--text-muted);
+.radio-panel, .links-panel {
+  padding: 22px;
 }
 
-.jukebox-led {
+.radio-live-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #4ade80;
+  background: var(--emerald);
 }
 
-.jukebox-frame {
+.radio-status {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
   margin-bottom: 10px;
-  border: 1px solid var(--pixel-border-color);
-  border-radius: 8px;
+}
+
+.radio-embed-wrap {
+  border-radius: 10px;
   overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
 }
 
-.jukebox-hint {
-  font-size: 0.8rem;
+.radio-caption {
+  font-size: 0.78rem;
   color: var(--text-dim);
-  line-height: 1.45;
 }
 
-.social-links-grid {
-  padding: 18px;
+.channel-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+}
+
+.channel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.channel-row:hover {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+.channel-handle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
 }
 
 /* --------------------------------------------------------------------------
-   10. Skills Section: Skill Tree
+   8. Tech Stack: Interactive Skill Chips
    -------------------------------------------------------------------------- */
-.spellbook-grid {
+.arsenal-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 22px;
 }
 
-.spell-list {
-  list-style: none;
+.arsenal-card {
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 14px;
 }
 
-.spell-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.spell-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.spell-icon {
-  font-size: 1.15rem;
-  line-height: 1;
-}
-
-.spell-meta {
+.arsenal-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+}
+
+.arsenal-jp {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.08em;
+}
+
+.rank-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+}
+
+.rank-blue {
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.rank-gold {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--gold);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.arsenal-summary {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  flex: 1;
+  margin-top: auto;
 }
 
-.spell-name {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.82rem;
-  color: var(--text-main);
+.skill-chip {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s, transform 0.12s;
 }
 
-.spell-rank {
-  font-family: var(--font-code);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--gta-pink);
-  white-space: nowrap;
-}
-
-.spell-meter-track {
-  height: 7px;
-  background-color: var(--rpg-bg);
-  border: 1px solid var(--pixel-border-color);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.spell-meter-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--gta-pink), var(--gta-yellow));
+.skill-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-2px);
 }
 
 /* --------------------------------------------------------------------------
-   11. Missions Section (Projects)
+   9. Selected Works: Cinema Episode Showcase
    -------------------------------------------------------------------------- */
-.quests-grid {
-  display: grid;
-  grid-template-columns: 1fr;
+.works-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.work-showcase {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
   gap: 24px;
 }
 
-.quest-card-body {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.quest-screen-frame {
-  background-color: var(--rpg-bg-alt);
-  border: 1.5px solid var(--pixel-border-color);
-  border-radius: 8px;
-  min-height: 165px;
-  display: grid;
-  place-items: center;
+.work-media {
   position: relative;
-  overflow: hidden;
-  transition: border-color 0.15s ease;
-}
-
-.quest-screen-frame:hover {
-  border-color: var(--gta-pink);
-}
-
-.quest-screen-frame-link {
-  text-decoration: none;
   display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0b0e18;
+  min-height: 210px;
+  text-decoration: none;
 }
 
-.quest-screen-img {
+.work-img {
   width: 100%;
   height: 100%;
-  max-height: 205px;
+  max-height: 250px;
   object-fit: cover;
   display: block;
-  transition: transform 0.25s ease;
+  transition: transform 0.3s ease;
 }
 
-.quest-screen-frame-link:hover .quest-screen-img {
+.work-media:hover .work-img {
   transform: scale(1.03);
 }
 
-.quest-screen-scanline {
-  display: none;
+.work-ep-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 11, 20, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
 }
 
-.quest-screen-hover-badge {
+.work-hover-cta {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.72rem;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--accent);
   color: #ffffff;
-  background: var(--gta-pink);
-  padding: 5px 10px;
-  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 0.18s ease, transform 0.18s ease;
-  z-index: 3;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
-.quest-screen-frame-link:hover .quest-screen-hover-badge,
-.quest-screen-frame-spotify:hover .quest-screen-hover-badge {
+.work-media:hover .work-hover-cta {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Spotify Mission Frame */
-.quest-screen-frame-spotify {
-  min-height: 165px;
-  background: linear-gradient(145deg, #111525, #090b12);
-  border: 1.5px solid var(--pixel-border-color);
-  border-radius: 8px;
+.work-media-spotify {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  text-decoration: none;
-  position: relative;
-  overflow: hidden;
-  transition: border-color 0.15s ease;
+  background: linear-gradient(145deg, #11162b, #090b14);
 }
 
-.quest-screen-frame-spotify:hover {
-  border-color: var(--gta-pink);
-}
-
-.spotify-telemetry-visual {
+.spotify-eq-visual {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  width: 100%;
+  gap: 10px;
+  padding: 28px;
 }
 
-.spotify-eq-meter {
+.eq-bars {
   display: flex;
   align-items: flex-end;
   gap: 6px;
-  height: 38px;
+  height: 40px;
 }
 
 .sp-bar {
   width: 6px;
   height: 100%;
-  border-radius: 2px;
+  border-radius: 3px;
   background: linear-gradient(to top, #ff4d6d, #38bdf8);
-  animation: spEqAnim 1s ease-in-out infinite alternate;
+  animation: spEqAnim 0.9s ease-in-out infinite alternate;
 }
 
-.sp-bar:nth-child(1) { animation-duration: 0.7s; animation-delay: 0.1s; }
-.sp-bar:nth-child(2) { animation-duration: 0.9s; animation-delay: 0.3s; }
-.sp-bar:nth-child(3) { animation-duration: 0.5s; animation-delay: 0.15s; }
-.sp-bar:nth-child(4) { animation-duration: 1.1s; animation-delay: 0.4s; }
-.sp-bar:nth-child(5) { animation-duration: 0.6s; animation-delay: 0.2s; }
-.sp-bar:nth-child(6) { animation-duration: 0.8s; animation-delay: 0.35s; }
+.sp-bar:nth-child(2) { animation-duration: 0.65s; }
+.sp-bar:nth-child(3) { animation-duration: 0.5s; }
+.sp-bar:nth-child(4) { animation-duration: 1.05s; }
+.sp-bar:nth-child(5) { animation-duration: 0.7s; }
+.sp-bar:nth-child(6) { animation-duration: 0.85s; }
 
 @keyframes spEqAnim {
-  0% { height: 18%; opacity: 0.45; }
-  100% { height: 100%; opacity: 0.95; }
+  0% { height: 20%; opacity: 0.5; }
+  100% { height: 100%; opacity: 1; }
 }
 
-.spotify-telemetry-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  font-family: var(--font-code);
-  text-align: center;
-}
-
-.sp-meta-endpoint {
-  font-size: 0.78rem;
+.eq-route {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 700;
   color: #f8fafc;
 }
 
-.sp-meta-status {
+.eq-status {
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   color: #4ade80;
 }
 
-.sp-meta-note {
-  font-size: 0.65rem;
-  color: #94a3b8;
+.work-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
 }
 
-.quest-badge-overlay {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  font-family: var(--font-code);
-  font-size: 0.66rem;
+.work-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.work-category {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 700;
-  color: #4ade80;
-  background-color: rgba(11, 13, 23, 0.88);
-  padding: 3px 8px;
-  border-radius: 4px;
-  border: 1px solid rgba(74, 222, 128, 0.4);
-  z-index: 2;
+  color: var(--accent);
+  letter-spacing: 0.08em;
 }
 
-.quest-tags-wrap {
+.work-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.work-desc {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.work-points {
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 0.87rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.work-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 12px;
 }
 
-.quest-details-side {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.quest-title {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
-  color: var(--text-main);
-  line-height: 1.35;
-}
-
-.quest-description {
-  font-size: 0.94rem;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-
-.quest-objectives {
-  background-color: var(--rpg-bg-alt);
-  padding: 14px;
+.tag-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 9px;
   border-radius: 6px;
-  border: 1px solid var(--pixel-border-color);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
 }
 
-.obj-header {
-  display: block;
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.74rem;
-  color: var(--gta-pink);
-  margin-bottom: 8px;
-  letter-spacing: 0.06em;
-}
-
-.obj-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.88rem;
-  color: var(--text-main);
-}
-
-.obj-list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.obj-list span {
-  color: var(--gta-pink);
-  font-weight: bold;
-}
-
-.quest-actions {
+.work-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 4px;
-}
-
-.quest-card-body-compact {
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 12px;
-}
-
-.locked-icon {
-  font-size: 2.2rem;
+  margin-top: 6px;
 }
 
 /* --------------------------------------------------------------------------
-   12. Story Arcs Timeline
+   10. Story Arcs: 2x2 Chapter Grid
    -------------------------------------------------------------------------- */
-.timeline-rpg {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  position: relative;
-  padding-left: 32px;
-}
-
-.timeline-rpg::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: 11px;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--gta-pink), var(--gta-cyan));
-}
-
-.timeline-stage {
-  position: relative;
-}
-
-.stage-marker {
-  position: absolute;
-  left: -32px;
-  top: 12px;
-  width: 24px;
-  height: 24px;
+.chapters-grid {
   display: grid;
-  place-items: center;
-  background-color: var(--rpg-bg);
-  border: 2px solid var(--gta-pink);
-  border-radius: 50%;
-  font-size: 0.75rem;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
-.stage-title {
-  font-family: var(--font-pixel);
+.chapter-card {
+  position: relative;
+  padding: 26px;
+  overflow: hidden;
+}
+
+.chapter-card-active {
+  border-color: var(--border-strong);
+}
+
+.chapter-bg-num {
+  position: absolute;
+  right: 16px;
+  top: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.chapter-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--text-main);
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  display: block;
   margin-bottom: 8px;
 }
 
-.stage-desc {
-  font-size: 0.92rem;
+.chapter-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.18rem;
+  margin-bottom: 8px;
+}
+
+.chapter-desc {
+  font-size: 0.9rem;
   color: var(--text-muted);
-  line-height: 1.65;
 }
 
 /* --------------------------------------------------------------------------
-   13. Contact Section: Guild Dispatch
+   11. Contact Section
    -------------------------------------------------------------------------- */
 .contact-grid {
   display: grid;
@@ -1376,42 +1212,51 @@ html[data-theme="light"] .hud-header {
   gap: 24px;
 }
 
-.guild-info-list {
-  margin-top: 16px;
+.contact-info-panel, .contact-form-panel {
+  padding: 26px;
+}
+
+.contact-rows {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.guild-info-item {
+.contact-row {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   padding: 10px 12px;
-  background-color: var(--rpg-bg-alt);
-  border: 1px solid var(--pixel-border-color);
-  border-radius: 6px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
 }
 
-.guild-info-key {
-  font-family: var(--font-code);
-  font-size: 0.68rem;
+.c-key {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 700;
-  color: var(--gta-pink);
-  letter-spacing: 0.06em;
+  color: var(--accent);
 }
 
-.guild-info-val {
-  font-size: 0.92rem;
-  color: var(--text-main);
+.c-val {
+  color: var(--text);
+  font-weight: 600;
 }
 
-.guild-link {
-  color: var(--gta-pink);
+.c-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.c-link:hover {
   text-decoration: underline;
 }
 
-.rpg-form {
+.anime-form {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1423,64 +1268,58 @@ html[data-theme="light"] .hud-header {
   gap: 6px;
 }
 
-.pixel-label {
-  font-family: var(--font-code);
-  font-size: 0.74rem;
+.form-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 700;
-  color: var(--text-main);
-  letter-spacing: 0.04em;
+  color: var(--text-muted);
 }
 
-.pixel-input {
+.form-input {
   width: 100%;
-  background-color: var(--rpg-bg-alt);
-  border: 1.5px solid var(--pixel-border-color);
-  border-radius: 6px;
-  padding: 10px 12px;
-  color: var(--text-main);
-  font-family: var(--font-mono);
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-sans);
   font-size: 0.92rem;
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.pixel-input:focus {
-  border-color: var(--gta-pink);
-  box-shadow: 0 0 0 3px var(--gta-pink-glow);
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .form-status {
-  font-family: var(--font-code);
+  font-family: var(--font-mono);
   font-size: 0.76rem;
-  margin-top: 8px;
   text-align: center;
   min-height: 20px;
 }
 
-.form-status.is-success { color: var(--rpg-exp); }
-.form-status.is-error { color: var(--rpg-hp); }
+.form-status.is-success { color: var(--emerald); }
+.form-status.is-error { color: var(--accent); }
 
 /* --------------------------------------------------------------------------
-   14. Audio Controller & Toast Popup
+   12. Audio Dock, Modals, Toast & Footer
    -------------------------------------------------------------------------- */
-.rpg-audio-widget {
+.anime-audio-dock {
   position: fixed;
-  bottom: 22px;
+  bottom: 20px;
   right: 20px;
   z-index: 90;
   display: flex;
   align-items: center;
   gap: 10px;
-  background-color: var(--rpg-glass);
-  padding: 8px 14px;
-  border: 1.5px solid var(--pixel-border-color);
-  border-radius: 2px 12px 2px 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(10px);
-}
-
-html[data-theme="light"] .rpg-audio-widget {
-  border: 2px solid #1e293b;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
 }
 
 .audio-vol-wrap {
@@ -1490,84 +1329,187 @@ html[data-theme="light"] .rpg-audio-widget {
 }
 
 .vol-label {
-  font-family: var(--font-code);
-  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--text-muted);
 }
 
-.pixel-range {
-  width: 65px;
-  height: 6px;
-  accent-color: var(--gta-pink);
+.anime-range {
+  width: 64px;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
-.rpg-toast {
+.anime-toast {
   position: fixed;
-  bottom: 80px;
+  bottom: 78px;
   left: 50%;
-  transform: translateX(-50%) translateY(20px);
+  transform: translateX(-50%) translateY(16px);
   z-index: 120;
-  background-color: var(--rpg-surface);
-  color: var(--text-main);
-  border: 1.5px solid var(--gta-pink);
-  border-radius: 8px;
   padding: 10px 18px;
-  font-family: var(--font-pixel);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 700;
-  font-size: 0.82rem;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
   pointer-events: none;
 }
 
-.rpg-toast.is-visible {
+.anime-toast.is-visible {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
 }
 
-/* --------------------------------------------------------------------------
-   15. Footer
-   -------------------------------------------------------------------------- */
-.hud-footer {
-  position: relative;
-  z-index: 2;
-  border-top: 1.5px solid var(--pixel-border-color);
-  padding-block: 32px;
-  background-color: var(--rpg-bg-alt);
+/* Dossier Modal */
+.anime-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(9, 11, 20, 0.8);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
 }
 
-.footer-layout {
+.anime-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.anime-modal-card {
+  width: min(100%, 560px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  color: var(--accent);
+}
+
+.modal-body-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dossier-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dossier-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.dossier-sub {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.dossier-block {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dossier-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.dossier-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dossier-list {
+  padding-left: 18px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dossier-list a {
+  color: var(--accent-2);
+}
+
+.dossier-line {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.dossier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Footer */
+.anime-footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  padding-block: 34px;
+}
+
+.footer-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 12px;
   text-align: center;
-  gap: 14px;
 }
 
-.footer-retro-text {
-  font-family: var(--font-pixel);
+.footer-jp {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: 0.12em;
-  color: var(--gta-pink);
-}
-
-.arcade-blink {
-  animation: pulseBlink 1.8s infinite;
+  color: var(--accent);
+  letter-spacing: 0.14em;
 }
 
 .footer-links {
   display: flex;
-  align-items: center;
   gap: 14px;
-  font-family: var(--font-code);
+  font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 700;
 }
 
 .footer-links a {
@@ -1576,7 +1518,7 @@ html[data-theme="light"] .rpg-audio-widget {
 }
 
 .footer-links a:hover {
-  color: var(--gta-pink);
+  color: var(--accent);
 }
 
 .footer-sep {
@@ -1584,224 +1526,25 @@ html[data-theme="light"] .rpg-audio-widget {
 }
 
 .footer-copy {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-dim);
 }
 
 /* --------------------------------------------------------------------------
-   16. Responsive Desktop Breakpoints (>= 860px)
-   -------------------------------------------------------------------------- */
-@media (min-width: 860px) {
-  :root {
-    --header-h: 74px;
-    --gutter: 32px;
-  }
-
-  .hud-nav {
-    display: block;
-  }
-
-  .hud-menu-btn {
-    display: none;
-  }
-
-  .hero-layout {
-    grid-template-columns: 1.02fr 0.98fr;
-  }
-
-  .about-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-  }
-
-  .buffs-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .spellbook-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .quest-card-body {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    gap: 28px;
-  }
-
-  .quests-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .quest-card-featured {
-    grid-column: 1 / -1;
-  }
-
-  .contact-grid {
-    grid-template-columns: 0.95fr 1.05fr;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   17. Dossier / Resume Modal
-   -------------------------------------------------------------------------- */
-.rpg-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background-color: rgba(11, 13, 23, 0.84);
-  backdrop-filter: blur(8px);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-}
-
-.rpg-modal-backdrop.is-open {
-  opacity: 1;
-  visibility: visible;
-}
-
-.rpg-modal-box {
-  width: min(100%, 580px);
-  max-height: 90vh;
-  overflow-y: auto;
-  border: 2px solid var(--gta-pink);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  transform: scale(0.94);
-  transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-}
-
-.rpg-modal-backdrop.is-open .rpg-modal-box {
-  transform: scale(1);
-}
-
-.modal-close-btn {
-  background: transparent;
-  border: none;
-  font-family: var(--font-pixel);
-  font-size: 1.3rem;
-  color: var(--gta-pink);
-  cursor: pointer;
-  padding: 2px 6px;
-  transition: color 0.12s, transform 0.12s;
-}
-
-.modal-close-btn:hover {
-  color: var(--text-main);
-  transform: scale(1.15);
-}
-
-.rpg-modal-content {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.scroll-badge-header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.scroll-name {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 1.45rem;
-  color: var(--text-main);
-}
-
-.scroll-role {
-  font-family: var(--font-code);
-  font-size: 0.82rem;
-  color: var(--gta-pink);
-}
-
-.scroll-section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 14px;
-  background-color: var(--rpg-bg-alt);
-  border: 1px solid var(--pixel-border-color);
-  border-radius: 6px;
-}
-
-.scroll-sec-title {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.78rem;
-  color: var(--gta-pink);
-}
-
-.scroll-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.scroll-pill {
-  font-family: var(--font-code);
-  font-size: 0.74rem;
-  padding: 3px 9px;
-  background: var(--rpg-gold-dim);
-  border: 1px solid var(--pixel-border-color);
-  border-radius: 4px;
-  color: var(--text-main);
-}
-
-.scroll-quests-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.88rem;
-  color: var(--text-main);
-}
-
-.scroll-quests-list strong {
-  color: var(--gta-pink);
-}
-
-.scroll-quests-list a {
-  color: var(--gta-cyan);
-  text-decoration: underline;
-}
-
-.scroll-contact-line {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.scroll-contact-line strong {
-  color: var(--gta-pink);
-  font-family: var(--font-code);
-  font-size: 0.76rem;
-}
-
-.scroll-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 6px;
-}
-
-/* --------------------------------------------------------------------------
-   18. Playable Anime Arcade Mini-Game Modal
+   13. Bonus Mini-Game Modal
    -------------------------------------------------------------------------- */
 .arcade-cabinet-backdrop {
   position: fixed;
   inset: 0;
   z-index: 1001;
-  background-color: rgba(11, 13, 23, 0.9);
+  background: rgba(9, 11, 20, 0.88);
   backdrop-filter: blur(10px);
   display: grid;
   place-items: center;
   padding: 16px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  transition: opacity 0.2s, visibility 0.2s;
 }
 
 .arcade-cabinet-backdrop.is-open {
@@ -1812,71 +1555,52 @@ html[data-theme="light"] .rpg-audio-widget {
 .arcade-cabinet-frame {
   width: min(100%, 740px);
   background: #0b0d17;
-  border: 2px solid #ff4d6d;
-  border-radius: 4px 18px 4px 18px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  position: relative;
-  transform: scale(0.94);
-  transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.25);
-}
-
-.arcade-cabinet-backdrop.is-open .arcade-cabinet-frame {
-  transform: scale(1);
 }
 
 .arcade-marquee {
   background: #121526;
-  border-bottom: 1.5px solid #262c45;
-  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
 }
 
 .arcade-marquee-title {
-  font-family: var(--font-pixel);
+  font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   color: #f8fafc;
-  letter-spacing: 0.08em;
-}
-
-.arcade-marquee-star {
-  font-size: 0.95rem;
 }
 
 .arcade-cabinet-exit {
-  background: #1d2238;
+  background: #1e293b;
   border: 1px solid #334155;
-  border-radius: 4px;
+  border-radius: 6px;
   color: #f8fafc;
-  font-family: var(--font-code);
-  font-weight: 700;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  padding: 5px 11px;
+  font-weight: 700;
+  padding: 5px 10px;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .arcade-cabinet-exit:hover {
-  background-color: #ff4d6d;
-  border-color: #ff4d6d;
-  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .arcade-screen-container {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background-color: #0b0d17;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: #0b0d17;
 }
 
 .arcade-game-canvas {
@@ -1884,42 +1608,29 @@ html[data-theme="light"] .rpg-audio-widget {
   height: 100%;
   display: block;
   image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  background-color: #0b0d17;
-}
-
-.arcade-screen-crt-scanlines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
 }
 
 .arcade-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(11, 13, 23, 0.88);
-  backdrop-filter: blur(4px);
+  background: rgba(9, 11, 20, 0.88);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  z-index: 10;
-  text-align: center;
+  gap: 14px;
   padding: 20px;
+  text-align: center;
 }
 
 .arcade-overlay-title {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
   color: #ff4d6d;
 }
 
 .arcade-overlay-score {
-  font-family: var(--font-code);
-  font-size: 0.92rem;
+  font-family: var(--font-mono);
   color: #f8fafc;
 }
 
@@ -1927,12 +1638,10 @@ html[data-theme="light"] .rpg-audio-widget {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  justify-content: center;
 }
 
 .arcade-cabinet-dashboard {
   background: #121526;
-  border-top: 1.5px solid #262c45;
   padding: 10px 14px;
   display: flex;
   flex-direction: column;
@@ -1941,25 +1650,22 @@ html[data-theme="light"] .rpg-audio-widget {
 
 .arcade-instruction-strip {
   display: flex;
-  align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-family: var(--font-code);
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   color: #94a3b8;
-  text-align: center;
 }
 
 .strip-sep {
-  color: #ff4d6d;
+  color: var(--accent);
 }
 
 .arcade-mobile-touch-controls {
   display: none;
   justify-content: space-between;
   align-items: center;
-  padding-top: 6px;
 }
 
 .arcade-touch-dpad {
@@ -1971,31 +1677,21 @@ html[data-theme="light"] .rpg-audio-widget {
   width: 50px;
   height: 50px;
   border-radius: 8px;
-  background: #1d2238;
-  border: 1.5px solid #334155;
+  background: #1e293b;
+  border: 1px solid #334155;
   color: #f8fafc;
-  font-family: var(--font-pixel);
   font-size: 1.1rem;
   display: grid;
   place-items: center;
   cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.arcade-touch-btn:active {
-  background: #ff4d6d;
-  border-color: #ff4d6d;
-  color: #ffffff;
 }
 
 .arcade-touch-btn-jump {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  border-color: #ff758f;
-  background: #ff4d6d;
-  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2003,13 +1699,52 @@ html[data-theme="light"] .rpg-audio-widget {
   line-height: 1;
 }
 
-.arcade-touch-btn-jump span {
-  font-size: 1rem;
-}
-
 .arcade-touch-btn-jump small {
   font-size: 0.5rem;
-  color: #ffe4e6;
+}
+
+/* --------------------------------------------------------------------------
+   14. Responsive Breakpoints (>= 880px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 880px) {
+  .main-nav {
+    display: block;
+  }
+
+  .mobile-toggle-btn {
+    display: none;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 48px;
+  }
+
+  .about-bento {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  .kanji-pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .arsenal-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .work-showcase {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 28px;
+  }
+
+  .chapters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
 }
 
 @media (max-width: 860px) {

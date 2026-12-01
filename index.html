@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Alexander George — IMCA Student & Full-Stack Developer. Welcome to the Anime HUD Portfolio." />
-  <title>ALEXANDER // LV.21 CODE RONIN — Anime Portfolio</title>
+  <meta name="description" content="Alexander George — Full-Stack Developer & IMCA Scholar. Anime-inspired Interactive Portfolio." />
+  <title>ALEXANDER GEORGE // ポートフォリオ — Anime Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
 
-  <!-- Anime Display, Modern Sans & Monospace Fonts -->
+  <!-- Anime Editorial Display, Clean Sans & Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v1" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v2" />
   <script>
     (function () {
       try {
@@ -25,58 +25,56 @@
   </script>
 </head>
 <body>
-  <!-- Fullscreen Drifting Sakura Petals Canvas -->
-  <canvas id="rpg-canvas" class="rpg-canvas" aria-hidden="true"></canvas>
+  <!-- Drifting Sakura Petals Canvas -->
+  <canvas id="rpg-canvas" class="anime-canvas" aria-hidden="true"></canvas>
+
+  <!-- Vertical Japanese Editorial Rail (Desktop Decoration) -->
+  <div class="anime-side-rail" aria-hidden="true">
+    <span>アレクサンダー・ジョージ</span>
+    <span class="rail-line"></span>
+    <span>PORTFOLIO // 2026</span>
+  </div>
 
   <!-- =====================================================================
-       ANIME HUD TOP BAR / NAVIGATION
+       ANIME FLOATING NAVIGATION BAR
        ===================================================================== -->
-  <header class="hud-header" id="hud-header">
-    <div class="container hud-inner">
-      <a href="#hero" class="hud-brand" aria-label="Character Profile Home">
-        <span class="hud-avatar-icon" aria-hidden="true">⛩️</span>
-        <div class="hud-brand-text">
-          <span class="hud-player-name">ALEXANDER</span>
-          <span class="hud-player-class">LV.21 // CODE RONIN</span>
+  <header class="anime-header" id="hud-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-lockup" aria-label="Home">
+        <span class="brand-seal" aria-hidden="true">印</span>
+        <div class="brand-meta">
+          <span class="brand-title">ALEXANDER</span>
+          <span class="brand-sub">FULL-STACK // 開発者</span>
         </div>
       </a>
 
-      <!-- Arcade Mini-Game Stats -->
-      <div class="hud-arcade-stats arcade-launch-trigger" id="hud-stats-btn" title="Click to launch Playable Arcade Mini-Game!" aria-label="Arcade Mini-Game Stats">
-        <div class="hud-stat-pill hud-coin-pill" title="Coins collected! Click to play game.">
-          <span class="hud-stat-coin-icon" aria-hidden="true">🪙</span>
-          <span class="hud-stat-val" id="hud-coin-count">x 00</span>
-        </div>
-        <div class="hud-stat-pill hud-score-pill" title="Arcade Score! Click to play game.">
-          <span class="hud-stat-label">SCORE</span>
-          <span class="hud-stat-val" id="hud-score-val">000000</span>
-        </div>
-      </div>
-
-      <nav class="hud-nav" aria-label="Main Menu">
-        <ul class="hud-nav-list">
-          <li><a href="#about" class="hud-link"><span class="link-key">01</span> PROFILE</a></li>
-          <li><a href="#skills" class="hud-link"><span class="link-key">02</span> SKILLS</a></li>
-          <li><a href="#projects" class="hud-link"><span class="link-key">03</span> MISSIONS</a></li>
-          <li><a href="#journey" class="hud-link"><span class="link-key">04</span> STORY</a></li>
-          <li><a href="#contact" class="hud-link"><span class="link-key">05</span> GUILD</a></li>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link hud-link"><span class="nav-num">01</span>Profile</a></li>
+          <li><a href="#skills" class="nav-link hud-link"><span class="nav-num">02</span>Stack</a></li>
+          <li><a href="#projects" class="nav-link hud-link"><span class="nav-num">03</span>Works</a></li>
+          <li><a href="#journey" class="nav-link hud-link"><span class="nav-num">04</span>Story</a></li>
+          <li><a href="#contact" class="nav-link hud-link"><span class="nav-num">05</span>Contact</a></li>
         </ul>
       </nav>
 
-      <div class="hud-controls">
-        <button type="button" class="pixel-btn pixel-btn-sm pixel-btn-primary arcade-launch-trigger" id="hud-play-game-btn" title="Launch Playable Arcade Mini-Game!">
-          <span>🎮 PLAY</span>
+      <div class="header-actions">
+        <!-- Compact Mini-Game Launcher Pill -->
+        <button type="button" class="anime-pill-btn arcade-launch-trigger" id="hud-play-game-btn" title="Launch Mini-Game">
+          <span class="pill-dot"></span>
+          <span>Mini-Game</span>
+          <span class="mini-score-chip" id="hud-score-val">000000</span>
         </button>
 
-        <button type="button" class="pixel-btn pixel-btn-sm" id="sfx-toggle" title="Toggle Sound Effects">
+        <button type="button" class="anime-icon-btn" id="sfx-toggle" title="Toggle Anime UI Sound Effects">
           <span class="btn-text" id="sfx-toggle-text">SFX: ON</span>
         </button>
 
-        <button type="button" class="pixel-btn pixel-btn-sm" id="theme-toggle" title="Switch Tokyo Midnight (Night) or Sakura Paper (Day)">
+        <button type="button" class="anime-icon-btn" id="theme-toggle" title="Switch Tokyo Midnight (Night) / Kyoto Sakura (Day)">
           <span class="btn-text" id="theme-toggle-text">🌙 NIGHT</span>
         </button>
 
-        <button type="button" class="pixel-btn pixel-btn-sm hud-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+        <button type="button" class="anime-icon-btn mobile-toggle-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
           <span>☰</span>
         </button>
       </div>
@@ -84,601 +82,408 @@
   </header>
 
   <!-- Mobile Anime Drawer -->
-  <nav class="mobile-hud" id="mobile-hud" aria-label="Mobile Navigation Menu" aria-hidden="true">
-    <div class="mobile-hud-banner">
-      <span>メニュー // SELECT CHAPTER</span>
+  <nav class="mobile-drawer" id="mobile-hud" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-jp">目次 // CHAPTER INDEX</span>
     </div>
-    <ul class="mobile-hud-list">
-      <li><a href="#about" class="mobile-hud-link"><span>01</span> CHARACTER PROFILE</a></li>
-      <li><a href="#skills" class="mobile-hud-link"><span>02</span> ABILITY SKILL TREE</a></li>
-      <li><a href="#projects" class="mobile-hud-link"><span>03</span> MISSION ARCHIVES</a></li>
-      <li><a href="#journey" class="mobile-hud-link"><span>04</span> STORY CHRONICLES</a></li>
-      <li><a href="#contact" class="mobile-hud-link"><span>05</span> GUILD DISPATCH</a></li>
+    <ul class="drawer-list">
+      <li><a href="#about" class="drawer-link mobile-hud-link"><span>01</span>Character Profile</a></li>
+      <li><a href="#skills" class="drawer-link mobile-hud-link"><span>02</span>Tech Arsenal</a></li>
+      <li><a href="#projects" class="drawer-link mobile-hud-link"><span>03</span>Selected Works</a></li>
+      <li><a href="#journey" class="drawer-link mobile-hud-link"><span>04</span>Story Arcs</a></li>
+      <li><a href="#contact" class="drawer-link mobile-hud-link"><span>05</span>Send Transmission</a></li>
     </ul>
-    <div class="mobile-hud-status">
-      <p class="status-tip">TIP: PRESS [1]–[5] TO JUMP SECTIONS &bull; [G] TO PLAY ARCADE</p>
-    </div>
+    <p class="drawer-tip">Keys [1]–[5] jump chapters &bull; [G] opens mini-game</p>
   </nav>
 
   <main id="main-content">
     <!-- ===================================================================
-         HERO SECTION: ANIME CHARACTER STATUS & VISUAL NOVEL DIALOGUE
+         HERO SECTION: ANIME OPENING & CHARACTER SHOWCASE
          =================================================================== -->
     <section class="section hero-section" id="hero">
-      <div class="container hero-layout">
-        <!-- Character Status Card -->
-        <div class="pixel-box player-card" data-pixel-card>
-          <div class="pixel-box-header">
-            <span class="box-title">ステータス // CHARACTER STATUS</span>
-            <span class="status-indicator live-pulse">● ONLINE</span>
+      <div class="container hero-grid">
+        <!-- Left: Editorial Hero Intro -->
+        <div class="hero-intro">
+          <div class="episode-badge">
+            <span class="ep-pill">EPISODE 01</span>
+            <span class="ep-divider">//</span>
+            <span class="ep-jp">オープニング — FULL-STACK ARCHITECT</span>
           </div>
 
-          <div class="player-card-body">
-            <div class="player-portrait-wrap">
-              <div class="player-sprite-box">
-                <span class="player-pixel-art" aria-hidden="true">⚔️</span>
-              </div>
-              <div class="player-identity">
-                <span class="anime-jp-tag">開発者 // FULL-STACK</span>
-                <h1 class="player-name">ALEXANDER GEORGE</h1>
-                <p class="player-subtitle">IMCA STUDENT &amp; WEB ARCHITECT</p>
-                <div class="badge-row">
-                  <span class="rpg-tag tag-gold">CLASS: CODE RONIN</span>
-                  <span class="rpg-tag tag-blue">RANK: S-TIER</span>
-                </div>
-              </div>
-            </div>
+          <h1 class="hero-title">
+            <span class="title-line">CRAFTING</span>
+            <span class="title-line title-accent">EXPRESSIVE</span>
+            <span class="title-line">WEB WORLDS.</span>
+          </h1>
 
-            <!-- Anime HUD Status Bars -->
-            <div class="stat-meters">
-              <div class="meter-row">
-                <div class="meter-label-wrap">
-                  <span class="meter-name hp-text">HP // CODING STAMINA</span>
-                  <span class="meter-val hp-text">100 / 100</span>
-                </div>
-                <div class="meter-bar-track">
-                  <div class="meter-bar-fill hp-bar" style="width: 100%;"></div>
-                </div>
-              </div>
+          <!-- Visual Novel / Dialogue Quote Strip -->
+          <div class="vn-quote-strip dialogue-box">
+            <span class="vn-speaker">ALEXANDER GEORGE</span>
+            <p class="vn-text" id="typewriter-text">
+              "I'm an IMCA student building clean full-stack web apps, intelligent bots, and expressive digital interfaces with Python, Flask, and modern JavaScript."
+            </p>
+          </div>
 
-              <div class="meter-row">
-                <div class="meter-label-wrap">
-                  <span class="meter-name mp-text">MP // CREATIVE FOCUS</span>
-                  <span class="meter-val mp-text">99 / 99</span>
-                </div>
-                <div class="meter-bar-track">
-                  <div class="meter-bar-fill mp-bar" style="width: 100%;"></div>
-                </div>
-              </div>
-
-              <div class="meter-row">
-                <div class="meter-label-wrap">
-                  <span class="meter-name exp-text">EXP // NEXT LEVEL</span>
-                  <span class="meter-val exp-text">8,420 / 10,000</span>
-                </div>
-                <div class="meter-bar-track">
-                  <div class="meter-bar-fill exp-bar" style="width: 84%;"></div>
-                </div>
-              </div>
-            </div>
+          <div class="hero-cta-row">
+            <a href="#projects" class="anime-btn anime-btn-primary">
+              <span class="btn-bg"></span>
+              <span class="btn-label">Explore Works ↗</span>
+            </a>
+            <button type="button" class="anime-btn anime-btn-ghost" id="resume-open-btn">
+              <span class="btn-bg"></span>
+              <span class="btn-label">Character Dossier (CV)</span>
+            </button>
+            <a href="#contact" class="anime-btn anime-btn-ghost">
+              <span class="btn-bg"></span>
+              <span class="btn-label">Get in Touch</span>
+            </a>
           </div>
         </div>
 
-        <!-- Visual Novel Dialogue Box -->
-        <div class="pixel-box dialogue-box" data-pixel-card>
-          <div class="pixel-box-header">
-            <span class="box-title">対話 // VISUAL NOVEL DIALOGUE</span>
-            <span class="dialogue-arrow" aria-hidden="true">▼</span>
-          </div>
-
-          <div class="dialogue-body">
-            <div class="dialogue-speaker">
-              <span class="speaker-name">ALEXANDER</span>
+        <!-- Right: Anime Character Focus Card (Original Layout, Not RPG Stats) -->
+        <aside class="hero-visual-card">
+          <div class="anime-frame-card">
+            <div class="frame-top-bar">
+              <span class="frame-code">ID // AG-021</span>
+              <span class="frame-status live-pulse">● OPEN TO COLLAB</span>
             </div>
-            <p class="dialogue-text" id="typewriter-text">
-              "Welcome to my realm! I craft responsive web applications, intelligent bots, and interactive digital experiences with Python, modern JavaScript, and clean CSS. Inspect my missions or send a transmission below!"
+
+            <!-- Custom Anime Torii / Sunset SVG Artwork -->
+            <div class="anime-art-stage">
+              <svg viewBox="0 0 360 220" class="anime-hero-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="animeSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#13172b"/>
+                    <stop offset="55%" stop-color="#31173b"/>
+                    <stop offset="100%" stop-color="#ff4d6d"/>
+                  </linearGradient>
+                  <radialGradient id="animeSun" cx="50%" cy="52%" r="42%">
+                    <stop offset="0%" stop-color="#fde68a"/>
+                    <stop offset="65%" stop-color="#fb7185"/>
+                    <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="360" height="220" rx="12" fill="url(#animeSky)"/>
+                <circle cx="180" cy="112" r="64" fill="url(#animeSun)"/>
+                <!-- Distant Mt. Fuji Silhouette -->
+                <path d="M20 185 L115 110 L145 128 L185 88 L225 128 L255 112 L340 185 Z" fill="#0d101f" opacity="0.88"/>
+                <path d="M167 106 L185 88 L203 106 L193 102 L185 108 L177 102 Z" fill="#fff1f2" opacity="0.85"/>
+                <!-- Torii Gate Silhouette -->
+                <rect x="128" y="122" width="104" height="7" rx="2" fill="#090b14"/>
+                <rect x="136" y="135" width="88" height="5" fill="#090b14"/>
+                <rect x="148" y="127" width="8" height="58" fill="#090b14"/>
+                <rect x="204" y="127" width="8" height="58" fill="#090b14"/>
+                <rect x="176" y="127" width="8" height="10" fill="#090b14"/>
+                <!-- Water Reflection -->
+                <rect x="0" y="185" width="360" height="35" fill="#090b14" opacity="0.92"/>
+                <line x1="120" y1="195" x2="240" y2="195" stroke="#ff758f" stroke-width="1.5" stroke-opacity="0.45"/>
+                <line x1="140" y1="203" x2="220" y2="203" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.35"/>
+                <!-- Subtle Kanji Watermark -->
+                <text x="336" y="34" text-anchor="end" fill="#fff1f2" fill-opacity="0.32" font-size="14" font-family="sans-serif">夢と創造</text>
+              </svg>
+            </div>
+
+            <div class="frame-spec-grid">
+              <div class="spec-cell">
+                <span class="spec-label">ROLE</span>
+                <span class="spec-val">IMCA &amp; Full-Stack</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">BASE</span>
+                <span class="spec-val">India (IST)</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">PRIMARY</span>
+                <span class="spec-val">Python &amp; JS</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">HIGH SCORE</span>
+                <span class="spec-val" id="card-coins-mirror"><span id="hud-coin-count">x 00</span> Coins</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         01. ABOUT SECTION: CHARACTER PROFILE & SPOTIFY RADIO
+         =================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">01 // 人物紹介 — CHARACTER FILE</span>
+          <h2 class="section-heading">ABOUT THE DEVELOPER</h2>
+        </div>
+
+        <div class="about-bento">
+          <!-- Main Bio + 4 Kanji Pillars -->
+          <div class="anime-panel about-bio-panel">
+            <h3 class="panel-lead">
+              Merging clean backend logic with expressive anime-inspired frontend craft.
+            </h3>
+            <p class="panel-body">
+              I'm Alexander George, an Integrated MCA (IMCA) student passionate about building fast web applications, AI-powered assistants, and serverless APIs. Every build focuses on clarity, responsive choreography, and reliable engineering from database to browser.
             </p>
 
-            <div class="dialogue-actions">
-              <button type="button" class="pixel-btn pixel-btn-primary arcade-launch-trigger" id="dialogue-play-game-btn" title="Launch Fullscreen Playable Arcade Mini-Game!">
-                <span>🎮 PLAY MINI-GAME</span>
-              </button>
-              <a href="#projects" class="pixel-btn pixel-btn-secondary">
-                <span>► MISSIONS</span>
-              </a>
-              <button type="button" class="pixel-btn pixel-btn-secondary" id="resume-open-btn" title="Inspect Alexander George's Character Dossier & CV">
-                <span>📜 VIEW CV</span>
-              </button>
-              <a href="#skills" class="pixel-btn pixel-btn-secondary">
-                <span>⚡ SKILLS</span>
-              </a>
-              <a href="#contact" class="pixel-btn pixel-btn-secondary">
-                <span>✉ CONTACT</span>
-              </a>
+            <div class="kanji-pillars">
+              <div class="pillar-card">
+                <span class="pillar-kanji">心</span>
+                <div>
+                  <h4 class="pillar-title">Problem Solving</h4>
+                  <p class="pillar-desc">Structured algorithmic thinking and calm debugging.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card">
+                <span class="pillar-kanji">技</span>
+                <div>
+                  <h4 class="pillar-title">Clean Architecture</h4>
+                  <p class="pillar-desc">Modular, readable codebases built to scale cleanly.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card">
+                <span class="pillar-kanji">速</span>
+                <div>
+                  <h4 class="pillar-title">Rapid Execution</h4>
+                  <p class="pillar-desc">Shipping prototypes to live Vercel deployments quickly.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card">
+                <span class="pillar-kanji">志</span>
+                <div>
+                  <h4 class="pillar-title">Continuous Craft</h4>
+                  <p class="pillar-desc">Always exploring new frameworks, APIs, and UI motion.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="dialogue-footer">
-            <span class="cheat-hint">SECRET COMMAND: ↑ ↑ ↓ ↓ ← → ← → B A</span>
-          </div>
-        </div>
-      </div>
-    </section>
+          <!-- Sidebar: Spotify OST + Socials -->
+          <div class="about-side-col">
+            <div class="anime-panel radio-panel" id="spotify-card">
+              <div class="panel-mini-head">
+                <span class="mini-head-title">🎧 SOUNDTRACK // NOW SPINNING</span>
+                <span class="radio-live-dot"></span>
+              </div>
 
-    <!-- ===================================================================
-         ABOUT SECTION: CHARACTER DOSSIER & SOUNDTRACK JUKEBOX
-         =================================================================== -->
-    <section class="section about-section" id="about">
-      <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-sub">01 // プロフィール — CHARACTER FILE</span>
-          <h2 class="section-heading">PLAYER DOSSIER &amp; PASSIVE BUFFS</h2>
-        </div>
+              <p class="radio-status" id="spotify-status">Recently Played · Spotify</p>
 
-        <div class="about-grid">
-          <div class="pixel-box" data-pixel-card>
-            <div class="pixel-box-header">
-              <span class="box-title">ORIGIN &amp; LORE</span>
-              <span class="rpg-tag tag-green">ACTIVE</span>
-            </div>
-            <div class="pixel-box-content">
-              <p class="pixel-lead">
-                Forging software at the crossroads of rigorous logic and expressive visual craft.
+              <div class="radio-embed-wrap">
+                <iframe
+                  id="spotify-embed"
+                  class="spotify-iframe"
+                  src="https://open.spotify.com/embed/track/4COy5i3OryqUNAJMvE6Lfv?utm_source=generator&theme=0"
+                  width="100%"
+                  height="80"
+                  frameborder="0"
+                  allowfullscreen=""
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                  title="Alexander's Spotify Soundtrack"
+                ></iframe>
+              </div>
+
+              <p class="radio-caption">
+                Synced live via Python serverless functions on Vercel.
               </p>
-              <p class="pixel-body">
-                I am an Integrated MCA (IMCA) student dedicated to developing performant web applications, sleek interfaces, and automated backend services. Whether building AI-powered bots or orchestrating serverless APIs, I treat every project as a story arc focused on speed, clean architecture, and memorable user experience.
+            </div>
+
+            <div class="anime-panel links-panel">
+              <div class="panel-mini-head">
+                <span class="mini-head-title">📡 CHANNELS // CONNECT</span>
+              </div>
+              <div class="channel-list">
+                <a href="https://github.com/ragnrok7777" target="_blank" rel="noopener noreferrer" class="channel-row">
+                  <span>GitHub</span>
+                  <span class="channel-handle">@ragnrok7777 ↗</span>
+                </a>
+                <a href="https://www.linkedin.com/in/alexander-george-234989433/" target="_blank" rel="noopener noreferrer" class="channel-row">
+                  <span>LinkedIn</span>
+                  <span class="channel-handle">Alexander George ↗</span>
+                </a>
+                <a href="mailto:ag8634557@gmail.com" class="channel-row">
+                  <span>Email</span>
+                  <span class="channel-handle">ag8634557@gmail.com ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02. SKILLS SECTION: INTERACTIVE ANIME ARSENAL CHIPS
+         =================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">02 // 技術一覧 — ARSENAL</span>
+          <h2 class="section-heading">TECH STACK &amp; CAPABILITIES</h2>
+        </div>
+
+        <div class="arsenal-grid">
+          <div class="anime-panel arsenal-card">
+            <div class="arsenal-head">
+              <span class="arsenal-jp">前衛 // FRONTEND</span>
+              <span class="rank-badge">S-RANK</span>
+            </div>
+            <p class="arsenal-summary">Responsive layouts, kinetic UI motion, semantic markup, and interactive canvas systems.</p>
+            <div class="skill-chips">
+              <button type="button" class="skill-chip">HTML5</button>
+              <button type="button" class="skill-chip">CSS3 / Grid / Flex</button>
+              <button type="button" class="skill-chip">JavaScript ES6+</button>
+              <button type="button" class="skill-chip">Canvas 2D</button>
+              <button type="button" class="skill-chip">Responsive UI</button>
+            </div>
+          </div>
+
+          <div class="anime-panel arsenal-card">
+            <div class="arsenal-head">
+              <span class="arsenal-jp">後衛 // BACKEND</span>
+              <span class="rank-badge rank-blue">A+ RANK</span>
+            </div>
+            <p class="arsenal-summary">Python web servers, REST orchestration, OAuth integrations, and serverless microservices.</p>
+            <div class="skill-chips">
+              <button type="button" class="skill-chip">Python 3</button>
+              <button type="button" class="skill-chip">Flask</button>
+              <button type="button" class="skill-chip">REST APIs</button>
+              <button type="button" class="skill-chip">OAuth 2.0</button>
+              <button type="button" class="skill-chip">Serverless Python</button>
+            </div>
+          </div>
+
+          <div class="anime-panel arsenal-card">
+            <div class="arsenal-head">
+              <span class="arsenal-jp">装備 // TOOLKIT</span>
+              <span class="rank-badge rank-gold">S-RANK</span>
+            </div>
+            <p class="arsenal-summary">Clean version control, automated cloud shipping, and browser-native Web Audio synthesis.</p>
+            <div class="skill-chips">
+              <button type="button" class="skill-chip">Git &amp; GitHub</button>
+              <button type="button" class="skill-chip">Vercel CI/CD</button>
+              <button type="button" class="skill-chip">VS Code</button>
+              <button type="button" class="skill-chip">PowerShell</button>
+              <button type="button" class="skill-chip">Web Audio API</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03. WORKS SECTION: EPISODE SHOWCASE
+         =================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">03 // 作品集 — FEATURED EPISODES</span>
+          <h2 class="section-heading">SELECTED WORKS</h2>
+        </div>
+
+        <div class="works-stack">
+          <!-- Work 01: CineBot 3.0 -->
+          <article class="anime-panel work-showcase">
+            <a
+              href="https://cienbot-3-0.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="work-media"
+              title="Open CineBot 3.0 Live App"
+            >
+              <span class="work-ep-badge">EP. 01 // LIVE</span>
+              <img
+                src="assets/images/cinebot-preview.svg"
+                alt="CineBot 3.0 Preview"
+                class="work-img"
+                loading="lazy"
+              />
+              <span class="work-hover-cta">Launch App ↗</span>
+            </a>
+
+            <div class="work-content">
+              <div class="work-meta-top">
+                <span class="work-category">AI &amp; ENTERTAINMENT</span>
+                <span class="rank-badge">FEATURED</span>
+              </div>
+              <h3 class="work-title">CineBot 3.0 — AI Cinema &amp; Anime Companion</h3>
+              <p class="work-desc">
+                An entertainment discovery companion delivering smart movie, series, and anime recommendations alongside interactive conversational curation powered by Python Flask and external media APIs.
               </p>
-
-              <div class="buffs-grid">
-                <div class="buff-item">
-                  <span class="buff-icon">⚔️</span>
-                  <div class="buff-details">
-                    <span class="buff-title">PROBLEM SOLVING</span>
-                    <span class="buff-desc">+96 Algorithmic agility &amp; precision debugging</span>
-                  </div>
-                </div>
-
-                <div class="buff-item">
-                  <span class="buff-icon">🛡️</span>
-                  <div class="buff-details">
-                    <span class="buff-title">CLEAN ARCHITECTURE</span>
-                    <span class="buff-desc">+92 Modularity &amp; maintainable codebases</span>
-                  </div>
-                </div>
-
-                <div class="buff-item">
-                  <span class="buff-icon">⚡</span>
-                  <div class="buff-details">
-                    <span class="buff-title">RAPID PROTOTYPING</span>
-                    <span class="buff-desc">+94 Speed from concept to live deployment</span>
-                  </div>
-                </div>
-
-                <div class="buff-item">
-                  <span class="buff-icon">🌸</span>
-                  <div class="buff-details">
-                    <span class="buff-title">PERSISTENT CURIOSITY</span>
-                    <span class="buff-desc">+100 Continuous drive to master new stacks</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Soundtrack & Links Sidebar -->
-          <div class="about-sidebar">
-            <div class="pixel-box jukebox-card" id="spotify-card" data-pixel-card>
-              <div class="pixel-box-header">
-                <span class="box-title">音楽 // SPOTIFY RADIO</span>
-                <span class="music-note-icon" aria-hidden="true">🎧</span>
-              </div>
-              <div class="pixel-box-content">
-                <div class="jukebox-status-bar">
-                  <span class="jukebox-led" aria-hidden="true"></span>
-                  <span class="jukebox-text" id="spotify-status">Recently Played · Spotify</span>
-                </div>
-
-                <div class="jukebox-frame">
-                  <iframe
-                    id="spotify-embed"
-                    class="spotify-iframe"
-                    src="https://open.spotify.com/embed/track/4COy5i3OryqUNAJMvE6Lfv?utm_source=generator&theme=0"
-                    width="100%"
-                    height="80"
-                    frameborder="0"
-                    allowfullscreen=""
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy"
-                    title="Alexander's Spotify Radio Track"
-                  ></iframe>
-                </div>
-
-                <p class="jukebox-hint">
-                  Synced live to Alexander's Spotify player via Vercel serverless functions.
-                </p>
-              </div>
-            </div>
-
-            <div class="pixel-box socials-card" data-pixel-card>
-              <div class="pixel-box-header">
-                <span class="box-title">LINKS // CHANNELS</span>
-              </div>
-              <div class="social-links-grid">
-                <a href="https://github.com/ragnrok7777" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary">
-                  <span>🐱 GITHUB REPOSITORY</span>
-                </a>
-                <a href="https://www.linkedin.com/in/alexander-george-234989433/" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary">
-                  <span>💼 LINKEDIN PROFILE</span>
-                </a>
-                <a href="mailto:ag8634557@gmail.com" class="pixel-btn pixel-btn-secondary">
-                  <span>✉ SEND EMAIL</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SKILLS SECTION: ABILITY SKILL TREE
-         =================================================================== -->
-    <section class="section skills-section" id="skills">
-      <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-sub">02 // 能力一覧 — SKILL TREE</span>
-          <h2 class="section-heading">TECH STACK &amp; MASTERY</h2>
-        </div>
-
-        <div class="spellbook-grid">
-          <div class="pixel-box spell-tree" data-pixel-card>
-            <div class="pixel-box-header">
-              <span class="box-title">FRONTEND ARTS</span>
-              <span class="rpg-tag tag-blue">TIER I</span>
-            </div>
-            <div class="pixel-box-content">
-              <ul class="spell-list">
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">🌐</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">HTML5 &amp; SEMANTIC DOM</span>
-                      <span class="spell-rank">MASTERY: LV.MAX</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 95%;"></div></div>
-                </li>
-
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">🎨</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">CSS3 / FLEX / GRID / MOTION</span>
-                      <span class="spell-rank">MASTERY: LV.MAX</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 92%;"></div></div>
-                </li>
-
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">⚡</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">JAVASCRIPT (ES6+ / ASYNC)</span>
-                      <span class="spell-rank">MASTERY: LV.88</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 88%;"></div></div>
-                </li>
-
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">📱</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">RESPONSIVE UI ARCHITECTURE</span>
-                      <span class="spell-rank">MASTERY: LV.94</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 94%;"></div></div>
-                </li>
+              <ul class="work-points">
+                <li>Conversational prompt matching across Movies, TV &amp; Anime</li>
+                <li>Fast, responsive web UI deployed live on Vercel</li>
               </ul>
-            </div>
-          </div>
-
-          <div class="pixel-box spell-tree" data-pixel-card>
-            <div class="pixel-box-header">
-              <span class="box-title">BACKEND ALCHEMY</span>
-              <span class="rpg-tag tag-green">TIER II</span>
-            </div>
-            <div class="pixel-box-content">
-              <ul class="spell-list">
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">🐍</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">PYTHON 3 RUNTIMES</span>
-                      <span class="spell-rank">MASTERY: LV.90</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 90%;"></div></div>
-                </li>
-
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">🔥</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">FLASK WEB FRAMEWORK</span>
-                      <span class="spell-rank">MASTERY: LV.86</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 86%;"></div></div>
-                </li>
-
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">🔌</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">REST APIS &amp; JSON SYSTEMS</span>
-                      <span class="spell-rank">MASTERY: LV.88</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 88%;"></div></div>
-                </li>
-
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">☁️</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">SERVERLESS PYTHON FUNCTIONS</span>
-                      <span class="spell-rank">MASTERY: LV.84</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 84%;"></div></div>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="pixel-box spell-tree" data-pixel-card>
-            <div class="pixel-box-header">
-              <span class="box-title">EQUIPMENT &amp; TOOLS</span>
-              <span class="rpg-tag tag-gold">TIER III</span>
-            </div>
-            <div class="pixel-box-content">
-              <ul class="spell-list">
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">🐙</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">GIT &amp; GITHUB WORKFLOWS</span>
-                      <span class="spell-rank">MASTERY: LV.92</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 92%;"></div></div>
-                </li>
-
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">▲</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">VERCEL CLOUD DEPLOYMENT</span>
-                      <span class="spell-rank">MASTERY: LV.88</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 88%;"></div></div>
-                </li>
-
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">💻</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">VS CODE &amp; TERMINAL CLI</span>
-                      <span class="spell-rank">MASTERY: LV.95</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 95%;"></div></div>
-                </li>
-
-                <li class="spell-item">
-                  <div class="spell-info">
-                    <span class="spell-icon">🔊</span>
-                    <div class="spell-meta">
-                      <span class="spell-name">WEB AUDIO SYNTHESIS</span>
-                      <span class="spell-rank">MASTERY: LV.85</span>
-                    </div>
-                  </div>
-                  <div class="spell-meter-track"><div class="spell-meter-fill" style="width: 85%;"></div></div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         PROJECTS SECTION: MISSION ARCHIVE
-         =================================================================== -->
-    <section class="section quests-section" id="projects">
-      <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-sub">03 // クエスト — MISSION BOARD</span>
-          <h2 class="section-heading">FEATURED MISSIONS &amp; BUILDS</h2>
-        </div>
-
-        <div class="quests-grid">
-          <!-- Mission #1: CineBot 3.0 -->
-          <article class="pixel-box quest-card quest-card-featured" data-pixel-card>
-            <div class="pixel-box-header">
-              <span class="box-title">MISSION #001 // CINEBOT 3.0</span>
-              <span class="rpg-tag tag-gold">RANK: S-TIER</span>
-            </div>
-
-            <div class="quest-card-body">
-              <div class="quest-preview-side">
-                <a
-                  href="https://cienbot-3-0.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="quest-screen-frame quest-screen-frame-link"
-                  title="Click to launch CineBot 3.0 Live Web App"
-                >
-                  <div class="quest-badge-overlay">
-                    <span class="live-pulse">● LIVE ON VERCEL</span>
-                  </div>
-                  <img
-                    src="assets/images/cinebot-preview.svg"
-                    alt="CineBot 3.0 Web Application Interface Preview"
-                    class="quest-screen-img"
-                    loading="lazy"
-                  />
-                  <div class="quest-screen-scanline" aria-hidden="true"></div>
-                  <div class="quest-screen-hover-badge">
-                    <span>► LAUNCH CINEBOT 3.0 ↗</span>
-                  </div>
-                </a>
-
-                <div class="quest-tags-wrap">
-                  <span class="rpg-tag tag-gold">PYTHON</span>
-                  <span class="rpg-tag tag-green">FLASK</span>
-                  <span class="rpg-tag tag-blue">REST API</span>
-                  <span class="rpg-tag tag-purple">JAVASCRIPT</span>
-                  <span class="rpg-tag tag-gold">VERCEL</span>
-                </div>
+              <div class="work-tags">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Flask</span>
+                <span class="tag-chip">REST API</span>
+                <span class="tag-chip">JavaScript</span>
               </div>
-
-              <div class="quest-details-side">
-                <h3 class="quest-title">CINEBOT 3.0 // AI CINEMA &amp; ANIME COMPANION</h3>
-                <p class="quest-description">
-                  A modern entertainment discovery platform engineered to deliver intelligent movie, series, and anime recommendations, trivia, and interactive AI curation—combining full-stack API orchestration with a sleek conversational interface.
-                </p>
-
-                <div class="quest-objectives">
-                  <span class="obj-header">MISSION OBJECTIVES CLEARED:</span>
-                  <ul class="obj-list">
-                    <li><span>✔</span> Real-time conversational parsing &amp; smart recommendations</li>
-                    <li><span>✔</span> Smooth interactive UI across Movies, TV &amp; Anime</li>
-                    <li><span>✔</span> Deployed live to production on Vercel cloud</li>
-                  </ul>
-                </div>
-
-                <div class="quest-actions">
-                  <a
-                    href="https://cienbot-3-0.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="pixel-btn pixel-btn-primary"
-                  >
-                    <span>► LAUNCH LIVE APP</span>
-                  </a>
-
-                  <a
-                    href="https://github.com/ragnrok7777/cienbot-3.0"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="pixel-btn pixel-btn-secondary"
-                  >
-                    <span>💾 SOURCE CODE</span>
-                  </a>
-                </div>
+              <div class="work-actions">
+                <a href="https://cienbot-3-0.vercel.app/" target="_blank" rel="noopener noreferrer" class="anime-btn anime-btn-primary">
+                  <span class="btn-bg"></span>
+                  <span class="btn-label">Live Demo ↗</span>
+                </a>
+                <a href="https://github.com/ragnrok7777/cienbot-3.0" target="_blank" rel="noopener noreferrer" class="anime-btn anime-btn-ghost">
+                  <span class="btn-bg"></span>
+                  <span class="btn-label">Source Code</span>
+                </a>
               </div>
             </div>
           </article>
 
-          <!-- Mission #2: Spotify Telemetry Orchestrator -->
-          <article class="pixel-box quest-card quest-card-featured" data-pixel-card>
-            <div class="pixel-box-header">
-              <span class="box-title">MISSION #002 // SPOTIFY TELEMETRY ENGINE</span>
-              <span class="rpg-tag tag-blue">RANK: A-TIER</span>
-            </div>
-
-            <div class="quest-card-body">
-              <div class="quest-preview-side">
-                <a href="#about" class="quest-screen-frame quest-screen-frame-spotify" title="Inspect Spotify Telemetry in Live Radio">
-                  <div class="quest-badge-overlay">
-                    <span class="live-pulse">● API ONLINE</span>
-                  </div>
-                  <div class="spotify-telemetry-visual">
-                    <div class="spotify-eq-meter" aria-hidden="true">
-                      <span class="sp-bar"></span>
-                      <span class="sp-bar"></span>
-                      <span class="sp-bar"></span>
-                      <span class="sp-bar"></span>
-                      <span class="sp-bar"></span>
-                      <span class="sp-bar"></span>
-                    </div>
-                    <div class="spotify-telemetry-meta">
-                      <span class="sp-meta-endpoint">GET /api/spotify</span>
-                      <span class="sp-meta-status">HTTP/2 200 OK • OAUTH 2.0</span>
-                      <span class="sp-meta-note">REALTIME TELEMETRY</span>
-                    </div>
-                  </div>
-                  <div class="quest-screen-scanline" aria-hidden="true"></div>
-                  <div class="quest-screen-hover-badge">
-                    <span>🎧 TEST LIVE RADIO ↗</span>
-                  </div>
-                </a>
-
-                <div class="quest-tags-wrap">
-                  <span class="rpg-tag tag-gold">PYTHON 3</span>
-                  <span class="rpg-tag tag-green">SPOTIFY WEB API</span>
-                  <span class="rpg-tag tag-blue">OAUTH 2.0</span>
-                  <span class="rpg-tag tag-purple">SERVERLESS</span>
-                  <span class="rpg-tag tag-gold">VERCEL API</span>
+          <!-- Work 02: Spotify Telemetry API -->
+          <article class="anime-panel work-showcase">
+            <a href="#about" class="work-media work-media-spotify" title="Jump to Live Spotify Radio">
+              <span class="work-ep-badge">EP. 02 // API</span>
+              <div class="spotify-eq-visual">
+                <div class="eq-bars" aria-hidden="true">
+                  <span class="sp-bar"></span>
+                  <span class="sp-bar"></span>
+                  <span class="sp-bar"></span>
+                  <span class="sp-bar"></span>
+                  <span class="sp-bar"></span>
+                  <span class="sp-bar"></span>
                 </div>
+                <span class="eq-route">GET /api/spotify</span>
+                <span class="eq-status">200 OK · OAuth 2.0</span>
               </div>
+              <span class="work-hover-cta">Listen Live ↗</span>
+            </a>
 
-              <div class="quest-details-side">
-                <h3 class="quest-title">SPOTIFY TELEMETRY ORCHESTRATOR // SERVERLESS PYTHON API</h3>
-                <p class="quest-description">
-                  A production serverless microservice running Python handlers to orchestrate real-time Spotify audio telemetry. Implements automated OAuth 2.0 token refresh workflows and live track state serialization powering this portfolio's radio widget.
-                </p>
-
-                <div class="quest-objectives">
-                  <span class="obj-header">MISSION OBJECTIVES CLEARED:</span>
-                  <ul class="obj-list">
-                    <li><span>✔</span> Serverless API routes (/api/spotify, /api/login, /api/callback)</li>
-                    <li><span>✔</span> Automatic token renewal with zero frontend secret exposure</li>
-                    <li><span>✔</span> Synchronized live track playback &amp; embedded player</li>
-                  </ul>
-                </div>
-
-                <div class="quest-actions">
-                  <a
-                    href="https://github.com/ragnrok7777/alexander-portfolio"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="pixel-btn pixel-btn-primary"
-                  >
-                    <span>💾 VIEW SOURCE REPO</span>
-                  </a>
-
-                  <a
-                    href="#about"
-                    class="pixel-btn pixel-btn-secondary"
-                  >
-                    <span>🎧 TEST LIVE RADIO</span>
-                  </a>
-                </div>
+            <div class="work-content">
+              <div class="work-meta-top">
+                <span class="work-category">SERVERLESS MICROSERVICE</span>
+                <span class="rank-badge rank-blue">BACKEND</span>
               </div>
-            </div>
-          </article>
-
-          <!-- Mission #3: Open Commission -->
-          <article class="pixel-box quest-card quest-card-upcoming" data-pixel-card>
-            <div class="pixel-box-header">
-              <span class="box-title">MISSION #003 // OPEN COMMISSION</span>
-              <span class="rpg-tag tag-purple">AVAILABLE</span>
-            </div>
-            <div class="quest-card-body-compact">
-              <div class="locked-icon">⛩️</div>
-              <h3 class="quest-title">NEXT CHAPTER AWAITS</h3>
-              <p class="quest-description">
-                Open to ambitious collaborations, freelance projects, and engineering roles—ready to take ideas from concept to live deployment.
+              <h3 class="work-title">Spotify Telemetry Orchestrator</h3>
+              <p class="work-desc">
+                A Python serverless API running on Vercel to stream real-time Spotify playback status, automate OAuth 2.0 refresh token rotation without exposing secrets, and power this site's live radio player.
               </p>
-              <a href="#contact" class="pixel-btn pixel-btn-sm pixel-btn-secondary">
-                <span>► PROPOSE A MISSION</span>
-              </a>
+              <ul class="work-points">
+                <li>Serverless routes: /api/spotify, /api/login, /api/callback</li>
+                <li>Automated token refresh &amp; live player embed sync</li>
+              </ul>
+              <div class="work-tags">
+                <span class="tag-chip">Python 3</span>
+                <span class="tag-chip">Spotify API</span>
+                <span class="tag-chip">OAuth 2.0</span>
+                <span class="tag-chip">Vercel</span>
+              </div>
+              <div class="work-actions">
+                <a href="https://github.com/ragnrok7777/alexander-portfolio" target="_blank" rel="noopener noreferrer" class="anime-btn anime-btn-primary">
+                  <span class="btn-bg"></span>
+                  <span class="btn-label">View Repo ↗</span>
+                </a>
+                <a href="#about" class="anime-btn anime-btn-ghost">
+                  <span class="btn-bg"></span>
+                  <span class="btn-label">Test Radio</span>
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -686,183 +491,114 @@
     </section>
 
     <!-- ===================================================================
-         JOURNEY SECTION: STORY CHRONICLES
+         04. STORY ARCS: 2x2 ANIME CHAPTER GRID
          =================================================================== -->
-    <section class="section journey-section" id="journey">
+    <section class="section" id="journey">
       <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-sub">04 // 冒険記録 — STORY ARCS</span>
-          <h2 class="section-heading">CHRONICLES &amp; MILESTONES</h2>
+        <div class="section-head">
+          <span class="section-tag">04 // 物語 — STORY ARCS</span>
+          <h2 class="section-heading">CHAPTERS &amp; GROWTH</h2>
         </div>
 
-        <div class="timeline-rpg">
-          <div class="timeline-stage" data-pixel-card>
-            <div class="stage-marker">
-              <span class="marker-gem">🌸</span>
-            </div>
-            <div class="pixel-box stage-card">
-              <div class="pixel-box-header">
-                <span class="box-title">ARC I // THE GENESIS</span>
-                <span class="rpg-tag tag-blue">CLEARED</span>
-              </div>
-              <div class="pixel-box-content">
-                <h3 class="stage-title">Integrated MCA Academic Journey</h3>
-                <p class="stage-desc">
-                  Embarked upon the Integrated Master of Computer Applications (IMCA) track, building rock-solid fundamentals in discrete logic, algorithms, data modeling, and software engineering.
-                </p>
-              </div>
-            </div>
+        <div class="chapters-grid">
+          <div class="anime-panel chapter-card">
+            <span class="chapter-bg-num" aria-hidden="true">01</span>
+            <span class="chapter-label">ARC I // FOUNDATIONS</span>
+            <h3 class="chapter-title">Integrated MCA Scholar</h3>
+            <p class="chapter-desc">
+              Built strong engineering fundamentals in discrete logic, algorithms, data structures, and software architecture through the IMCA program.
+            </p>
           </div>
 
-          <div class="timeline-stage" data-pixel-card>
-            <div class="stage-marker">
-              <span class="marker-gem">⚔️</span>
-            </div>
-            <div class="pixel-box stage-card">
-              <div class="pixel-box-header">
-                <span class="box-title">ARC II // FRONTEND CRAFT</span>
-                <span class="rpg-tag tag-green">CLEARED</span>
-              </div>
-              <div class="pixel-box-content">
-                <h3 class="stage-title">Modern UI Systems &amp; Client Performance</h3>
-                <p class="stage-desc">
-                  Mastered semantic HTML, responsive CSS systems (Flexbox &amp; Grid), and modern JavaScript DOM orchestration with a focus on accessibility, fluid motion, and polish.
-                </p>
-              </div>
-            </div>
+          <div class="anime-panel chapter-card">
+            <span class="chapter-bg-num" aria-hidden="true">02</span>
+            <span class="chapter-label">ARC II // FRONTEND CRAFT</span>
+            <h3 class="chapter-title">Modern Web Interfaces</h3>
+            <p class="chapter-desc">
+              Mastered semantic HTML, Grid/Flex layouts, responsive viewports, and interactive JavaScript DOM motion.
+            </p>
           </div>
 
-          <div class="timeline-stage" data-pixel-card>
-            <div class="stage-marker">
-              <span class="marker-gem">⚡</span>
-            </div>
-            <div class="pixel-box stage-card">
-              <div class="pixel-box-header">
-                <span class="box-title">ARC III // PYTHON &amp; AI</span>
-                <span class="rpg-tag tag-gold">BOSS CLEARED</span>
-              </div>
-              <div class="pixel-box-content">
-                <h3 class="stage-title">Building CineBot 3.0 &amp; Serverless Cloud</h3>
-                <p class="stage-desc">
-                  Architected CineBot 3.0: connected Python Flask backend services and conversational curation to responsive front-end components deployed live on Vercel.
-                </p>
-              </div>
-            </div>
+          <div class="anime-panel chapter-card">
+            <span class="chapter-bg-num" aria-hidden="true">03</span>
+            <span class="chapter-label">ARC III // CLOUD &amp; AI</span>
+            <h3 class="chapter-title">CineBot 3.0 &amp; Serverless</h3>
+            <p class="chapter-desc">
+              Connected Python Flask logic and external discovery APIs into live, production-hosted cloud web applications.
+            </p>
           </div>
 
-          <div class="timeline-stage" data-pixel-card>
-            <div class="stage-marker">
-              <span class="marker-gem live-pulse">🌟</span>
-            </div>
-            <div class="pixel-box stage-card">
-              <div class="pixel-box-header">
-                <span class="box-title">ARC IV // EXPANDING HORIZONS</span>
-                <span class="rpg-tag tag-gold">CURRENT ARC</span>
-              </div>
-              <div class="pixel-box-content">
-                <h3 class="stage-title">Full-Stack Scalability &amp; Interactive Craft</h3>
-                <p class="stage-desc">
-                  Advancing into scalable cloud architectures, clean API engineering, and expressive interactive web experiences.
-                </p>
-              </div>
-            </div>
+          <div class="anime-panel chapter-card chapter-card-active">
+            <span class="chapter-bg-num" aria-hidden="true">04</span>
+            <span class="chapter-label">ARC IV // ONGOING</span>
+            <h3 class="chapter-title">Full-Stack Horizons</h3>
+            <p class="chapter-desc">
+              Scaling full-stack systems, expressive anime-grade UI interactions, and clean backend tooling.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         CONTACT SECTION: GUILD DISPATCH
+         05. CONTACT SECTION: TRANSMISSION
          =================================================================== -->
-    <section class="section contact-section" id="contact">
+    <section class="section" id="contact">
       <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-sub">05 // お問い合わせ — TRANSMISSION</span>
-          <h2 class="section-heading">GUILD HALL &amp; DISPATCH</h2>
+        <div class="section-head">
+          <span class="section-tag">05 // お問い合わせ — TRANSMISSION</span>
+          <h2 class="section-heading">LET'S BUILD TOGETHER</h2>
         </div>
 
         <div class="contact-grid">
-          <div class="pixel-box" data-pixel-card>
-            <div class="pixel-box-header">
-              <span class="box-title">HEADQUARTERS</span>
-            </div>
-            <div class="pixel-box-content">
-              <p class="pixel-lead">Ready to team up on your next project?</p>
-              <p class="pixel-body">
-                Whether you have an ambitious web app, an open developer role, or want to chat about anime, software, and games, my inbox is open.
-              </p>
-
-              <div class="guild-info-list">
-                <div class="guild-info-item">
-                  <span class="guild-info-key">CREATOR</span>
-                  <span class="guild-info-val">Alexander George</span>
-                </div>
-                <div class="guild-info-item">
-                  <span class="guild-info-key">DIRECT EMAIL</span>
-                  <a href="mailto:ag8634557@gmail.com" class="guild-link">ag8634557@gmail.com</a>
-                </div>
-                <div class="guild-info-item">
-                  <span class="guild-info-key">TIMEZONE</span>
-                  <span class="guild-info-val">India (IST / UTC+5:30)</span>
-                </div>
-                <div class="guild-info-item">
-                  <span class="guild-info-key">RESPONSE TIME</span>
-                  <span class="guild-info-val">&lt; 24 Hours</span>
-                </div>
+          <div class="anime-panel contact-info-panel">
+            <h3 class="panel-lead">Open for projects, internships &amp; collaborations.</h3>
+            <p class="panel-body">
+              Have an idea, developer opportunity, or just want to talk software and anime? Send a message directly or connect on GitHub and LinkedIn.
+            </p>
+            <div class="contact-rows">
+              <div class="contact-row">
+                <span class="c-key">CREATOR</span>
+                <span class="c-val">Alexander George</span>
+              </div>
+              <div class="contact-row">
+                <span class="c-key">EMAIL</span>
+                <a href="mailto:ag8634557@gmail.com" class="c-link">ag8634557@gmail.com</a>
+              </div>
+              <div class="contact-row">
+                <span class="c-key">TIMEZONE</span>
+                <span class="c-val">India (IST / UTC+5:30)</span>
+              </div>
+              <div class="contact-row">
+                <span class="c-key">RESPONSE</span>
+                <span class="c-val">&lt; 24 Hours</span>
               </div>
             </div>
           </div>
 
-          <div class="pixel-box" data-pixel-card>
-            <div class="pixel-box-header">
-              <span class="box-title">SEND TRANSMISSION</span>
-            </div>
-            <div class="pixel-box-content">
-              <form class="rpg-form" id="contact-form">
-                <div class="form-group">
-                  <label for="name" class="pixel-label">YOUR NAME *</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    class="pixel-input"
-                    placeholder="e.g. Spike Spiegel"
-                    required
-                  />
-                </div>
+          <div class="anime-panel contact-form-panel">
+            <form class="anime-form" id="contact-form">
+              <div class="form-group">
+                <label for="name" class="form-label">YOUR NAME *</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Spike Spiegel" required />
+              </div>
 
-                <div class="form-group">
-                  <label for="email" class="pixel-label">YOUR EMAIL *</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    class="pixel-input"
-                    placeholder="e.g. pilot@bebop.space"
-                    required
-                  />
-                </div>
+              <div class="form-group">
+                <label for="email" class="form-label">EMAIL ADDRESS *</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="e.g. you@domain.com" required />
+              </div>
 
-                <div class="form-group">
-                  <label for="message" class="pixel-label">MESSAGE / OBJECTIVE *</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows="4"
-                    class="pixel-input"
-                    placeholder="Tell me about your project, role, or idea..."
-                    required
-                  ></textarea>
-                </div>
+              <div class="form-group">
+                <label for="message" class="form-label">MESSAGE *</label>
+                <textarea id="message" name="message" rows="4" class="form-input" placeholder="Tell me about your project or idea..." required></textarea>
+              </div>
 
-                <div class="form-actions">
-                  <button type="submit" class="pixel-btn pixel-btn-primary pixel-btn-block" id="form-submit-btn">
-                    <span>► TRANSMIT MESSAGE</span>
-                  </button>
-                  <p class="form-status" id="form-status" aria-live="polite"></p>
-                </div>
-              </form>
-            </div>
+              <button type="submit" class="anime-btn anime-btn-primary anime-btn-full" id="form-submit-btn">
+                <span class="btn-bg"></span>
+                <span class="btn-label">Send Transmission ↗</span>
+              </button>
+              <p class="form-status" id="form-status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </div>
@@ -870,79 +606,72 @@
   </main>
 
   <!-- =====================================================================
-       SOUNDTRACK CONTROLLER (BOTTOM RIGHT)
+       FLOATING ANIME SOUNDTRACK CONTROLLER (BOTTOM RIGHT)
        ===================================================================== -->
-  <div class="rpg-audio-widget" id="audio-widget">
-    <button type="button" class="pixel-btn pixel-btn-sm" id="bgm-play-btn" title="Toggle Chiptune Soundtrack">
+  <div class="anime-audio-dock" id="audio-widget">
+    <button type="button" class="anime-icon-btn" id="bgm-play-btn" title="Toggle Anime Synth Soundtrack">
       <span id="bgm-btn-icon">▶</span>
       <span id="bgm-btn-label">BGM: OFF</span>
     </button>
     <div class="audio-vol-wrap">
       <span class="vol-label">VOL</span>
-      <input
-        type="range"
-        id="bgm-volume"
-        min="0"
-        max="100"
-        value="75"
-        class="pixel-range"
-        aria-label="Soundtrack Volume"
-      />
+      <input type="range" id="bgm-volume" min="0" max="100" value="75" class="anime-range" aria-label="Soundtrack Volume" />
     </div>
   </div>
 
   <!-- =====================================================================
-       CHARACTER DOSSIER / RESUME MODAL
+       CHARACTER DOSSIER / CV MODAL
        ===================================================================== -->
-  <div class="rpg-modal-backdrop" id="resume-modal" aria-hidden="true" role="dialog" aria-labelledby="resume-modal-title">
-    <div class="pixel-box rpg-modal-box">
-      <div class="pixel-box-header">
-        <span class="box-title" id="resume-modal-title">📜 DOSSIER // ALEXANDER GEORGE</span>
-        <button type="button" class="modal-close-btn" id="resume-modal-close" aria-label="Close Dossier">&times;</button>
+  <div class="anime-modal-backdrop" id="resume-modal" aria-hidden="true" role="dialog" aria-labelledby="resume-modal-title">
+    <div class="anime-panel anime-modal-card">
+      <div class="panel-mini-head">
+        <span class="mini-head-title" id="resume-modal-title">📜 DOSSIER // ALEXANDER GEORGE</span>
+        <button type="button" class="modal-close-btn" id="resume-modal-close" aria-label="Close">&times;</button>
       </div>
-      <div class="rpg-modal-content">
-        <div class="scroll-badge-header">
-          <span class="rpg-tag tag-gold">CLASS: CODE RONIN</span>
-          <span class="rpg-tag tag-blue">RANK: S-TIER FULL-STACK</span>
+      <div class="modal-body-pad">
+        <div class="dossier-badges">
+          <span class="rank-badge">IMCA SCHOLAR</span>
+          <span class="rank-badge rank-blue">FULL-STACK DEV</span>
         </div>
-        <h3 class="scroll-name">ALEXANDER GEORGE</h3>
-        <p class="scroll-role">IMCA STUDENT &amp; FULL-STACK SOFTWARE DEVELOPER</p>
+        <h3 class="dossier-name">ALEXANDER GEORGE</h3>
+        <p class="dossier-sub">Python • Flask • JavaScript • Serverless Cloud</p>
 
-        <div class="scroll-section">
-          <span class="scroll-sec-title">⚔ CORE TECH STACK</span>
-          <div class="scroll-tags">
-            <span class="scroll-pill">Python</span>
-            <span class="scroll-pill">Flask</span>
-            <span class="scroll-pill">JavaScript (ES6+)</span>
-            <span class="scroll-pill">HTML5 &amp; Modern CSS</span>
-            <span class="scroll-pill">REST APIs</span>
-            <span class="scroll-pill">Git / GitHub</span>
-            <span class="scroll-pill">Serverless Deployment</span>
-            <span class="scroll-pill">UI/UX Architecture</span>
+        <div class="dossier-block">
+          <span class="dossier-label">CORE STACK</span>
+          <div class="dossier-pills">
+            <span class="tag-chip">Python 3</span>
+            <span class="tag-chip">Flask</span>
+            <span class="tag-chip">JavaScript ES6+</span>
+            <span class="tag-chip">HTML5 &amp; CSS3</span>
+            <span class="tag-chip">REST APIs</span>
+            <span class="tag-chip">Git / GitHub</span>
+            <span class="tag-chip">Vercel</span>
           </div>
         </div>
 
-        <div class="scroll-section">
-          <span class="scroll-sec-title">🏆 FEATURED MISSIONS</span>
-          <ul class="scroll-quests-list">
-            <li><strong>CineBot 3.0:</strong> AI Cinema &amp; Anime Discovery Engine (<a href="https://cienbot-3-0.vercel.app/" target="_blank" rel="noopener noreferrer">cienbot-3-0.vercel.app</a>)</li>
-            <li><strong>Spotify Telemetry API:</strong> Serverless Python microservice with OAuth 2.0 synchronization</li>
+        <div class="dossier-block">
+          <span class="dossier-label">KEY PROJECTS</span>
+          <ul class="dossier-list">
+            <li><strong>CineBot 3.0:</strong> AI Cinema &amp; Anime Companion (<a href="https://cienbot-3-0.vercel.app/" target="_blank" rel="noopener noreferrer">cienbot-3-0.vercel.app</a>)</li>
+            <li><strong>Spotify Telemetry API:</strong> Serverless Python OAuth 2.0 service</li>
           </ul>
         </div>
 
-        <div class="scroll-section">
-          <span class="scroll-sec-title">📬 DIRECT CONTACT</span>
-          <p class="scroll-contact-line"><strong>Email:</strong> <span id="copyable-email">ag8634557@gmail.com</span></p>
-          <p class="scroll-contact-line"><strong>GitHub:</strong> github.com/ragnrok7777</p>
-          <p class="scroll-contact-line"><strong>LinkedIn:</strong> linkedin.com/in/alexander-george-234989433</p>
+        <div class="dossier-block">
+          <span class="dossier-label">CONTACT</span>
+          <p class="dossier-line"><strong>Email:</strong> <span id="copyable-email">ag8634557@gmail.com</span></p>
+          <p class="dossier-line"><strong>GitHub:</strong> github.com/ragnrok7777</p>
+          <p class="dossier-line"><strong>LinkedIn:</strong> linkedin.com/in/alexander-george-234989433</p>
         </div>
 
-        <div class="scroll-actions">
-          <a href="mailto:ag8634557@gmail.com?subject=Opportunity%20/%20Resume%20Inquiry%20-%20Alexander%20George" class="pixel-btn pixel-btn-primary">
-            <span>✉ SEND EMAIL</span>
+        <div class="dossier-actions">
+          <a href="mailto:ag8634557@gmail.com?subject=Opportunity%20-%20Alexander%20George" class="anime-btn anime-btn-primary">
+            <span class="btn-bg"></span>
+            <span class="btn-label">Email Me ↗</span>
           </a>
-          <button type="button" class="pixel-btn pixel-btn-secondary" id="copy-email-btn">
-            <span>📋 COPY EMAIL</span>
+          <button type="button" class="anime-btn anime-btn-ghost" id="copy-email-btn">
+            <span class="btn-bg"></span>
+            <span class="btn-label">Copy Email</span>
           </button>
         </div>
       </div>
@@ -950,30 +679,31 @@
   </div>
 
   <!-- =====================================================================
-       PLAYABLE ANIME ARCADE MINI-GAME MODAL
+       PLAYABLE MINI-GAME MODAL (Optional Bonus Arcade)
        ===================================================================== -->
   <div class="arcade-cabinet-backdrop" id="arcade-cabinet-modal" aria-hidden="true" role="dialog" aria-labelledby="arcade-title">
     <div class="arcade-cabinet-frame">
       <div class="arcade-marquee">
         <span class="arcade-marquee-star">🌸</span>
-        <span class="arcade-marquee-title" id="arcade-title">ALEXANDER ARCADE // MARIO CODE QUEST</span>
+        <span class="arcade-marquee-title" id="arcade-title">BONUS MINI-GAME // MARIO QUEST</span>
         <span class="arcade-marquee-star">🌸</span>
-        <button type="button" class="arcade-cabinet-exit" id="arcade-exit-btn" title="Exit Arcade Game (Esc)">&times; EXIT</button>
+        <button type="button" class="arcade-cabinet-exit" id="arcade-exit-btn" title="Close (Esc)">&times; EXIT</button>
       </div>
 
       <div class="arcade-screen-container">
         <canvas id="arcade-game-canvas" width="640" height="360" class="arcade-game-canvas"></canvas>
-        <div class="arcade-screen-crt-scanlines" aria-hidden="true"></div>
 
         <div class="arcade-overlay" id="arcade-game-overlay" style="display: none;">
           <h2 class="arcade-overlay-title" id="arcade-overlay-title">GAME OVER</h2>
           <p class="arcade-overlay-score" id="arcade-overlay-score">FINAL SCORE: 000000</p>
           <div class="arcade-overlay-actions">
-            <button type="button" class="pixel-btn pixel-btn-primary" id="arcade-restart-btn">
-              <span>► PLAY AGAIN</span>
+            <button type="button" class="anime-btn anime-btn-primary" id="arcade-restart-btn">
+              <span class="btn-bg"></span>
+              <span class="btn-label">Play Again</span>
             </button>
-            <button type="button" class="pixel-btn pixel-btn-secondary" id="arcade-overlay-exit-btn">
-              <span>EXIT ARCADE</span>
+            <button type="button" class="anime-btn anime-btn-ghost" id="arcade-overlay-exit-btn">
+              <span class="btn-bg"></span>
+              <span class="btn-label">Exit</span>
             </button>
           </div>
         </div>
@@ -981,13 +711,11 @@
 
       <div class="arcade-cabinet-dashboard">
         <div class="arcade-instruction-strip">
-          <span>[A] [D] / [←] [→] = RUN</span>
+          <span>[A/D] or [←/→] Run</span>
           <span class="strip-sep">•</span>
-          <span>[W] / [↑] / [SPACE] = JUMP</span>
+          <span>[W/↑/Space] Jump</span>
           <span class="strip-sep">•</span>
-          <span>STOMP ENEMIES &amp; HIT [?] BLOCKS</span>
-          <span class="strip-sep">•</span>
-          <span>REACH FLAG TO CLEAR!</span>
+          <span>Stomp Enemies &amp; Reach Flag</span>
         </div>
 
         <div class="arcade-mobile-touch-controls">
@@ -1006,20 +734,17 @@
     </div>
   </div>
 
-  <!-- Toast Announcement Popup -->
-  <div class="rpg-toast" id="rpg-toast" role="status" aria-live="polite">
-    <span id="toast-message">Quest Log Updated!</span>
+  <!-- Toast Notification -->
+  <div class="anime-toast" id="rpg-toast" role="status" aria-live="polite">
+    <span id="toast-message">System Ready</span>
   </div>
 
   <!-- =====================================================================
        FOOTER
        ===================================================================== -->
-  <footer class="hud-footer">
-    <div class="container footer-layout">
-      <div class="footer-retro-text">
-        <span class="arcade-blink">TO BE CONTINUED // つづく</span>
-      </div>
-
+  <footer class="anime-footer">
+    <div class="container footer-inner">
+      <div class="footer-jp">つづく — TO BE CONTINUED</div>
       <div class="footer-links">
         <a href="https://github.com/ragnrok7777" target="_blank" rel="noopener noreferrer">GITHUB</a>
         <span class="footer-sep">/</span>
@@ -1027,13 +752,12 @@
         <span class="footer-sep">/</span>
         <a href="mailto:ag8634557@gmail.com">EMAIL</a>
       </div>
-
       <p class="footer-copy">
-        &copy; <span id="current-year">2026</span> ALEXANDER GEORGE. CRAFTED WITH ANIME STUDIO PRECISION.
+        &copy; <span id="current-year">2026</span> ALEXANDER GEORGE.
       </p>
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v1"></script>
+  <script src="js/script.js?v=anime-v2"></script>
 </body>
 </html>
