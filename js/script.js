@@ -160,64 +160,116 @@
 
   /* ------------------------------------------------------------------------
      Classic Upbeat 8-Bit Arcade / RPG Adventure Theme
-     Polyphonic dual-channel: Square Wave Lead + Punchy Bass Channel
+     4-Channel Synth: Lead (Square) + Octave Bass (Triangle) + Arp + Drums
      ------------------------------------------------------------------------ */
-  // Frequency reference constants
   const NOTE = {
+    G2: 98.00, A2: 110.00, B2: 123.47,
     C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
     C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
     C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
-    C6: 1046.50, REST: 0
+    C6: 1046.50, R: 0
   };
 
-  // Upbeat, heroic 8-bit adventure soundtrack pattern (Lead + Bass in sync)
-  const ARCADE_SCORE = [
-    // Phrase 1: The Adventure Begins!
-    { lead: NOTE.E5, bass: NOTE.C3, len: 0.14 },
-    { lead: NOTE.E5, bass: NOTE.G3, len: 0.14 },
-    { lead: NOTE.REST, bass: NOTE.REST, len: 0.08 },
-    { lead: NOTE.E5, bass: NOTE.C3, len: 0.14 },
-    { lead: NOTE.REST, bass: NOTE.REST, len: 0.08 },
-    { lead: NOTE.C5, bass: NOTE.G3, len: 0.14 },
-    { lead: NOTE.E5, bass: NOTE.C3, len: 0.16 },
-    { lead: NOTE.G5, bass: NOTE.G3, len: 0.28 },
-    { lead: NOTE.REST, bass: NOTE.REST, len: 0.12 },
-    { lead: NOTE.G4, bass: NOTE.G3, len: 0.24 },
-    { lead: NOTE.REST, bass: NOTE.REST, len: 0.12 },
+  // 64-step (4 bars x 16 sixteenth notes) energetic arcade loop
+  const LEAD_SEQ = [
+    // Bar 1 (C Major)
+    NOTE.E5, NOTE.R, NOTE.E5, NOTE.R, NOTE.G5, NOTE.R, NOTE.E5, NOTE.D5,
+    NOTE.C5, NOTE.R, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.R, NOTE.E5, NOTE.R,
+    // Bar 2 (F Major -> G Major)
+    NOTE.A5, NOTE.R, NOTE.G5, NOTE.F5, NOTE.E5, NOTE.R, NOTE.C5, NOTE.R,
+    NOTE.D5, NOTE.R, NOTE.E5, NOTE.D5, NOTE.B4, NOTE.R, NOTE.G4, NOTE.R,
+    // Bar 3 (A Minor -> F Major)
+    NOTE.E5, NOTE.R, NOTE.G5, NOTE.R, NOTE.A5, NOTE.R, NOTE.C6, NOTE.R,
+    NOTE.A5, NOTE.G5, NOTE.F5, NOTE.E5, NOTE.D5, NOTE.R, NOTE.F5, NOTE.R,
+    // Bar 4 (G Major Turnaround -> C)
+    NOTE.G5, NOTE.R, NOTE.E5, NOTE.D5, NOTE.C5, NOTE.R, NOTE.D5, NOTE.E5,
+    NOTE.G5, NOTE.R, NOTE.B4, NOTE.D5, NOTE.C5, NOTE.R, NOTE.R, NOTE.R
+  ];
 
-    // Phrase 2: Hero's Stride
-    { lead: NOTE.C5, bass: NOTE.A3, len: 0.20 },
-    { lead: NOTE.G4, bass: NOTE.E3, len: 0.16 },
-    { lead: NOTE.E4, bass: NOTE.A3, len: 0.18 },
-    { lead: NOTE.A4, bass: NOTE.F3, len: 0.18 },
-    { lead: NOTE.B4, bass: NOTE.C3, len: 0.18 },
-    { lead: NOTE.A4, bass: NOTE.F3, len: 0.14 },
-    { lead: NOTE.G4, bass: NOTE.G3, len: 0.22 },
+  const BASS_SEQ = [
+    // Bar 1 (C octave bounce)
+    NOTE.C3, NOTE.R, NOTE.C4, NOTE.R, NOTE.G2, NOTE.R, NOTE.G3, NOTE.R,
+    NOTE.C3, NOTE.R, NOTE.C4, NOTE.R, NOTE.G2, NOTE.C3, NOTE.E3, NOTE.G3,
+    // Bar 2 (F -> G)
+    NOTE.F3, NOTE.R, NOTE.F4, NOTE.R, NOTE.C3, NOTE.R, NOTE.F3, NOTE.R,
+    NOTE.G3, NOTE.R, NOTE.D4, NOTE.R, NOTE.G2, NOTE.R, NOTE.B2, NOTE.D3,
+    // Bar 3 (Am -> F)
+    NOTE.A2, NOTE.R, NOTE.A3, NOTE.R, NOTE.E3, NOTE.R, NOTE.A3, NOTE.R,
+    NOTE.F3, NOTE.R, NOTE.C4, NOTE.R, NOTE.D3, NOTE.R, NOTE.F3, NOTE.A3,
+    // Bar 4 (G -> C)
+    NOTE.G3, NOTE.R, NOTE.D4, NOTE.R, NOTE.G2, NOTE.R, NOTE.G3, NOTE.R,
+    NOTE.C3, NOTE.R, NOTE.G2, NOTE.R, NOTE.C3, NOTE.R, NOTE.G2, NOTE.R
+  ];
 
-    // Phrase 3: Rising Fanfare
-    { lead: NOTE.E5, bass: NOTE.C3, len: 0.15 },
-    { lead: NOTE.G5, bass: NOTE.G3, len: 0.15 },
-    { lead: NOTE.A5, bass: NOTE.A3, len: 0.22 },
-    { lead: NOTE.F5, bass: NOTE.F3, len: 0.15 },
-    { lead: NOTE.G5, bass: NOTE.C3, len: 0.18 },
-    { lead: NOTE.E5, bass: NOTE.G3, len: 0.16 },
-    { lead: NOTE.C5, bass: NOTE.A3, len: 0.15 },
-    { lead: NOTE.D5, bass: NOTE.F3, len: 0.15 },
-    { lead: NOTE.B4, bass: NOTE.G3, len: 0.28 },
-    { lead: NOTE.REST, bass: NOTE.REST, len: 0.14 },
-
-    // Phrase 4: Victory Loop Arpeggio
-    { lead: NOTE.G5, bass: NOTE.C3, len: 0.12 },
-    { lead: NOTE.F5, bass: NOTE.G3, len: 0.12 },
-    { lead: NOTE.D5, bass: NOTE.A3, len: 0.14 },
-    { lead: NOTE.E5, bass: NOTE.C3, len: 0.18 },
-    { lead: NOTE.C5, bass: NOTE.F3, len: 0.16 },
-    { lead: NOTE.D5, bass: NOTE.G3, len: 0.18 },
-    { lead: NOTE.C5, bass: NOTE.C3, len: 0.32 },
-    { lead: NOTE.REST, bass: NOTE.REST, len: 0.18 },
+  const ARP_CHORDS = [
+    [NOTE.C4, NOTE.E4, NOTE.G4], // Bar 1
+    [NOTE.F4, NOTE.A4, NOTE.C5], // Bar 2a
+    [NOTE.G4, NOTE.B4, NOTE.D5], // Bar 2b
+    [NOTE.A4, NOTE.C5, NOTE.E5], // Bar 3a
+    [NOTE.F4, NOTE.A4, NOTE.C5], // Bar 3b
+    [NOTE.G4, NOTE.B4, NOTE.D5], // Bar 4a
+    [NOTE.C4, NOTE.E4, NOTE.G4], // Bar 4b
   ];
 
   let scoreIndex = 0;
+  let noiseBuffer = null;
+  let bgmUserPaused = false;
+
+  function ensureNoiseBuffer() {
+    if (noiseBuffer || !audioCtx) return;
+    const bufferSize = Math.floor(audioCtx.sampleRate * 0.15);
+    noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+  }
+
+  function playKick(now) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(145, now);
+    osc.frequency.exponentialRampToValueAtTime(42, now + 0.08);
+    gain.gain.setValueAtTime(0.28, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(now);
+    osc.stop(now + 0.095);
+  }
+
+  function playSnare(now, isHat) {
+    ensureNoiseBuffer();
+    if (!noiseBuffer) return;
+    const src = audioCtx.createBufferSource();
+    src.buffer = noiseBuffer;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "highpass";
+    filter.frequency.setValueAtTime(isHat ? 5500 : 1600, now);
+
+    const gain = audioCtx.createGain();
+    const dur = isHat ? 0.028 : 0.085;
+    gain.gain.setValueAtTime(isHat ? 0.05 : 0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(masterGain);
+    src.start(now);
+    src.stop(now + dur);
+  }
+
+  function getChordForStep(step) {
+    if (step < 16) return ARP_CHORDS[0];
+    if (step < 24) return ARP_CHORDS[1];
+    if (step < 32) return ARP_CHORDS[2];
+    if (step < 40) return ARP_CHORDS[3];
+    if (step < 48) return ARP_CHORDS[4];
+    if (step < 56) return ARP_CHORDS[5];
+    return ARP_CHORDS[6];
+  }
 
   function startChiptuneBGM() {
     if (bgmPlaying) return;
@@ -225,63 +277,83 @@
     bgmPlaying = true;
     updateBGMUI();
 
+    const STEP_LEN = 0.108; // ~138 BPM 16th-note arcade groove
+
     function step() {
-      if (!bgmPlaying || !audioCtx || !masterGain) return;
-      const beat = ARCADE_SCORE[scoreIndex];
-      scoreIndex = (scoreIndex + 1) % ARCADE_SCORE.length;
+      if (!bgmPlaying || !audioCtx || !masterGain || document.hidden) return;
+      const idx = scoreIndex;
+      scoreIndex = (scoreIndex + 1) % LEAD_SEQ.length;
 
       const now = audioCtx.currentTime;
-      const playDur = beat.len * 0.88;
+      const leadNote = LEAD_SEQ[idx];
+      const bassNote = BASS_SEQ[idx];
+      const chord = getChordForStep(idx);
+      const arpNote = chord[idx % chord.length];
 
       try {
-        // Channel 1: Lead Melody (Authentic Punchy 8-bit Square Wave)
-        if (beat.lead && beat.lead > 0) {
+        // Channel 1: Lead Melody (Square Wave)
+        if (leadNote > 0) {
           const leadOsc = audioCtx.createOscillator();
           const leadGain = audioCtx.createGain();
-
           leadOsc.type = "square";
-          leadOsc.frequency.setValueAtTime(beat.lead, now);
-
-          // Loud punchy attack with 8-bit staccato decay
-          leadGain.gain.setValueAtTime(0.24, now);
-          leadGain.gain.exponentialRampToValueAtTime(0.001, now + playDur);
-
+          leadOsc.frequency.setValueAtTime(leadNote, now);
+          leadGain.gain.setValueAtTime(0.11, now);
+          leadGain.gain.exponentialRampToValueAtTime(0.001, now + STEP_LEN * 1.45);
           leadOsc.connect(leadGain);
           leadGain.connect(masterGain);
-
           leadOsc.start(now);
-          leadOsc.stop(now + playDur);
+          leadOsc.stop(now + STEP_LEN * 1.5);
         }
 
-        // Channel 2: Rhythmic Pulse Bass (Provides the retro gaming groove)
-        if (beat.bass && beat.bass > 0) {
+        // Channel 2: Warm NES Triangle Bass
+        if (bassNote > 0) {
           const bassOsc = audioCtx.createOscillator();
           const bassGain = audioCtx.createGain();
-
-          bassOsc.type = "square";
-          bassOsc.frequency.setValueAtTime(beat.bass, now);
-
-          bassGain.gain.setValueAtTime(0.18, now);
-          bassGain.gain.exponentialRampToValueAtTime(0.001, now + playDur);
-
+          bassOsc.type = "triangle";
+          bassOsc.frequency.setValueAtTime(bassNote, now);
+          bassGain.gain.setValueAtTime(0.24, now);
+          bassGain.gain.exponentialRampToValueAtTime(0.001, now + STEP_LEN * 1.3);
           bassOsc.connect(bassGain);
           bassGain.connect(masterGain);
-
           bassOsc.start(now);
-          bassOsc.stop(now + playDur);
+          bassOsc.stop(now + STEP_LEN * 1.35);
+        }
+
+        // Channel 3: Shimmering 8-Bit Arpeggio Backing
+        if (idx % 2 === 0 && arpNote > 0) {
+          const arpOsc = audioCtx.createOscillator();
+          const arpGain = audioCtx.createGain();
+          arpOsc.type = "square";
+          arpOsc.frequency.setValueAtTime(arpNote, now);
+          arpGain.gain.setValueAtTime(0.035, now);
+          arpGain.gain.exponentialRampToValueAtTime(0.001, now + STEP_LEN * 0.9);
+          arpOsc.connect(arpGain);
+          arpGain.connect(masterGain);
+          arpOsc.start(now);
+          arpOsc.stop(now + STEP_LEN * 0.95);
+        }
+
+        // Channel 4: 8-Bit Drum Groove (Kick on 1/3, Snare on 2/4, Hats on offbeats)
+        const beatPos = idx % 16;
+        if (beatPos === 0 || beatPos === 8 || beatPos === 10) {
+          playKick(now);
+        }
+        if (beatPos === 4 || beatPos === 12) {
+          playSnare(now, false);
+        } else if (beatPos % 2 === 0) {
+          playSnare(now, true);
         }
       } catch (e) {}
-
-      bgmIntervalId = window.setTimeout(step, beat.len * 1000);
     }
 
     step();
+    bgmIntervalId = window.setInterval(step, STEP_LEN * 1000);
   }
 
   function stopChiptuneBGM() {
     bgmPlaying = false;
     if (bgmIntervalId) {
-      clearTimeout(bgmIntervalId);
+      clearInterval(bgmIntervalId);
       bgmIntervalId = null;
     }
     updateBGMUI();
@@ -321,6 +393,23 @@
     const bgmBtn = document.getElementById("bgm-play-btn");
     const volSlider = document.getElementById("bgm-volume");
 
+    try {
+      bgmUserPaused = localStorage.getItem("rpg-bgm") === "off";
+    } catch (e) {}
+
+    function autoStartAudioOnGesture(e) {
+      window.removeEventListener("pointerdown", autoStartAudioOnGesture);
+      window.removeEventListener("keydown", autoStartAudioOnGesture);
+      initAudioContext();
+      if (e?.target?.closest?.("#bgm-play-btn, #sfx-toggle")) return;
+      if (!bgmUserPaused && !bgmPlaying) {
+        startChiptuneBGM();
+      }
+    }
+
+    window.addEventListener("pointerdown", autoStartAudioOnGesture, { passive: true });
+    window.addEventListener("keydown", autoStartAudioOnGesture, { passive: true });
+
     if (sfxBtn && sfxText) {
       sfxBtn.addEventListener("click", () => {
         sfxEnabled = !sfxEnabled;
@@ -334,9 +423,13 @@
       bgmBtn.addEventListener("click", () => {
         playBeep(650, 0.04);
         if (bgmPlaying) {
+          bgmUserPaused = true;
+          try { localStorage.setItem("rpg-bgm", "off"); } catch (e) {}
           stopChiptuneBGM();
           showToast("8-Bit BGM Paused");
         } else {
+          bgmUserPaused = false;
+          try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
           startChiptuneBGM();
           showToast("8-Bit BGM Playing");
         }
