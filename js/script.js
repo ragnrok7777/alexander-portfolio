@@ -513,9 +513,10 @@
       createClouds();
     }
 
-    // Draw an authentic 8-bit cloud with pixel blocks (GTA VI Dusk Tint)
+    // Draw an authentic 8-bit cloud with subtle minimal tint
     function drawPixelCloud(cx, cy, s) {
-      ctx.fillStyle = "rgba(255, 42, 141, 0.14)";
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      ctx.fillStyle = isLight ? "rgba(24, 24, 27, 0.05)" : "rgba(212, 175, 122, 0.06)";
       const p = s;
       ctx.fillRect(cx, cy, p * 8, p * 4);
       ctx.fillRect(cx - p * 3, cy + p * 2, p * 14, p * 3);
@@ -537,36 +538,36 @@
       });
 
       // 2. Spawn shooting stars
-      if (Math.random() < 0.007) {
+      if (Math.random() < 0.005) {
         spawnShootingPixel();
       }
 
-      // 3. Draw Stars (GTA VI Neon Pink & Vice Cyan)
+      // 3. Draw Stars (Subtle Champagne Gold & Crisp Slate)
       stars.forEach((s) => {
-        const alpha = 0.25 + Math.abs(Math.sin(time * s.twinkleRate + s.twinklePhase)) * 0.75;
+        const alpha = 0.16 + Math.abs(Math.sin(time * s.twinkleRate + s.twinklePhase)) * 0.48;
         if (isLight) {
           ctx.fillStyle = s.isGold
-            ? `rgba(217, 0, 108, ${alpha.toFixed(2)})`
-            : `rgba(0, 139, 163, ${(alpha * 0.5).toFixed(2)})`;
+            ? `rgba(154, 109, 48, ${(alpha * 0.6).toFixed(2)})`
+            : `rgba(82, 82, 91, ${(alpha * 0.35).toFixed(2)})`;
         } else {
           ctx.fillStyle = s.isGold
-            ? `rgba(255, 42, 141, ${alpha.toFixed(2)})`
-            : `rgba(0, 240, 255, ${(alpha * 0.85).toFixed(2)})`;
+            ? `rgba(212, 175, 122, ${alpha.toFixed(2)})`
+            : `rgba(244, 244, 245, ${(alpha * 0.55).toFixed(2)})`;
         }
         ctx.fillRect(s.x, s.y, s.size, s.size);
       });
 
-      // 4. Draw Shooting Pixel Comets (GTA VI Sunset Glow)
+      // 4. Draw Shooting Pixel Comets (Subtle Gold Trail)
       shootingPixels = shootingPixels.filter((sh) => sh.life > 0);
       shootingPixels.forEach((sh) => {
         for (let i = 0; i < sh.len; i += 1) {
-          const trailAlpha = (sh.life * (1 - i / sh.len)).toFixed(2);
+          const trailAlpha = (sh.life * 0.65 * (1 - i / sh.len)).toFixed(2);
           const px = sh.x - sh.vx * (i * 0.4);
           const py = sh.y - sh.vy * (i * 0.4);
 
           ctx.fillStyle = isLight
-            ? `rgba(217, 0, 108, ${trailAlpha})`
-            : `rgba(255, 42, 141, ${trailAlpha})`;
+            ? `rgba(154, 109, 48, ${trailAlpha})`
+            : `rgba(212, 175, 122, ${trailAlpha})`;
 
           ctx.fillRect(
             Math.floor(px / PIXEL_SCALE) * PIXEL_SCALE,
@@ -771,7 +772,7 @@
      ------------------------------------------------------------------------ */
   function createClickSparkles(x, y) {
     if (!x && !y) return;
-    const colors = ["#ff2a8d", "#00f0ff", "#ffd000", "#ff6a00", "#ffffff"];
+    const colors = ["#d4af7a", "#ebd2aa", "#f4f4f5", "#7dd3fc"];
     for (let i = 0; i < 6; i++) {
       const p = document.createElement("div");
       p.className = "pixel-click-sparkle";
@@ -1242,11 +1243,11 @@
 
       const scale = 2.4;
       const colorMap = {
-        R: "#ff2a8d", // GTA VI Neon Pink cap & shirt
-        B: "#00f0ff", // Vice Cyan overalls
+        R: "#e52521", // Classic Mario Red cap & shirt
+        B: "#2563eb", // Classic Blue overalls
         S: "#fcc082", // Peach skin tone
-        D: "#511b7d", // Boots / hair
-        Y: "#ffd000"  // Gold button
+        D: "#5c2c0e", // Boots / hair
+        Y: "#fbbf24"  // Gold button
       };
 
       for (let r = 0; r < matrix.length; r++) {
@@ -1265,7 +1266,7 @@
     // Draw Goomba
     function drawGoomba(g) {
       if (g.squished) {
-        ctx.fillStyle = "#8b4513";
+        ctx.fillStyle = "#78350f";
         ctx.fillRect(g.x - cameraX, g.y + 16, g.w, 8);
         return;
       }
@@ -1279,10 +1280,10 @@
         for (let c = 0; c < row.length; c++) {
           const char = row[c];
           if (char === "D") {
-            ctx.fillStyle = "#ff6a00"; // Sunset Orange Goomba
+            ctx.fillStyle = "#b45309"; // Classic warm brown Goomba
             ctx.fillRect(c * scale, r * scale, scale, scale);
           } else if (char === "S") {
-            ctx.fillStyle = "#fff";
+            ctx.fillStyle = "#fef3c7";
             ctx.fillRect(c * scale, r * scale, scale, scale);
           }
         }
@@ -1508,16 +1509,16 @@
       // RENDER
       ctx.clearRect(0, 0, GAME_W, GAME_H);
 
-      // 1. Sky Gradient (GTA VI Sunset)
+      // 1. Sky Gradient (Midnight Obsidian)
       const skyGrad = ctx.createLinearGradient(0, 0, 0, GAME_H);
-      skyGrad.addColorStop(0, "#190833");
-      skyGrad.addColorStop(0.55, "#52104a");
-      skyGrad.addColorStop(1, "#942548");
+      skyGrad.addColorStop(0, "#09090b");
+      skyGrad.addColorStop(0.6, "#14141c");
+      skyGrad.addColorStop(1, "#1e1e2a");
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, GAME_W, GAME_H);
 
-      // 2. Distant Pixel Mountains
-      ctx.fillStyle = "#120324";
+      // 2. Distant Pixel Hills
+      ctx.fillStyle = "#101017";
       ctx.beginPath();
       ctx.moveTo(0, 300);
       for (let mx = 0; mx <= GAME_W; mx += 80) {
@@ -1527,15 +1528,15 @@
       ctx.fill();
 
       // 3. Ground Bricks (y: 300 to 360)
-      ctx.fillStyle = "#5c1b50";
+      ctx.fillStyle = "#1c1c24";
       ctx.fillRect(0, 300, GAME_W, 60);
-      ctx.fillStyle = "#ff2a8d"; // Neon pink curb line
-      ctx.fillRect(0, 300, GAME_W, 4);
+      ctx.fillStyle = "#d4af7a"; // Warm gold trim line
+      ctx.fillRect(0, 300, GAME_W, 3);
 
       // Ground brick grid lines
-      ctx.fillStyle = "#330b2c";
+      ctx.fillStyle = "#111116";
       for (let bx = -Math.floor(cameraX % 32); bx < GAME_W; bx += 32) {
-        ctx.fillRect(bx, 304, 3, 56);
+        ctx.fillRect(bx, 303, 3, 57);
       }
 
       // 4. Blocks
@@ -1545,14 +1546,14 @@
         if (bx + b.w < 0 || bx > GAME_W) return;
 
         if (b.type === "mystery") {
-          ctx.fillStyle = b.isHit ? "#663e26" : "#ff7300";
+          ctx.fillStyle = b.isHit ? "#44403c" : "#d97706";
           ctx.fillRect(bx, by, b.w, b.h);
-          ctx.strokeStyle = "#381708";
+          ctx.strokeStyle = "#1c1917";
           ctx.lineWidth = 2;
           ctx.strokeRect(bx, by, b.w, b.h);
 
           // '?' or metal studs
-          ctx.fillStyle = b.isHit ? "#945c3d" : "#ffd000";
+          ctx.fillStyle = b.isHit ? "#78716c" : "#fef3c7";
           if (!b.isHit) {
             ctx.font = "bold 16px 'Press Start 2P', monospace";
             ctx.textAlign = "center";
@@ -1563,9 +1564,9 @@
           }
         } else {
           // Brick block
-          ctx.fillStyle = "#8a3219";
+          ctx.fillStyle = "#7c2d12";
           ctx.fillRect(bx, by, b.w, b.h);
-          ctx.strokeStyle = "#471305";
+          ctx.strokeStyle = "#292524";
           ctx.lineWidth = 2;
           ctx.strokeRect(bx, by, b.w, b.h);
         }
@@ -1577,18 +1578,18 @@
         if (px + p.w < 0 || px > GAME_W) return;
 
         // Pipe body
-        ctx.fillStyle = "#00b874";
+        ctx.fillStyle = "#15803d";
         ctx.fillRect(px + 3, p.y + 12, p.w - 6, p.h - 12);
-        ctx.fillStyle = "#05ffa1";
+        ctx.fillStyle = "#22c55e";
         ctx.fillRect(px + 7, p.y + 12, 5, p.h - 12);
-        ctx.strokeStyle = "#033d27";
+        ctx.strokeStyle = "#052e16";
         ctx.lineWidth = 2;
         ctx.strokeRect(px + 3, p.y + 12, p.w - 6, p.h - 12);
 
         // Pipe rim
-        ctx.fillStyle = "#00d988";
+        ctx.fillStyle = "#16a34a";
         ctx.fillRect(px, p.y, p.w, 12);
-        ctx.fillStyle = "#66ffc2";
+        ctx.fillStyle = "#4ade80";
         ctx.fillRect(px + 4, p.y + 2, 6, 8);
         ctx.strokeRect(px, p.y, p.w, 12);
       });
@@ -1601,19 +1602,19 @@
 
         const bob = Math.sin(timeTick * 0.1 + pc.x) * 3;
         const cw = Math.max(3, Math.abs(Math.cos(timeTick * 0.08)) * 12);
-        ctx.fillStyle = "#ffd000";
+        ctx.fillStyle = "#fbbf24";
         ctx.fillRect(px - cw / 2, pc.y - 9 + bob, cw, 18);
-        ctx.fillStyle = "#fff4a3";
+        ctx.fillStyle = "#fef3c7";
         ctx.fillRect(px - cw / 4, pc.y - 6 + bob, Math.max(1, cw / 2), 12);
       });
 
       coins.forEach((c) => {
         ctx.save();
         ctx.translate(c.x - cameraX, c.y);
-        ctx.fillStyle = "#ffd000";
+        ctx.fillStyle = "#fbbf24";
         const cw = Math.max(2, Math.abs(Math.cos(c.rot)) * 12);
         ctx.fillRect(-cw / 2, -10, cw, 20);
-        ctx.fillStyle = "#00f0ff";
+        ctx.fillStyle = "#ebd2aa";
         ctx.font = "bold 9px 'Press Start 2P', monospace";
         ctx.textAlign = "center";
         ctx.fillText("+100", 0, -14);
@@ -1621,7 +1622,7 @@
       });
 
       popups.forEach((p) => {
-        ctx.fillStyle = "#00f0ff";
+        ctx.fillStyle = "#ebd2aa";
         ctx.font = "bold 9px 'Press Start 2P', monospace";
         ctx.textAlign = "center";
         ctx.fillText(p.text, p.x - cameraX, p.y);
@@ -1631,13 +1632,13 @@
       const fX = goalFlag.x - cameraX;
       if (fX > -100 && fX < GAME_W + 100) {
         // Flagpole pole
-        ctx.fillStyle = "#00f0ff";
+        ctx.fillStyle = "#e4e4e7";
         ctx.fillRect(fX, goalFlag.poleY, 6, goalFlag.poleH);
-        ctx.fillStyle = "#ffd000";
+        ctx.fillStyle = "#d4af7a";
         ctx.fillRect(fX - 4, goalFlag.poleY - 8, 14, 8); // Golden ball
 
         // Flag
-        ctx.fillStyle = "#ff2a8d";
+        ctx.fillStyle = "#d4af7a";
         ctx.beginPath();
         ctx.moveTo(fX + 6, goalFlag.flagY);
         ctx.lineTo(fX + 38, goalFlag.flagY + 14);
@@ -1646,13 +1647,13 @@
 
         // 8-Bit Castle
         const cX = goalFlag.castleX - cameraX;
-        ctx.fillStyle = "#1f0933";
+        ctx.fillStyle = "#27272a";
         ctx.fillRect(cX, 200, 100, 100);
         // Battlements
         for (let b = 0; b < 5; b++) {
           ctx.fillRect(cX + b * 22, 186, 12, 14);
         }
-        ctx.fillStyle = "#ff2a8d"; // Neon castle door
+        ctx.fillStyle = "#d4af7a"; // Gold castle door
         ctx.fillRect(cX + 36, 250, 28, 50);
       }
 
@@ -1667,28 +1668,28 @@
       drawGameMario(player);
 
       // 9. In-Game HUD Header
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = "#f4f4f5";
       ctx.font = "9px 'Press Start 2P', monospace";
       ctx.textAlign = "left";
       ctx.fillText("MARIO", 20, 22);
-      ctx.fillStyle = "#ffd000";
+      ctx.fillStyle = "#ebd2aa";
       ctx.fillText(String(totalScore).padStart(6, "0"), 20, 36);
 
-      ctx.fillStyle = "#00f0ff";
+      ctx.fillStyle = "#d4af7a";
       ctx.fillText(`COINS x${coinsCount < 10 ? "0" + coinsCount : coinsCount}`, 160, 36);
 
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = "#f4f4f5";
       ctx.fillText("WORLD", 330, 22);
-      ctx.fillStyle = "#ff2a8d";
+      ctx.fillStyle = "#a1a1aa";
       ctx.fillText("1-1", 345, 36);
 
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = "#f4f4f5";
       ctx.fillText("TIME", 450, 22);
-      ctx.fillStyle = "#ffd000";
+      ctx.fillStyle = "#ebd2aa";
       ctx.fillText(String(gameTime).padStart(3, "0"), 455, 36);
 
       // Lives Hearts
-      ctx.fillStyle = "#ff1774";
+      ctx.fillStyle = "#ef4444";
       let hearts = "";
       for (let h = 0; h < player.lives; h++) hearts += "♥ ";
       ctx.fillText(hearts, 550, 36);
