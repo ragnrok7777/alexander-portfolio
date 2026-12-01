@@ -1,98 +1,99 @@
 /* ==========================================================================
-   ALEXANDER // MINIMAL OBSIDIAN & CHAMPAGNE GOLD RETRO RPG STYLESHEET
-   Aesthetic: Minimal Dark Obsidian (#09090b), Warm Gold (#d4af7a) & Crisp Pixel UI
+   ALEXANDER // ANIME HUD & VISUAL NOVEL PORTFOLIO STYLESHEET
+   Themes: Tokyo Midnight (Dark) & Kyoto Sakura Paper (Light)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Design Tokens & Minimal Retro Palettes
+   1. Design Tokens & Dual Anime Themes
    -------------------------------------------------------------------------- */
 :root {
-  /* Minimal Obsidian Midnight Palette (Default) */
-  --rpg-bg: #09090b;
-  --rpg-bg-alt: #111115;
-  --rpg-surface: #141418;
-  --rpg-surface-hover: #1b1b22;
-  --rpg-glass: rgba(9, 9, 11, 0.90);
+  /* Tokyo Midnight Anime Palette (Default) */
+  --rpg-bg: #0b0d17;
+  --rpg-bg-alt: #121526;
+  --rpg-surface: #15192b;
+  --rpg-surface-hover: #1d2238;
+  --rpg-glass: rgba(11, 13, 23, 0.88);
 
-  /* Refined Champagne Gold & Muted Retro Accents */
-  --gta-pink: #d4af7a;
-  --gta-pink-glow: rgba(212, 175, 122, 0.16);
-  --gta-orange: #c9975b;
-  --gta-yellow: #ebd2aa;
-  --gta-cyan: #7dd3fc;
-  --gta-cyan-glow: rgba(125, 211, 252, 0.14);
+  /* Anime Accents: Sakura Crimson, Sky Spirit & Amber Gold */
+  --gta-pink: #ff4d6d;
+  --gta-pink-glow: rgba(255, 77, 109, 0.16);
+  --gta-orange: #f97316;
+  --gta-yellow: #fbbf24;
+  --gta-cyan: #38bdf8;
+  --gta-cyan-glow: rgba(56, 189, 248, 0.16);
   --gta-purple: #a78bfa;
 
-  /* Primary Accent Mappings */
-  --rpg-gold: #d4af7a;
-  --rpg-gold-light: #ebd2aa;
-  --rpg-gold-dim: rgba(212, 175, 122, 0.12);
-  --rpg-gold-border: #d4af7a;
+  /* Semantic Mappings */
+  --rpg-gold: #ff4d6d;
+  --rpg-gold-light: #ff758f;
+  --rpg-gold-dim: rgba(255, 77, 109, 0.12);
+  --rpg-gold-border: #ff4d6d;
 
-  /* RPG Status Colors */
-  --rpg-hp: #f87171;
-  --rpg-hp-bg: rgba(248, 113, 113, 0.16);
-  --rpg-mp: #7dd3fc;
-  --rpg-mp-bg: rgba(125, 211, 252, 0.16);
-  --rpg-exp: #d4af7a;
-  --rpg-exp-bg: rgba(212, 175, 122, 0.16);
+  /* Status Bars */
+  --rpg-hp: #ff4d6d;
+  --rpg-hp-bg: rgba(255, 77, 109, 0.18);
+  --rpg-mp: #38bdf8;
+  --rpg-mp-bg: rgba(56, 189, 248, 0.18);
+  --rpg-exp: #fbbf24;
+  --rpg-exp-bg: rgba(251, 191, 36, 0.18);
   --rpg-purple: #c4b5fd;
 
-  /* Text Levels */
-  --text-main: #f4f4f5;
-  --text-muted: #a1a1aa;
-  --text-dim: #71717a;
+  /* Text Hierarchy */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
 
-  /* Pixel Border Outlines */
-  --pixel-border-color: #27272a;
-  --pixel-highlight: rgba(212, 175, 122, 0.25);
+  /* Panel Outlines */
+  --pixel-border-color: #262c45;
+  --pixel-highlight: rgba(255, 77, 109, 0.28);
 
   /* Typography */
-  --font-pixel: "Press Start 2P", monospace;
-  --font-screen: "Silkscreen", monospace;
-  --font-retro: "VT323", monospace;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-pixel: "Chakra Petch", sans-serif;
+  --font-screen: "Chakra Petch", sans-serif;
+  --font-retro: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Plus Jakarta Sans", sans-serif;
+  --font-code: "JetBrains Mono", monospace;
 
   /* Layout */
-  --header-h: 70px;
-  --container-w: 1140px;
+  --header-h: 72px;
+  --container-w: 1160px;
   --gutter: 20px;
 }
 
-/* Light Warm Parchment, Cobalt & Amber Day Theme */
+/* Kyoto Sakura Paper (Light Day Theme) */
 html[data-theme="light"] {
-  --rpg-bg: #f6f3ec;
-  --rpg-bg-alt: #ede8dc;
-  --rpg-surface: #fffdf9;
-  --rpg-surface-hover: #f7f1e3;
-  --rpg-glass: rgba(246, 243, 236, 0.92);
+  --rpg-bg: #faf7f5;
+  --rpg-bg-alt: #f2ece9;
+  --rpg-surface: #ffffff;
+  --rpg-surface-hover: #fff1f2;
+  --rpg-glass: rgba(250, 247, 245, 0.92);
 
-  --gta-pink: #b45309;
-  --gta-pink-glow: rgba(180, 83, 9, 0.14);
-  --gta-orange: #c2410c;
-  --gta-yellow: #b45309;
-  --gta-cyan: #1d4ed8;
-  --gta-cyan-glow: rgba(29, 78, 216, 0.12);
+  --gta-pink: #e11d48;
+  --gta-pink-glow: rgba(225, 29, 72, 0.12);
+  --gta-orange: #ea580c;
+  --gta-yellow: #d97706;
+  --gta-cyan: #0284c7;
+  --gta-cyan-glow: rgba(2, 132, 199, 0.12);
 
-  --rpg-gold: #b45309;
-  --rpg-gold-light: #92400e;
-  --rpg-gold-dim: rgba(180, 83, 9, 0.10);
-  --rpg-gold-border: #b45309;
+  --rpg-gold: #e11d48;
+  --rpg-gold-light: #be123c;
+  --rpg-gold-dim: rgba(225, 29, 72, 0.09);
+  --rpg-gold-border: #e11d48;
 
-  --rpg-hp: #dc2626;
-  --rpg-hp-bg: rgba(220, 38, 38, 0.12);
-  --rpg-mp: #1d4ed8;
-  --rpg-mp-bg: rgba(29, 78, 216, 0.12);
+  --rpg-hp: #e11d48;
+  --rpg-hp-bg: rgba(225, 29, 72, 0.12);
+  --rpg-mp: #0284c7;
+  --rpg-mp-bg: rgba(2, 132, 199, 0.12);
   --rpg-exp: #d97706;
   --rpg-exp-bg: rgba(217, 119, 6, 0.12);
-  --rpg-purple: #6d28d9;
+  --rpg-purple: #7c3aed;
 
-  --text-main: #18181b;
-  --text-muted: #52525b;
-  --text-dim: #78716c;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
 
-  --pixel-border-color: #cfc6b4;
-  --pixel-highlight: rgba(180, 83, 9, 0.22);
+  --pixel-border-color: #d6d3d1;
+  --pixel-highlight: rgba(225, 29, 72, 0.2);
 }
 
 /* --------------------------------------------------------------------------
@@ -109,7 +110,6 @@ html {
   scroll-padding-top: calc(var(--header-h) + 20px);
   background-color: var(--rpg-bg);
   color-scheme: dark;
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath fill='%2309090b' d='M0,0 L0,18 L4,14 L7,21 L10,19 L7,13 L13,13 Z'/%3E%3Cpath fill='%23d4af7a' d='M1,1 L1,15 L4,12 L7,19 L9,18 L6,12 L11,12 Z'/%3E%3Cpath fill='%23f4f4f5' d='M2,2 L2,12 L4,10 L6,15 L7,14 L5,10 L9,10 Z'/%3E%3C/svg%3E"), auto;
 }
 
 html[data-theme="light"] {
@@ -118,43 +118,46 @@ html[data-theme="light"] {
 
 body {
   background-color: var(--rpg-bg);
+  background-image: radial-gradient(circle at 18% 12%, rgba(255, 77, 109, 0.08), transparent 42%),
+                    radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.07), transparent 45%);
   color: var(--text-main);
   font-family: var(--font-mono);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   position: relative;
   min-height: 100vh;
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath fill='%2309090b' d='M0,0 L0,18 L4,14 L7,21 L10,19 L7,13 L13,13 Z'/%3E%3Cpath fill='%23d4af7a' d='M1,1 L1,15 L4,12 L7,19 L9,18 L6,12 L11,12 Z'/%3E%3Cpath fill='%23f4f4f5' d='M2,2 L2,12 L4,10 L6,15 L7,14 L5,10 L9,10 Z'/%3E%3C/svg%3E"), auto;
 }
 
-a, button, input, textarea, select, [role="button"], .pixel-btn, .quest-screen-frame {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath fill='%2309090b' d='M6,0 L10,0 L10,4 L14,4 L14,8 L18,8 L18,12 L14,12 L14,16 L10,16 L10,20 L6,20 L6,16 L2,16 L2,12 L6,12 L6,8 L2,8 L2,4 L6,4 Z'/%3E%3Cpath fill='%23ebd2aa' d='M7,1 L9,1 L9,5 L13,5 L13,9 L17,9 L17,11 L13,11 L13,15 L9,15 L9,19 L7,19 L7,15 L3,15 L3,11 L7,11 L7,9 L3,9 L3,5 L7,5 Z'/%3E%3Cpath fill='%23d4af7a' d='M8,8 L12,8 L12,12 L8,12 Z'/%3E%3C/svg%3E"), pointer;
+html[data-theme="light"] body {
+  background-image: radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.06), transparent 42%),
+                    radial-gradient(circle at 85% 20%, rgba(2, 132, 199, 0.05), transparent 45%);
 }
 
 .pixel-click-sparkle {
   position: fixed;
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50% 0 50% 0;
   pointer-events: none;
   z-index: 9999;
-  animation: sparkleBurst 0.42s ease-out forwards;
+  animation: sparkleBurst 0.45s ease-out forwards;
 }
 
 @keyframes sparkleBurst {
   0% {
-    transform: translate(0, 0) scale(1.2);
-    opacity: 0.9;
+    transform: translate(0, 0) scale(1.2) rotate(0deg);
+    opacity: 0.95;
   }
   100% {
-    transform: translate(var(--dx), var(--dy)) scale(0.2);
+    transform: translate(var(--dx), var(--dy)) scale(0.25) rotate(120deg);
     opacity: 0;
   }
 }
 
 /* --------------------------------------------------------------------------
-   3. Background Canvas (Pixel Stars & Shooting Comets)
+   3. Background Canvas (Drifting Sakura Petals)
    -------------------------------------------------------------------------- */
 .rpg-canvas {
   position: fixed;
@@ -164,15 +167,10 @@ a, button, input, textarea, select, [role="button"], .pixel-btn, .quest-screen-f
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.75;
-}
-
-html[data-theme="light"] .rpg-canvas {
-  display: none;
 }
 
 /* --------------------------------------------------------------------------
-   5. Pixel Box & UI Containers
+   4. Anime UI Containers & Section Headers
    -------------------------------------------------------------------------- */
 .container {
   width: min(100% - (var(--gutter) * 2), var(--container-w));
@@ -184,78 +182,59 @@ html[data-theme="light"] .rpg-canvas {
 .section {
   position: relative;
   z-index: 2;
-  padding-block: 70px;
+  padding-block: 68px;
 }
 
 .section-title-wrap {
-  margin-bottom: 34px;
+  margin-bottom: 32px;
+  padding-left: 14px;
+  border-left: 4px solid var(--gta-pink);
 }
 
 .section-sub {
-  font-family: var(--font-pixel);
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   color: var(--gta-pink);
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
 }
 
 .section-heading {
   font-family: var(--font-pixel);
-  font-size: clamp(1.05rem, 3.2vw, 1.55rem);
-  letter-spacing: -0.02em;
-  background: linear-gradient(180deg, #fafafa 0%, #d4af7a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.85));
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  letter-spacing: 0.03em;
+  color: var(--text-main);
+  text-transform: uppercase;
 }
 
-html[data-theme="light"] .section-heading,
-html[data-theme="light"] .hud-player-name,
-html[data-theme="light"] .player-name,
-html[data-theme="light"] .quest-title,
-html[data-theme="light"] .stage-title,
-html[data-theme="light"] .scroll-name,
-html[data-theme="light"] .footer-retro-text {
-  background: linear-gradient(180deg, #18181b 20%, #9a3412 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(1px 1px 0px rgba(212, 175, 122, 0.4));
-}
-
-/* Authentic Pixel Card Frame (Minimal Obsidian & Gold Borders) */
+/* Anime HUD Card Panel */
 .pixel-box {
   background-color: var(--rpg-surface);
-  border: 2px solid var(--pixel-border-color);
-  box-shadow:
-    inset -2px -2px 0px 0px rgba(0, 0, 0, 0.35),
-    inset 2px 2px 0px 0px rgba(255, 255, 255, 0.03),
-    0 8px 24px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid var(--pixel-border-color);
+  border-radius: 2px 16px 2px 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   position: relative;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .pixel-box:hover {
   border-color: var(--gta-pink);
-  box-shadow:
-    inset -2px -2px 0px 0px rgba(0, 0, 0, 0.35),
-    inset 2px 2px 0px 0px var(--pixel-highlight),
-    0 10px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--pixel-highlight);
 }
 
 html[data-theme="light"] .pixel-box {
-  border-color: #bfb5a2;
-  box-shadow: 4px 4px 0px #dfd8c8;
+  border: 2px solid #1e293b;
+  box-shadow: 5px 5px 0px rgba(30, 41, 59, 0.14);
 }
 
 html[data-theme="light"] .pixel-box:hover {
-  border-color: #b45309;
-  box-shadow: 4px 4px 0px rgba(180, 83, 9, 0.35);
-}
-
-html[data-theme="light"] .meter-bar-track,
-html[data-theme="light"] .spell-meter-track {
-  background-color: #e6dfd1;
+  border-color: var(--gta-pink);
+  box-shadow: 5px 5px 0px rgba(225, 29, 72, 0.25);
 }
 
 .pixel-box-header {
@@ -263,13 +242,18 @@ html[data-theme="light"] .spell-meter-track {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 14px;
+  padding: 11px 16px;
   background-color: var(--rpg-bg-alt);
-  border-bottom: 2px solid var(--pixel-border-color);
+  border-bottom: 1.5px solid var(--pixel-border-color);
   font-family: var(--font-pixel);
-  font-size: 0.62rem;
+  font-weight: 700;
+  font-size: 0.78rem;
   letter-spacing: 0.08em;
   color: var(--gta-pink);
+}
+
+html[data-theme="light"] .pixel-box-header {
+  border-bottom: 2px solid #1e293b;
 }
 
 .box-title {
@@ -278,21 +262,23 @@ html[data-theme="light"] .spell-meter-track {
 }
 
 .status-indicator {
-  font-family: var(--font-pixel);
-  font-size: 0.6rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 700;
   color: #4ade80;
+  letter-spacing: 0.06em;
 }
 
 html[data-theme="light"] .status-indicator {
-  color: #15803d;
+  color: #16a34a;
 }
 
 .pixel-box-content {
-  padding: 18px;
+  padding: 20px;
 }
 
 /* --------------------------------------------------------------------------
-   6. Pixel Buttons & Controls
+   5. Anime Katana-Cut Buttons & Controls
    -------------------------------------------------------------------------- */
 .pixel-btn {
   display: inline-flex;
@@ -300,110 +286,91 @@ html[data-theme="light"] .status-indicator {
   justify-content: center;
   gap: 8px;
   font-family: var(--font-pixel);
-  font-size: 0.64rem;
-  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 10px 16px;
   color: var(--text-main);
   background-color: var(--rpg-surface);
-  border: 2px solid var(--pixel-border-color);
-  box-shadow:
-    inset -2px -2px 0px 0px rgba(0, 0, 0, 0.35),
-    inset 2px 2px 0px 0px rgba(255, 255, 255, 0.04),
-    0 3px 0px 0px rgba(0, 0, 0, 0.4);
+  border: 1.5px solid var(--pixel-border-color);
+  border-radius: 2px 10px 2px 10px;
   cursor: pointer;
   text-decoration: none;
   text-transform: uppercase;
   user-select: none;
-  transition: background-color 0.12s, border-color 0.12s, transform 0.05s, box-shadow 0.12s, color 0.12s;
+  transition: background-color 0.14s, border-color 0.14s, transform 0.1s, box-shadow 0.14s, color 0.14s;
 }
 
 .pixel-btn:hover {
   background-color: var(--rpg-surface-hover);
   border-color: var(--gta-pink);
-  color: var(--gta-yellow);
-  box-shadow:
-    inset -2px -2px 0px 0px rgba(0, 0, 0, 0.35),
-    inset 2px 2px 0px 0px var(--pixel-highlight),
-    0 4px 12px rgba(0, 0, 0, 0.35);
+  color: var(--gta-pink);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
 .pixel-btn:active {
-  transform: translateY(2px);
-  box-shadow:
-    inset -1px -1px 0px 0px rgba(0, 0, 0, 0.35),
-    0 1px 0px 0px rgba(0, 0, 0, 0.35);
+  transform: translateY(1px);
 }
 
 .pixel-btn-primary {
-  background: linear-gradient(180deg, #ebd2aa 0%, #d4af7a 100%);
-  color: #09090b;
-  border-color: #ebd2aa;
-  box-shadow:
-    inset -2px -2px 0px 0px #9c7a47,
-    inset 2px 2px 0px 0px #faf0dc,
-    0 3px 0px 0px rgba(0, 0, 0, 0.45);
-  font-weight: bold;
+  background: linear-gradient(135deg, #ff4d6d 0%, #e11d48 100%);
+  color: #ffffff;
+  border-color: #ff758f;
+  box-shadow: 0 6px 18px rgba(255, 77, 109, 0.28);
 }
 
 .pixel-btn-primary:hover {
-  background: linear-gradient(180deg, #f3dfc0 0%, #dfc08f 100%);
-  color: #09090b;
-  border-color: #f3dfc0;
-  box-shadow: 0 4px 14px rgba(212, 175, 122, 0.25);
+  background: linear-gradient(135deg, #ff637f 0%, #f43f5e 100%);
+  color: #ffffff;
+  border-color: #fda4af;
+  box-shadow: 0 8px 22px rgba(255, 77, 109, 0.4);
 }
 
 .pixel-btn-secondary {
   background-color: var(--rpg-bg-alt);
-  border-color: #3f3f46;
+  border-color: var(--pixel-border-color);
   color: var(--text-main);
-  box-shadow:
-    inset -2px -2px 0px 0px rgba(0, 0, 0, 0.35),
-    0 3px 0px 0px rgba(0, 0, 0, 0.4);
 }
 
 .pixel-btn-secondary:hover {
-  background-color: var(--rpg-surface-hover);
+  background-color: var(--rpg-gold-dim);
   border-color: var(--gta-pink);
-  color: var(--gta-yellow);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  color: var(--gta-pink);
 }
 
 html[data-theme="light"] .pixel-btn {
-  box-shadow: 2px 2px 0px #d4ccb9;
-}
-
-html[data-theme="light"] .pixel-btn:hover {
-  box-shadow: 2px 2px 0px rgba(180, 83, 9, 0.35);
+  border-width: 2px;
+  border-color: #1e293b;
+  box-shadow: 3px 3px 0px rgba(30, 41, 59, 0.16);
 }
 
 html[data-theme="light"] .pixel-btn-primary {
-  background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
-  color: #f3dfc0;
-  border-color: #b45309;
-  box-shadow: 2px 2px 0px #b45309;
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  color: #ffffff;
+  border-color: #1e293b;
+  box-shadow: 3px 3px 0px #1e293b;
 }
 
 html[data-theme="light"] .pixel-btn-primary:hover {
-  background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
-  color: #fffdf9;
-  border-color: #78350f;
+  color: #ffffff;
+  box-shadow: 4px 4px 0px #1e293b;
 }
 
 html[data-theme="light"] .pixel-btn-secondary {
-  background-color: var(--rpg-surface);
-  border-color: #bfb5a2;
-  color: var(--text-main);
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
 html[data-theme="light"] .pixel-btn-secondary:hover {
-  background-color: rgba(29, 78, 216, 0.07);
-  border-color: #1d4ed8;
-  color: #1d4ed8;
-  box-shadow: 2px 2px 0px rgba(29, 78, 216, 0.25);
+  background-color: #fff1f2;
+  border-color: #e11d48;
+  color: #e11d48;
 }
 
 .pixel-btn-sm {
-  font-size: 0.55rem;
-  padding: 6px 10px;
+  font-size: 0.7rem;
+  padding: 6px 11px;
 }
 
 .pixel-btn-block {
@@ -411,61 +378,66 @@ html[data-theme="light"] .pixel-btn-secondary:hover {
 }
 
 /* --------------------------------------------------------------------------
-   7. RPG Tags & Badges
+   6. Anime Rank Tags & Badges
    -------------------------------------------------------------------------- */
 .rpg-tag {
   display: inline-block;
-  font-family: var(--font-pixel);
-  font-size: 0.5rem;
-  padding: 4px 6px;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
   border: 1px solid currentColor;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background-color: rgba(255, 255, 255, 0.03);
+  letter-spacing: 0.05em;
 }
 
 .tag-gold {
   color: var(--gta-pink);
-  border-color: rgba(212, 175, 122, 0.5);
+  background-color: rgba(255, 77, 109, 0.1);
+  border-color: rgba(255, 77, 109, 0.4);
 }
 
 .tag-green {
   color: #4ade80;
-  border-color: rgba(74, 222, 128, 0.45);
+  background-color: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.35);
 }
 
 .tag-blue {
   color: var(--gta-cyan);
-  border-color: rgba(125, 211, 252, 0.45);
+  background-color: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.35);
 }
 
 .tag-purple {
   color: var(--rpg-purple);
-  border-color: rgba(196, 181, 253, 0.45);
+  background-color: rgba(167, 139, 250, 0.1);
+  border-color: rgba(167, 139, 250, 0.35);
 }
 
 html[data-theme="light"] .tag-gold {
-  background-color: rgba(180, 83, 9, 0.09);
-  color: #9a3412;
-  border-color: rgba(180, 83, 9, 0.35);
-}
-
-html[data-theme="light"] .tag-blue {
-  background-color: rgba(29, 78, 216, 0.08);
-  color: #1e40af;
-  border-color: rgba(29, 78, 216, 0.3);
+  color: #be123c;
+  background-color: rgba(225, 29, 72, 0.09);
+  border-color: rgba(225, 29, 72, 0.35);
 }
 
 html[data-theme="light"] .tag-green {
+  color: #15803d;
   background-color: rgba(21, 128, 61, 0.09);
-  color: #166534;
-  border-color: rgba(21, 128, 61, 0.32);
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+html[data-theme="light"] .tag-blue {
+  color: #0369a1;
+  background-color: rgba(2, 132, 199, 0.09);
+  border-color: rgba(2, 132, 199, 0.35);
 }
 
 html[data-theme="light"] .tag-purple {
-  background-color: rgba(109, 40, 217, 0.08);
-  color: #5b21b6;
-  border-color: rgba(109, 40, 217, 0.3);
+  color: #6d28d9;
+  background-color: rgba(124, 58, 237, 0.09);
+  border-color: rgba(124, 58, 237, 0.35);
 }
 
 .live-pulse {
@@ -478,7 +450,7 @@ html[data-theme="light"] .tag-purple {
 }
 
 /* --------------------------------------------------------------------------
-   8. HUD Top Bar / Navigation
+   7. Anime HUD Top Bar / Navigation
    -------------------------------------------------------------------------- */
 .hud-header {
   position: fixed;
@@ -488,10 +460,14 @@ html[data-theme="light"] .tag-purple {
   height: var(--header-h);
   z-index: 100;
   background-color: var(--rpg-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 2px solid var(--pixel-border-color);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--pixel-border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="light"] .hud-header {
+  border-bottom: 2px solid #1e293b;
 }
 
 .hud-inner {
@@ -499,7 +475,7 @@ html[data-theme="light"] .tag-purple {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .hud-brand {
@@ -511,38 +487,38 @@ html[data-theme="light"] .tag-purple {
 }
 
 .hud-avatar-icon {
-  font-size: 1.7rem;
+  font-size: 1.65rem;
   line-height: 1;
 }
 
 .hud-brand-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .hud-player-name {
   font-family: var(--font-pixel);
-  font-size: 0.8rem;
-  background: linear-gradient(180deg, #fafafa 0%, #d4af7a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.8));
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-main);
+  letter-spacing: 0.08em;
 }
 
 .hud-player-class {
-  font-family: var(--font-screen);
-  font-size: 0.65rem;
-  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--gta-pink);
   letter-spacing: 0.06em;
 }
 
-/* Arcade Mini-Game HUD Stats (Coin & Score Counter) */
+/* Arcade Mini-Game HUD Stats */
 .hud-arcade-stats {
   display: flex;
   align-items: center;
   gap: 8px;
+  cursor: pointer;
 }
 
 .hud-stat-pill {
@@ -551,22 +527,26 @@ html[data-theme="light"] .tag-purple {
   gap: 6px;
   background-color: var(--rpg-surface);
   border: 1px solid var(--pixel-border-color);
-  padding: 4px 8px;
-  font-family: var(--font-pixel);
-  font-size: 0.58rem;
-  letter-spacing: 0.04em;
-  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.hud-arcade-stats:hover .hud-stat-pill {
+  border-color: var(--gta-pink);
+  transform: translateY(-1px);
 }
 
 .hud-coin-pill {
   color: var(--gta-yellow);
-  border-color: var(--pixel-border-color);
 }
 
 .hud-coin-pill.coin-bump {
   animation: coinBump 0.25s ease-out;
-  border-color: var(--gta-pink);
-  box-shadow: 0 0 8px var(--gta-pink-glow);
+  border-color: var(--gta-yellow);
 }
 
 @keyframes coinBump {
@@ -577,11 +557,10 @@ html[data-theme="light"] .tag-purple {
 
 .hud-score-pill {
   color: var(--text-main);
-  border-color: var(--pixel-border-color);
 }
 
 .hud-stat-label {
-  font-size: 0.5rem;
+  font-size: 0.65rem;
   color: var(--gta-pink);
 }
 
@@ -598,40 +577,34 @@ html[data-theme="light"] .tag-purple {
 .hud-nav-list {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   list-style: none;
 }
 
 .hud-link {
   font-family: var(--font-pixel);
-  font-size: 0.62rem;
+  font-weight: 700;
+  font-size: 0.78rem;
   color: var(--text-main);
   text-decoration: none;
   padding: 6px 10px;
+  border-radius: 4px;
   border: 1px solid transparent;
-  transition: color 0.12s, border-color 0.12s, background-color 0.12s;
-  letter-spacing: 0.04em;
+  transition: color 0.14s, border-color 0.14s, background-color 0.14s;
+  letter-spacing: 0.05em;
 }
 
 .hud-link:hover {
-  color: var(--gta-yellow);
+  color: var(--gta-pink);
   border-color: var(--gta-pink);
   background-color: var(--rpg-gold-dim);
 }
 
 .link-key {
+  font-family: var(--font-code);
+  font-size: 0.7rem;
   color: var(--gta-pink);
   margin-right: 4px;
-}
-
-.hud-link:hover .link-key {
-  color: var(--gta-yellow);
-}
-
-html[data-theme="light"] .hud-link:hover,
-html[data-theme="light"] .mobile-hud-link:hover {
-  color: var(--text-main);
-  background-color: var(--rpg-gold-dim);
 }
 
 .hud-controls {
@@ -644,7 +617,7 @@ html[data-theme="light"] .mobile-hud-link:hover {
   display: inline-flex;
 }
 
-/* Mobile HUD Menu Drawer */
+/* Mobile Anime Drawer */
 .mobile-hud {
   position: fixed;
   top: var(--header-h);
@@ -653,6 +626,7 @@ html[data-theme="light"] .mobile-hud-link:hover {
   bottom: 0;
   z-index: 95;
   background-color: var(--rpg-glass);
+  backdrop-filter: blur(14px);
   padding: 24px var(--gutter);
   display: flex;
   flex-direction: column;
@@ -661,7 +635,7 @@ html[data-theme="light"] .mobile-hud-link:hover {
   opacity: 0;
   visibility: hidden;
   transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s;
-  border-bottom: 2px solid var(--pixel-border-color);
+  border-bottom: 2px solid var(--gta-pink);
 }
 
 .mobile-hud.is-open {
@@ -672,53 +646,61 @@ html[data-theme="light"] .mobile-hud-link:hover {
 
 .mobile-hud-banner {
   font-family: var(--font-pixel);
-  font-size: 0.7rem;
+  font-weight: 700;
+  font-size: 0.9rem;
   color: var(--gta-pink);
   text-align: center;
   padding-bottom: 12px;
-  border-bottom: 2px dashed var(--pixel-border-color);
+  border-bottom: 1px dashed var(--pixel-border-color);
+  letter-spacing: 0.08em;
 }
 
 .mobile-hud-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .mobile-hud-link {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
+  font-weight: 700;
+  font-size: 0.9rem;
   color: var(--text-main);
   text-decoration: none;
-  padding: 12px;
+  padding: 12px 14px;
   background-color: var(--rpg-surface);
-  border: 2px solid var(--pixel-border-color);
+  border: 1.5px solid var(--pixel-border-color);
+  border-radius: 2px 12px 2px 12px;
+}
+
+.mobile-hud-link span {
+  font-family: var(--font-code);
+  color: var(--gta-pink);
 }
 
 .mobile-hud-link:hover {
   border-color: var(--gta-pink);
-  color: var(--gta-yellow);
+  color: var(--gta-pink);
   background-color: var(--rpg-gold-dim);
 }
 
 .status-tip {
-  font-family: var(--font-pixel);
-  font-size: 0.55rem;
+  font-family: var(--font-code);
+  font-size: 0.74rem;
   color: var(--text-muted);
   text-align: center;
-  line-height: 1.6;
 }
 
 /* --------------------------------------------------------------------------
-   9. Hero Section: Player HUD & Dialogue Box
+   8. Hero Section: Character Status & Visual Novel Dialogue
    -------------------------------------------------------------------------- */
 .hero-section {
-  padding-top: calc(var(--header-h) + 38px);
-  padding-bottom: 96px;
+  padding-top: calc(var(--header-h) + 42px);
+  padding-bottom: 84px;
 }
 
 .hero-layout {
@@ -728,7 +710,7 @@ html[data-theme="light"] .mobile-hud-link:hover {
 }
 
 .player-card-body {
-  padding: 20px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -741,14 +723,14 @@ html[data-theme="light"] .mobile-hud-link:hover {
 }
 
 .player-sprite-box {
-  width: 76px;
-  height: 76px;
+  width: 82px;
+  height: 82px;
   display: grid;
   place-items: center;
-  background-color: var(--rpg-bg-alt);
+  background: linear-gradient(135deg, var(--rpg-bg-alt), rgba(255, 77, 109, 0.14));
   border: 2px solid var(--gta-pink);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-  font-size: 2.2rem;
+  border-radius: 4px 16px 4px 16px;
+  font-size: 2.3rem;
   flex-shrink: 0;
 }
 
@@ -758,19 +740,27 @@ html[data-theme="light"] .mobile-hud-link:hover {
   gap: 4px;
 }
 
+.anime-jp-tag {
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gta-pink);
+  letter-spacing: 0.1em;
+}
+
 .player-name {
   font-family: var(--font-pixel);
-  font-size: clamp(0.95rem, 3vw, 1.4rem);
-  background: linear-gradient(180deg, #fafafa 0%, #d4af7a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.85));
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  color: var(--text-main);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
 }
 
 .player-subtitle {
-  font-family: var(--font-screen);
-  font-size: 0.8rem;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--text-muted);
   letter-spacing: 0.06em;
 }
@@ -778,32 +768,34 @@ html[data-theme="light"] .mobile-hud-link:hover {
 .badge-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: 6px;
 }
 
-/* Health / Mana / EXP Meters */
+/* Slanted Anime HUD Meters */
 .stat-meters {
   display: flex;
   flex-direction: column;
   gap: 12px;
   background-color: var(--rpg-bg-alt);
-  padding: 14px;
-  border: 2px solid var(--pixel-border-color);
+  padding: 16px;
+  border: 1px solid var(--pixel-border-color);
+  border-radius: 6px;
 }
 
 .meter-row {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .meter-label-wrap {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: var(--font-pixel);
-  font-size: 0.58rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 700;
 }
 
 .hp-text { color: var(--rpg-hp); }
@@ -814,6 +806,8 @@ html[data-theme="light"] .mobile-hud-link:hover {
   height: 10px;
   background-color: var(--rpg-bg);
   border: 1px solid var(--pixel-border-color);
+  transform: skewX(-16deg);
+  overflow: hidden;
   padding: 1px;
 }
 
@@ -822,11 +816,11 @@ html[data-theme="light"] .mobile-hud-link:hover {
   transition: width 0.6s ease;
 }
 
-.hp-bar { background: var(--rpg-hp); }
-.mp-bar { background: var(--rpg-mp); }
-.exp-bar { background: var(--rpg-exp); }
+.hp-bar { background: linear-gradient(90deg, #e11d48, #ff4d6d); }
+.mp-bar { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+.exp-bar { background: linear-gradient(90deg, #d97706, #fbbf24); }
 
-/* Dialogue Box */
+/* Visual Novel Dialogue Box */
 .dialogue-box {
   display: flex;
   flex-direction: column;
@@ -838,52 +832,56 @@ html[data-theme="light"] .mobile-hud-link:hover {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  flex: 1;
 }
 
 .dialogue-speaker {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 14px;
+  background: var(--gta-pink);
+  color: #ffffff;
   font-family: var(--font-pixel);
-  font-size: 0.78rem;
-  color: var(--gta-pink);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  transform: skewX(-12deg);
 }
 
 .speaker-name {
-  color: var(--gta-pink);
+  display: inline-block;
+  transform: skewX(12deg);
 }
 
 .dialogue-text {
   font-family: var(--font-retro);
-  font-size: 1.55rem;
-  line-height: 1.45;
+  font-size: 1.06rem;
+  line-height: 1.75;
   color: var(--text-main);
-  min-height: 80px;
-  text-shadow: 0 0 3px rgba(255, 255, 255, 0.4);
-}
-
-html[data-theme="light"] .dialogue-text {
-  text-shadow: none;
+  min-height: 92px;
 }
 
 .dialogue-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: auto;
 }
 
 .dialogue-footer {
   padding: 10px 18px;
   background-color: var(--rpg-bg-alt);
-  border-top: 2px dashed var(--pixel-border-color);
+  border-top: 1px dashed var(--pixel-border-color);
 }
 
 .cheat-hint {
-  font-family: var(--font-pixel);
-  font-size: 0.54rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
 /* --------------------------------------------------------------------------
-   10. About Section: Dossier & Tavern Jukebox
+   9. About Section: Character Dossier & Radio
    -------------------------------------------------------------------------- */
 .about-grid {
   display: grid;
@@ -892,17 +890,18 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .pixel-lead {
-  font-family: var(--font-screen);
-  font-size: 0.95rem;
+  font-family: var(--font-pixel);
+  font-weight: 600;
+  font-size: 1.12rem;
   color: var(--gta-pink);
   margin-bottom: 12px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .pixel-body {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
-  line-height: 1.7;
+  line-height: 1.75;
   margin-bottom: 22px;
 }
 
@@ -917,8 +916,9 @@ html[data-theme="light"] .dialogue-text {
   align-items: flex-start;
   gap: 12px;
   background-color: var(--rpg-bg-alt);
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--pixel-border-color);
+  border-radius: 6px;
 }
 
 .buff-icon {
@@ -934,12 +934,14 @@ html[data-theme="light"] .dialogue-text {
 
 .buff-title {
   font-family: var(--font-pixel);
-  font-size: 0.58rem;
+  font-weight: 700;
+  font-size: 0.8rem;
   color: var(--text-main);
+  letter-spacing: 0.04em;
 }
 
 .buff-desc {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
@@ -949,14 +951,14 @@ html[data-theme="light"] .dialogue-text {
   gap: 24px;
 }
 
-/* Jukebox */
+/* Spotify Radio */
 .jukebox-status-bar {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
-  font-family: var(--font-pixel);
-  font-size: 0.58rem;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
@@ -969,25 +971,26 @@ html[data-theme="light"] .dialogue-text {
 
 .jukebox-frame {
   margin-bottom: 10px;
-  border: 2px solid var(--pixel-border-color);
+  border: 1px solid var(--pixel-border-color);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .jukebox-hint {
-  font-family: var(--font-screen);
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   color: var(--text-dim);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .social-links-grid {
-  padding: 16px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
 /* --------------------------------------------------------------------------
-   11. Skills Section: Spellbook
+   10. Skills Section: Skill Tree
    -------------------------------------------------------------------------- */
 .spellbook-grid {
   display: grid;
@@ -999,7 +1002,7 @@ html[data-theme="light"] .dialogue-text {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
 .spell-item {
@@ -1021,36 +1024,42 @@ html[data-theme="light"] .dialogue-text {
 
 .spell-meta {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
   flex: 1;
 }
 
 .spell-name {
   font-family: var(--font-pixel);
-  font-size: 0.56rem;
+  font-weight: 700;
+  font-size: 0.82rem;
   color: var(--text-main);
 }
 
 .spell-rank {
-  font-family: var(--font-screen);
-  font-size: 0.62rem;
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  font-weight: 700;
   color: var(--gta-pink);
+  white-space: nowrap;
 }
 
 .spell-meter-track {
   height: 7px;
   background-color: var(--rpg-bg);
   border: 1px solid var(--pixel-border-color);
+  border-radius: 4px;
+  overflow: hidden;
 }
 
 .spell-meter-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--gta-orange), var(--gta-yellow));
+  background: linear-gradient(90deg, var(--gta-pink), var(--gta-yellow));
 }
 
 /* --------------------------------------------------------------------------
-   12. Quests Section (Featured Projects & CineBot 3.0)
+   11. Missions Section (Projects)
    -------------------------------------------------------------------------- */
 .quests-grid {
   display: grid;
@@ -1062,14 +1071,14 @@ html[data-theme="light"] .dialogue-text {
   padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .quest-screen-frame {
   background-color: var(--rpg-bg-alt);
-  border: 2px solid var(--pixel-border-color);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-  min-height: 160px;
+  border: 1.5px solid var(--pixel-border-color);
+  border-radius: 8px;
+  min-height: 165px;
   display: grid;
   place-items: center;
   position: relative;
@@ -1089,14 +1098,14 @@ html[data-theme="light"] .dialogue-text {
 .quest-screen-img {
   width: 100%;
   height: 100%;
-  max-height: 200px;
+  max-height: 205px;
   object-fit: cover;
   display: block;
   transition: transform 0.25s ease;
 }
 
 .quest-screen-frame-link:hover .quest-screen-img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .quest-screen-scanline {
@@ -1105,14 +1114,15 @@ html[data-theme="light"] .dialogue-text {
 
 .quest-screen-hover-badge {
   position: absolute;
-  bottom: 8px;
-  right: 8px;
+  bottom: 10px;
+  right: 10px;
   font-family: var(--font-pixel);
-  font-size: 0.55rem;
-  color: #09090b;
-  background: var(--gta-yellow);
-  padding: 4px 8px;
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: #ffffff;
+  background: var(--gta-pink);
+  padding: 5px 10px;
+  border-radius: 4px;
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 0.18s ease, transform 0.18s ease;
@@ -1125,11 +1135,12 @@ html[data-theme="light"] .dialogue-text {
   transform: translateY(0);
 }
 
-/* Spotify Quest Screen */
+/* Spotify Mission Frame */
 .quest-screen-frame-spotify {
-  min-height: 160px;
-  background: radial-gradient(circle at 50% 50%, #18181f, #09090b);
-  border: 2px solid var(--pixel-border-color);
+  min-height: 165px;
+  background: linear-gradient(145deg, #111525, #090b12);
+  border: 1.5px solid var(--pixel-border-color);
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1162,7 +1173,8 @@ html[data-theme="light"] .dialogue-text {
 .sp-bar {
   width: 6px;
   height: 100%;
-  background: linear-gradient(to top, #d4af7a, #4ade80);
+  border-radius: 2px;
+  background: linear-gradient(to top, #ff4d6d, #38bdf8);
   animation: spEqAnim 1s ease-in-out infinite alternate;
 }
 
@@ -1183,62 +1195,46 @@ html[data-theme="light"] .dialogue-text {
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  font-family: var(--font-pixel);
+  font-family: var(--font-code);
   text-align: center;
 }
 
 .sp-meta-endpoint {
-  font-size: 0.58rem;
-  color: #ebd2aa;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f8fafc;
 }
 
 .sp-meta-status {
-  font-size: 0.52rem;
+  font-size: 0.72rem;
   color: #4ade80;
 }
 
 .sp-meta-note {
-  font-size: 0.46rem;
-  color: #a1a1aa;
+  font-size: 0.65rem;
+  color: #94a3b8;
 }
 
 .quest-badge-overlay {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  font-family: var(--font-pixel);
-  font-size: 0.5rem;
+  top: 10px;
+  left: 10px;
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  font-weight: 700;
   color: #4ade80;
-  background-color: rgba(9, 9, 11, 0.88);
-  padding: 3px 6px;
-  border: 1px solid rgba(74, 222, 128, 0.45);
+  background-color: rgba(11, 13, 23, 0.88);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(74, 222, 128, 0.4);
   z-index: 2;
-}
-
-.quest-art-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.quest-icon-art {
-  font-size: 3rem;
-  line-height: 1;
-}
-
-.quest-art-caption {
-  font-family: var(--font-pixel);
-  font-size: 0.65rem;
-  color: var(--gta-pink);
-  letter-spacing: 0.1em;
 }
 
 .quest-tags-wrap {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .quest-details-side {
@@ -1249,32 +1245,33 @@ html[data-theme="light"] .dialogue-text {
 
 .quest-title {
   font-family: var(--font-pixel);
-  font-size: clamp(0.85rem, 2.5vw, 1.15rem);
-  background: linear-gradient(180deg, #fafafa 0%, #d4af7a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.85));
-  line-height: 1.4;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  color: var(--text-main);
+  line-height: 1.35;
 }
 
 .quest-description {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .quest-objectives {
   background-color: var(--rpg-bg-alt);
-  padding: 12px;
-  border: 1px dashed var(--pixel-border-color);
+  padding: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--pixel-border-color);
 }
 
 .obj-header {
   display: block;
   font-family: var(--font-pixel);
-  font-size: 0.58rem;
+  font-weight: 700;
+  font-size: 0.74rem;
   color: var(--gta-pink);
   margin-bottom: 8px;
+  letter-spacing: 0.06em;
 }
 
 .obj-list {
@@ -1282,7 +1279,7 @@ html[data-theme="light"] .dialogue-text {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: var(--text-main);
 }
 
@@ -1301,11 +1298,11 @@ html[data-theme="light"] .dialogue-text {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .quest-card-body-compact {
-  padding: 22px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1318,14 +1315,14 @@ html[data-theme="light"] .dialogue-text {
 }
 
 /* --------------------------------------------------------------------------
-   13. Journey Section: Adventure Chronicles
+   12. Story Arcs Timeline
    -------------------------------------------------------------------------- */
 .timeline-rpg {
   display: flex;
   flex-direction: column;
   gap: 22px;
   position: relative;
-  padding-left: 28px;
+  padding-left: 32px;
 }
 
 .timeline-rpg::before {
@@ -1333,15 +1330,9 @@ html[data-theme="light"] .dialogue-text {
   position: absolute;
   top: 10px;
   bottom: 10px;
-  left: 10px;
+  left: 11px;
   width: 2px;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--gta-pink) 0px,
-    var(--gta-pink) 8px,
-    transparent 8px,
-    transparent 16px
-  );
+  background: linear-gradient(to bottom, var(--gta-pink), var(--gta-cyan));
 }
 
 .timeline-stage {
@@ -1350,33 +1341,34 @@ html[data-theme="light"] .dialogue-text {
 
 .stage-marker {
   position: absolute;
-  left: -28px;
-  top: 10px;
-  width: 22px;
-  height: 22px;
+  left: -32px;
+  top: 12px;
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
-  font-size: 1rem;
+  background-color: var(--rpg-bg);
+  border: 2px solid var(--gta-pink);
+  border-radius: 50%;
+  font-size: 0.75rem;
 }
 
 .stage-title {
   font-family: var(--font-pixel);
-  font-size: 0.78rem;
-  background: linear-gradient(180deg, #fafafa 0%, #d4af7a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(1px 1px 0px rgba(0, 0, 0, 0.85));
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-main);
   margin-bottom: 8px;
 }
 
 .stage-desc {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 /* --------------------------------------------------------------------------
-   14. Contact Section: Guild Hall
+   13. Contact Section: Guild Dispatch
    -------------------------------------------------------------------------- */
 .contact-grid {
   display: grid;
@@ -1395,19 +1387,22 @@ html[data-theme="light"] .dialogue-text {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 10px;
+  padding: 10px 12px;
   background-color: var(--rpg-bg-alt);
   border: 1px solid var(--pixel-border-color);
+  border-radius: 6px;
 }
 
 .guild-info-key {
-  font-family: var(--font-pixel);
-  font-size: 0.54rem;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  font-weight: 700;
   color: var(--gta-pink);
+  letter-spacing: 0.06em;
 }
 
 .guild-info-val {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--text-main);
 }
 
@@ -1429,31 +1424,34 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .pixel-label {
-  font-family: var(--font-pixel);
-  font-size: 0.58rem;
-  color: var(--gta-pink);
+  font-family: var(--font-code);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
 }
 
 .pixel-input {
   width: 100%;
   background-color: var(--rpg-bg-alt);
-  border: 2px solid var(--pixel-border-color);
+  border: 1.5px solid var(--pixel-border-color);
+  border-radius: 6px;
   padding: 10px 12px;
   color: var(--text-main);
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   outline: none;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .pixel-input:focus {
   border-color: var(--gta-pink);
-  box-shadow: 0 0 0 2px var(--gta-pink-glow);
+  box-shadow: 0 0 0 3px var(--gta-pink-glow);
 }
 
 .form-status {
-  font-family: var(--font-pixel);
-  font-size: 0.58rem;
+  font-family: var(--font-code);
+  font-size: 0.76rem;
   margin-top: 8px;
   text-align: center;
   min-height: 20px;
@@ -1463,11 +1461,11 @@ html[data-theme="light"] .dialogue-text {
 .form-status.is-error { color: var(--rpg-hp); }
 
 /* --------------------------------------------------------------------------
-   15. Audio Controller & Toast Popup
+   14. Audio Controller & Toast Popup
    -------------------------------------------------------------------------- */
 .rpg-audio-widget {
   position: fixed;
-  bottom: 24px;
+  bottom: 22px;
   right: 20px;
   z-index: 90;
   display: flex;
@@ -1475,9 +1473,14 @@ html[data-theme="light"] .dialogue-text {
   gap: 10px;
   background-color: var(--rpg-glass);
   padding: 8px 14px;
-  border: 2px solid var(--pixel-border-color);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--pixel-border-color);
+  border-radius: 2px 12px 2px 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme="light"] .rpg-audio-widget {
+  border: 2px solid #1e293b;
 }
 
 .audio-vol-wrap {
@@ -1487,8 +1490,9 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .vol-label {
-  font-family: var(--font-pixel);
-  font-size: 0.54rem;
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  font-weight: 700;
   color: var(--text-muted);
 }
 
@@ -1506,12 +1510,14 @@ html[data-theme="light"] .dialogue-text {
   transform: translateX(-50%) translateY(20px);
   z-index: 120;
   background-color: var(--rpg-surface);
-  color: var(--gta-yellow);
-  border: 2px solid var(--gta-pink);
-  padding: 10px 16px;
+  color: var(--text-main);
+  border: 1.5px solid var(--gta-pink);
+  border-radius: 8px;
+  padding: 10px 18px;
   font-family: var(--font-pixel);
-  font-size: 0.65rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  font-weight: 700;
+  font-size: 0.82rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
@@ -1525,13 +1531,13 @@ html[data-theme="light"] .dialogue-text {
 }
 
 /* --------------------------------------------------------------------------
-   16. Footer
+   15. Footer
    -------------------------------------------------------------------------- */
 .hud-footer {
   position: relative;
   z-index: 2;
-  border-top: 2px solid var(--pixel-border-color);
-  padding-block: 30px;
+  border-top: 1.5px solid var(--pixel-border-color);
+  padding-block: 32px;
   background-color: var(--rpg-bg-alt);
 }
 
@@ -1540,27 +1546,28 @@ html[data-theme="light"] .dialogue-text {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .footer-retro-text {
   font-family: var(--font-pixel);
-  font-size: 0.68rem;
-  background: linear-gradient(180deg, #fafafa 0%, #d4af7a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  color: var(--gta-pink);
 }
 
 .arcade-blink {
-  animation: pulseBlink 1.4s infinite;
+  animation: pulseBlink 1.8s infinite;
 }
 
 .footer-links {
   display: flex;
   align-items: center;
   gap: 14px;
-  font-family: var(--font-pixel);
-  font-size: 0.58rem;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .footer-links a {
@@ -1577,13 +1584,12 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .footer-copy {
-  font-family: var(--font-screen);
-  font-size: 0.65rem;
+  font-size: 0.8rem;
   color: var(--text-dim);
 }
 
 /* --------------------------------------------------------------------------
-   17. Responsive Desktop Breakpoints (>= 860px)
+   16. Responsive Desktop Breakpoints (>= 860px)
    -------------------------------------------------------------------------- */
 @media (min-width: 860px) {
   :root {
@@ -1600,7 +1606,7 @@ html[data-theme="light"] .dialogue-text {
   }
 
   .hero-layout {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.02fr 0.98fr;
   }
 
   .about-grid {
@@ -1617,7 +1623,7 @@ html[data-theme="light"] .dialogue-text {
 
   .quest-card-body {
     display: grid;
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 350px 1fr;
     gap: 28px;
   }
 
@@ -1635,13 +1641,13 @@ html[data-theme="light"] .dialogue-text {
 }
 
 /* --------------------------------------------------------------------------
-   19. Retro RPG Resume Modal Backdrop & Box
+   17. Dossier / Resume Modal
    -------------------------------------------------------------------------- */
 .rpg-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background-color: rgba(9, 9, 11, 0.84);
+  background-color: rgba(11, 13, 23, 0.84);
   backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
@@ -1661,8 +1667,8 @@ html[data-theme="light"] .dialogue-text {
   max-height: 90vh;
   overflow-y: auto;
   border: 2px solid var(--gta-pink);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  transform: scale(0.92);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  transform: scale(0.94);
   transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
 }
 
@@ -1674,7 +1680,7 @@ html[data-theme="light"] .dialogue-text {
   background: transparent;
   border: none;
   font-family: var(--font-pixel);
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   color: var(--gta-pink);
   cursor: pointer;
   padding: 2px 6px;
@@ -1701,31 +1707,31 @@ html[data-theme="light"] .dialogue-text {
 
 .scroll-name {
   font-family: var(--font-pixel);
-  font-size: 1.25rem;
-  background: linear-gradient(180deg, #fafafa 0%, #d4af7a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  font-size: 1.45rem;
+  color: var(--text-main);
 }
 
 .scroll-role {
-  font-family: var(--font-screen);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  letter-spacing: 0.06em;
+  font-family: var(--font-code);
+  font-size: 0.82rem;
+  color: var(--gta-pink);
 }
 
 .scroll-section {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px;
+  padding: 14px;
   background-color: var(--rpg-bg-alt);
   border: 1px solid var(--pixel-border-color);
+  border-radius: 6px;
 }
 
 .scroll-sec-title {
   font-family: var(--font-pixel);
-  font-size: 0.58rem;
+  font-weight: 700;
+  font-size: 0.78rem;
   color: var(--gta-pink);
 }
 
@@ -1736,11 +1742,12 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .scroll-pill {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.74rem;
-  padding: 3px 8px;
+  padding: 3px 9px;
   background: var(--rpg-gold-dim);
   border: 1px solid var(--pixel-border-color);
+  border-radius: 4px;
   color: var(--text-main);
 }
 
@@ -1749,7 +1756,7 @@ html[data-theme="light"] .dialogue-text {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   color: var(--text-main);
 }
 
@@ -1758,19 +1765,19 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .scroll-quests-list a {
-  color: var(--gta-pink);
+  color: var(--gta-cyan);
   text-decoration: underline;
 }
 
 .scroll-contact-line {
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
 .scroll-contact-line strong {
   color: var(--gta-pink);
-  font-family: var(--font-pixel);
-  font-size: 0.55rem;
+  font-family: var(--font-code);
+  font-size: 0.76rem;
 }
 
 .scroll-actions {
@@ -1781,22 +1788,13 @@ html[data-theme="light"] .dialogue-text {
 }
 
 /* --------------------------------------------------------------------------
-   20. Playable Retro Arcade Cabinet Modal & Real Game Styles
+   18. Playable Anime Arcade Mini-Game Modal
    -------------------------------------------------------------------------- */
-.hud-arcade-stats.arcade-launch-trigger {
-  cursor: pointer;
-}
-
-.hud-arcade-stats.arcade-launch-trigger:hover .hud-stat-pill {
-  border-color: var(--gta-pink);
-  transform: translateY(-2px);
-}
-
 .arcade-cabinet-backdrop {
   position: fixed;
   inset: 0;
   z-index: 1001;
-  background-color: rgba(9, 9, 11, 0.9);
+  background-color: rgba(11, 13, 23, 0.9);
   backdrop-filter: blur(10px);
   display: grid;
   place-items: center;
@@ -1812,9 +1810,10 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .arcade-cabinet-frame {
-  width: min(100%, 720px);
-  background: #09090b;
-  border: 3px solid #d4af7a;
+  width: min(100%, 740px);
+  background: #0b0d17;
+  border: 2px solid #ff4d6d;
+  border-radius: 4px 18px 4px 18px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
   display: flex;
   flex-direction: column;
@@ -1829,9 +1828,9 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .arcade-marquee {
-  background: #141418;
-  border-bottom: 2px solid #27272a;
-  padding: 10px 16px;
+  background: #121526;
+  border-bottom: 1.5px solid #262c45;
+  padding: 11px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1840,38 +1839,40 @@ html[data-theme="light"] .dialogue-text {
 
 .arcade-marquee-title {
   font-family: var(--font-pixel);
-  font-size: 0.74rem;
-  color: #ebd2aa;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #f8fafc;
+  letter-spacing: 0.08em;
 }
 
 .arcade-marquee-star {
-  color: #d4af7a;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .arcade-cabinet-exit {
-  background: #18181b;
-  border: 1px solid #3f3f46;
-  color: #f4f4f5;
-  font-family: var(--font-pixel);
-  font-size: 0.62rem;
-  padding: 4px 10px;
+  background: #1d2238;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  color: #f8fafc;
+  font-family: var(--font-code);
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 5px 11px;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .arcade-cabinet-exit:hover {
-  background-color: #d4af7a;
-  border-color: #d4af7a;
-  color: #09090b;
+  background-color: #ff4d6d;
+  border-color: #ff4d6d;
+  color: #ffffff;
 }
 
 .arcade-screen-container {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background-color: #09090b;
+  background-color: #0b0d17;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -1884,20 +1885,20 @@ html[data-theme="light"] .dialogue-text {
   display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  background-color: #0f0f15;
+  background-color: #0b0d17;
 }
 
 .arcade-screen-crt-scanlines {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
 }
 
 .arcade-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(9, 9, 11, 0.88);
+  background: rgba(11, 13, 23, 0.88);
   backdrop-filter: blur(4px);
   display: flex;
   flex-direction: column;
@@ -1911,15 +1912,15 @@ html[data-theme="light"] .dialogue-text {
 
 .arcade-overlay-title {
   font-family: var(--font-pixel);
-  font-size: clamp(1.3rem, 4vw, 1.9rem);
-  color: #ebd2aa;
-  text-shadow: 2px 2px 0px #000;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  color: #ff4d6d;
 }
 
 .arcade-overlay-score {
-  font-family: var(--font-pixel);
-  font-size: 0.8rem;
-  color: #a1a1aa;
+  font-family: var(--font-code);
+  font-size: 0.92rem;
+  color: #f8fafc;
 }
 
 .arcade-overlay-actions {
@@ -1930,8 +1931,8 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .arcade-cabinet-dashboard {
-  background: #111115;
-  border-top: 2px solid #27272a;
+  background: #121526;
+  border-top: 1.5px solid #262c45;
   padding: 10px 14px;
   display: flex;
   flex-direction: column;
@@ -1944,14 +1945,14 @@ html[data-theme="light"] .dialogue-text {
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-family: var(--font-pixel);
-  font-size: 0.52rem;
-  color: #a1a1aa;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  color: #94a3b8;
   text-align: center;
 }
 
 .strip-sep {
-  color: #d4af7a;
+  color: #ff4d6d;
 }
 
 .arcade-mobile-touch-controls {
@@ -1970,9 +1971,9 @@ html[data-theme="light"] .dialogue-text {
   width: 50px;
   height: 50px;
   border-radius: 8px;
-  background: #18181b;
-  border: 2px solid #3f3f46;
-  color: #f4f4f5;
+  background: #1d2238;
+  border: 1.5px solid #334155;
+  color: #f8fafc;
   font-family: var(--font-pixel);
   font-size: 1.1rem;
   display: grid;
@@ -1983,18 +1984,18 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .arcade-touch-btn:active {
-  background: #d4af7a;
-  border-color: #d4af7a;
-  color: #09090b;
+  background: #ff4d6d;
+  border-color: #ff4d6d;
+  color: #ffffff;
 }
 
 .arcade-touch-btn-jump {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  border-color: #ebd2aa;
-  background: #d4af7a;
-  color: #09090b;
+  border-color: #ff758f;
+  background: #ff4d6d;
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2007,8 +2008,8 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .arcade-touch-btn-jump small {
-  font-size: 0.42rem;
-  color: #09090b;
+  font-size: 0.5rem;
+  color: #ffe4e6;
 }
 
 @media (max-width: 860px) {

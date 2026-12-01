@@ -502,7 +502,7 @@
 
     function updateLabel(theme) {
       if (themeText) {
-        themeText.textContent = theme === "light" ? "☀️ DAY" : "🌙 NIGHT";
+        themeText.textContent = theme === "light" ? "🌸 DAY" : "🌙 NIGHT";
       }
     }
 
@@ -515,7 +515,7 @@
       root.setAttribute("data-theme", next);
       localStorage.setItem("rpg-theme", next);
       updateLabel(next);
-      showToast(next === "light" ? "Handheld Arcade Mode" : "Dungeon Night Mode");
+      showToast(next === "light" ? "Kyoto Sakura Mode" : "Tokyo Midnight Mode");
       window.dispatchEvent(new CustomEvent("rpgthemechange", { detail: { theme: next } }));
     });
   }
@@ -558,7 +558,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Fullscreen 8-Bit Pixel Starfield & Shooting Comets Canvas
+     7. Fullscreen Drifting Anime Sakura Petals Canvas
      ------------------------------------------------------------------------ */
   function initPixelCanvas() {
     const canvas = document.getElementById("rpg-canvas");
@@ -568,46 +568,27 @@
 
     let width = 0;
     let height = 0;
-    let stars = [];
-    let shootingPixels = [];
-    let clouds = [];
+    let petals = [];
     let animId = null;
 
-    const PIXEL_SCALE = 3;
-
-    function createStars() {
-      const count = Math.min(110, Math.floor((width * height) / 15000));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.floor((Math.random() * width) / PIXEL_SCALE) * PIXEL_SCALE,
-        y: Math.floor((Math.random() * height) / PIXEL_SCALE) * PIXEL_SCALE,
-        size: Math.random() > 0.82 ? PIXEL_SCALE * 2 : PIXEL_SCALE,
-        twinkleRate: Math.random() * 0.04 + 0.015,
-        twinklePhase: Math.random() * Math.PI * 2,
-        isGold: Math.random() > 0.65,
-      }));
+    function createPetal(randomY = false) {
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -20,
+        size: 5 + Math.random() * 6,
+        vx: -0.35 - Math.random() * 0.55,
+        vy: 0.55 + Math.random() * 0.75,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.025,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.015 + Math.random() * 0.02,
+        alpha: 0.25 + Math.random() * 0.35
+      };
     }
 
-    function createClouds() {
-      clouds = [
-        { x: width * 0.15, y: 70, speed: 0.35, size: 4 },
-        { x: width * 0.55, y: 110, speed: 0.25, size: 5 },
-        { x: width * 0.88, y: 55, speed: 0.4, size: 3.5 },
-      ];
-    }
-
-    function spawnShootingPixel() {
-      const startX = Math.random() * width * 0.7;
-      const startY = Math.random() * (height * 0.45);
-      const speed = 4.8 + Math.random() * 3.5;
-      shootingPixels.push({
-        x: startX,
-        y: startY,
-        vx: speed,
-        vy: speed * 0.65,
-        len: 8,
-        life: 1.0,
-        decay: 0.024,
-      });
+    function createPetals() {
+      const count = Math.min(28, Math.max(12, Math.floor(width / 55)));
+      petals = Array.from({ length: count }, () => createPetal(true));
     }
 
     function resize() {
@@ -615,90 +596,48 @@
       height = window.innerHeight;
       canvas.width = width;
       canvas.height = height;
-
-      createStars();
-      createClouds();
+      createPetals();
     }
 
-    // Draw an authentic 8-bit cloud with subtle minimal tint
-    function drawPixelCloud(cx, cy, s) {
-      const isLight = document.documentElement.getAttribute("data-theme") === "light";
-      ctx.fillStyle = isLight ? "rgba(24, 24, 27, 0.05)" : "rgba(212, 175, 122, 0.06)";
-      const p = s;
-      ctx.fillRect(cx, cy, p * 8, p * 4);
-      ctx.fillRect(cx - p * 3, cy + p * 2, p * 14, p * 3);
-      ctx.fillRect(cx + p * 2, cy - p * 2, p * 5, p * 3);
+    function drawPetal(p, isLight) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = isLight
+        ? `rgba(225, 29, 72, ${(p.alpha * 0.5).toFixed(2)})`
+        : `rgba(255, 117, 143, ${(p.alpha * 0.75).toFixed(2)})`;
+
+      ctx.beginPath();
+      ctx.moveTo(0, -p.size);
+      ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.5, p.size * 0.75, p.size * 0.65, 0, p.size);
+      ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.65, -p.size * 0.85, -p.size * 0.5, 0, -p.size);
+      ctx.fill();
+      ctx.restore();
     }
 
-    let time = 0;
     function render() {
       ctx.clearRect(0, 0, width, height);
-      time += 1;
 
-      const isLight = document.documentElement.getAttribute("data-theme") === "light";
-      if (isLight) {
-        animId = requestAnimationFrame(render);
-        return;
+      if (!document.hidden) {
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        petals.forEach((p, idx) => {
+          p.swayPhase += p.swaySpeed;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.35;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.y > height + 24 || p.x < -30) {
+            petals[idx] = createPetal(false);
+            petals[idx].x = Math.random() * (width + 120);
+          }
+          drawPetal(p, isLight);
+        });
       }
-
-      // 1. Draw Clouds
-      clouds.forEach((cl) => {
-        drawPixelCloud(cl.x, cl.y, cl.size);
-        cl.x += cl.speed;
-        if (cl.x > width + 80) cl.x = -80;
-      });
-
-      // 2. Spawn shooting stars
-      if (Math.random() < 0.005) {
-        spawnShootingPixel();
-      }
-
-      // 3. Draw Stars (Subtle Champagne Gold & Crisp Slate / Warm Amber & Cobalt in Day Mode)
-      stars.forEach((s) => {
-        const alpha = 0.16 + Math.abs(Math.sin(time * s.twinkleRate + s.twinklePhase)) * 0.48;
-        if (isLight) {
-          ctx.fillStyle = s.isGold
-            ? `rgba(180, 83, 9, ${(alpha * 0.45).toFixed(2)})`
-            : `rgba(29, 78, 216, ${(alpha * 0.35).toFixed(2)})`;
-        } else {
-          ctx.fillStyle = s.isGold
-            ? `rgba(212, 175, 122, ${alpha.toFixed(2)})`
-            : `rgba(244, 244, 245, ${(alpha * 0.55).toFixed(2)})`;
-        }
-        ctx.fillRect(s.x, s.y, s.size, s.size);
-      });
-
-      // 4. Draw Shooting Pixel Comets (Subtle Gold Trail)
-      shootingPixels = shootingPixels.filter((sh) => sh.life > 0);
-      shootingPixels.forEach((sh) => {
-        for (let i = 0; i < sh.len; i += 1) {
-          const trailAlpha = (sh.life * 0.65 * (1 - i / sh.len)).toFixed(2);
-          const px = sh.x - sh.vx * (i * 0.4);
-          const py = sh.y - sh.vy * (i * 0.4);
-
-          ctx.fillStyle = isLight
-            ? `rgba(180, 83, 9, ${trailAlpha})`
-            : `rgba(212, 175, 122, ${trailAlpha})`;
-
-          ctx.fillRect(
-            Math.floor(px / PIXEL_SCALE) * PIXEL_SCALE,
-            Math.floor(py / PIXEL_SCALE) * PIXEL_SCALE,
-            PIXEL_SCALE,
-            PIXEL_SCALE
-          );
-        }
-
-        sh.x += sh.vx;
-        sh.y += sh.vy;
-        sh.life -= sh.decay;
-      });
 
       animId = requestAnimationFrame(render);
     }
 
     window.addEventListener("resize", resize);
-    window.addEventListener("rpgthemechange", () => render());
-
     resize();
     render();
   }
@@ -883,7 +822,7 @@
      ------------------------------------------------------------------------ */
   function createClickSparkles(x, y) {
     if (!x && !y) return;
-    const colors = ["#d4af7a", "#ebd2aa", "#f4f4f5", "#7dd3fc"];
+    const colors = ["#ff4d6d", "#fbbf24", "#38bdf8", "#fda4af"];
     for (let i = 0; i < 6; i++) {
       const p = document.createElement("div");
       p.className = "pixel-click-sparkle";
@@ -1620,16 +1559,16 @@
       // RENDER
       ctx.clearRect(0, 0, GAME_W, GAME_H);
 
-      // 1. Sky Gradient (Midnight Obsidian)
+      // 1. Sky Gradient (Tokyo Midnight)
       const skyGrad = ctx.createLinearGradient(0, 0, 0, GAME_H);
-      skyGrad.addColorStop(0, "#09090b");
-      skyGrad.addColorStop(0.6, "#14141c");
-      skyGrad.addColorStop(1, "#1e1e2a");
+      skyGrad.addColorStop(0, "#0b0d17");
+      skyGrad.addColorStop(0.6, "#15192b");
+      skyGrad.addColorStop(1, "#1e293b");
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, GAME_W, GAME_H);
 
       // 2. Distant Pixel Hills
-      ctx.fillStyle = "#101017";
+      ctx.fillStyle = "#111629";
       ctx.beginPath();
       ctx.moveTo(0, 300);
       for (let mx = 0; mx <= GAME_W; mx += 80) {
@@ -1639,13 +1578,13 @@
       ctx.fill();
 
       // 3. Ground Bricks (y: 300 to 360)
-      ctx.fillStyle = "#1c1c24";
+      ctx.fillStyle = "#171c2e";
       ctx.fillRect(0, 300, GAME_W, 60);
-      ctx.fillStyle = "#d4af7a"; // Warm gold trim line
+      ctx.fillStyle = "#ff4d6d"; // Sakura crimson trim line
       ctx.fillRect(0, 300, GAME_W, 3);
 
       // Ground brick grid lines
-      ctx.fillStyle = "#111116";
+      ctx.fillStyle = "#0e1220";
       for (let bx = -Math.floor(cameraX % 32); bx < GAME_W; bx += 32) {
         ctx.fillRect(bx, 303, 3, 57);
       }
@@ -1657,27 +1596,27 @@
         if (bx + b.w < 0 || bx > GAME_W) return;
 
         if (b.type === "mystery") {
-          ctx.fillStyle = b.isHit ? "#44403c" : "#d97706";
+          ctx.fillStyle = b.isHit ? "#475569" : "#f59e0b";
           ctx.fillRect(bx, by, b.w, b.h);
-          ctx.strokeStyle = "#1c1917";
+          ctx.strokeStyle = "#0f172a";
           ctx.lineWidth = 2;
           ctx.strokeRect(bx, by, b.w, b.h);
 
           // '?' or metal studs
-          ctx.fillStyle = b.isHit ? "#78716c" : "#fef3c7";
+          ctx.fillStyle = b.isHit ? "#94a3b8" : "#fef3c7";
           if (!b.isHit) {
-            ctx.font = "bold 16px 'Press Start 2P', monospace";
+            ctx.font = "bold 18px 'Chakra Petch', sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText("?", bx + b.w / 2, by + 23);
+            ctx.fillText("?", bx + b.w / 2, by + 22);
           } else {
             ctx.fillRect(bx + 4, by + 4, 3, 3);
             ctx.fillRect(bx + b.w - 7, by + 4, 3, 3);
           }
         } else {
           // Brick block
-          ctx.fillStyle = "#7c2d12";
+          ctx.fillStyle = "#9f1239";
           ctx.fillRect(bx, by, b.w, b.h);
-          ctx.strokeStyle = "#292524";
+          ctx.strokeStyle = "#4c0519";
           ctx.lineWidth = 2;
           ctx.strokeRect(bx, by, b.w, b.h);
         }
@@ -1725,31 +1664,31 @@
         ctx.fillStyle = "#fbbf24";
         const cw = Math.max(2, Math.abs(Math.cos(c.rot)) * 12);
         ctx.fillRect(-cw / 2, -10, cw, 20);
-        ctx.fillStyle = "#ebd2aa";
-        ctx.font = "bold 9px 'Press Start 2P', monospace";
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 11px 'JetBrains Mono', monospace";
         ctx.textAlign = "center";
         ctx.fillText("+100", 0, -14);
         ctx.restore();
       });
 
       popups.forEach((p) => {
-        ctx.fillStyle = "#ebd2aa";
-        ctx.font = "bold 9px 'Press Start 2P', monospace";
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 11px 'JetBrains Mono', monospace";
         ctx.textAlign = "center";
         ctx.fillText(p.text, p.x - cameraX, p.y);
       });
 
-      // 6. Flagpole & Castle
+      // 6. Flagpole & Shrine Gate / Castle
       const fX = goalFlag.x - cameraX;
       if (fX > -100 && fX < GAME_W + 100) {
         // Flagpole pole
-        ctx.fillStyle = "#e4e4e7";
+        ctx.fillStyle = "#e2e8f0";
         ctx.fillRect(fX, goalFlag.poleY, 6, goalFlag.poleH);
-        ctx.fillStyle = "#d4af7a";
+        ctx.fillStyle = "#fbbf24";
         ctx.fillRect(fX - 4, goalFlag.poleY - 8, 14, 8); // Golden ball
 
         // Flag
-        ctx.fillStyle = "#d4af7a";
+        ctx.fillStyle = "#ff4d6d";
         ctx.beginPath();
         ctx.moveTo(fX + 6, goalFlag.flagY);
         ctx.lineTo(fX + 38, goalFlag.flagY + 14);
@@ -1758,13 +1697,13 @@
 
         // 8-Bit Castle
         const cX = goalFlag.castleX - cameraX;
-        ctx.fillStyle = "#27272a";
+        ctx.fillStyle = "#1e293b";
         ctx.fillRect(cX, 200, 100, 100);
         // Battlements
         for (let b = 0; b < 5; b++) {
           ctx.fillRect(cX + b * 22, 186, 12, 14);
         }
-        ctx.fillStyle = "#d4af7a"; // Gold castle door
+        ctx.fillStyle = "#ff4d6d"; // Sakura gate door
         ctx.fillRect(cX + 36, 250, 28, 50);
       }
 
@@ -1779,31 +1718,31 @@
       drawGameMario(player);
 
       // 9. In-Game HUD Header
-      ctx.fillStyle = "#f4f4f5";
-      ctx.font = "9px 'Press Start 2P', monospace";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 11px 'JetBrains Mono', monospace";
       ctx.textAlign = "left";
       ctx.fillText("MARIO", 20, 22);
-      ctx.fillStyle = "#ebd2aa";
-      ctx.fillText(String(totalScore).padStart(6, "0"), 20, 36);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText(String(totalScore).padStart(6, "0"), 20, 37);
 
-      ctx.fillStyle = "#d4af7a";
-      ctx.fillText(`COINS x${coinsCount < 10 ? "0" + coinsCount : coinsCount}`, 160, 36);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText(`COINS x${coinsCount < 10 ? "0" + coinsCount : coinsCount}`, 155, 37);
 
-      ctx.fillStyle = "#f4f4f5";
-      ctx.fillText("WORLD", 330, 22);
-      ctx.fillStyle = "#a1a1aa";
-      ctx.fillText("1-1", 345, 36);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillText("STAGE", 325, 22);
+      ctx.fillStyle = "#ff4d6d";
+      ctx.fillText("1-1", 336, 37);
 
-      ctx.fillStyle = "#f4f4f5";
-      ctx.fillText("TIME", 450, 22);
-      ctx.fillStyle = "#ebd2aa";
-      ctx.fillText(String(gameTime).padStart(3, "0"), 455, 36);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillText("TIME", 445, 22);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText(String(gameTime).padStart(3, "0"), 448, 37);
 
       // Lives Hearts
-      ctx.fillStyle = "#ef4444";
+      ctx.fillStyle = "#ff4d6d";
       let hearts = "";
       for (let h = 0; h < player.lives; h++) hearts += "♥ ";
-      ctx.fillText(hearts, 550, 36);
+      ctx.fillText(hearts, 545, 37);
 
       gameLoopId = requestAnimationFrame(gameLoop);
     }
