@@ -1095,11 +1095,11 @@
         quote: '"I\'m an IMCA student building clean full-stack web apps, intelligent bots, and expressive digital interfaces with Python, Flask, and modern JavaScript."'
       },
       phantom: {
-        name: "Cyber Phantom",
+        name: "Luffy",
         seal: "電",
-        code: "ID // AG-PHANTOM",
+        code: "ID // AG-LUFFY",
         role: "AI & Bot Operator",
-        speaker: "ALEXANDER // CYBER PHANTOM",
+        speaker: "ALEXANDER // LUFFY",
         quote: '"Automating intelligence across Telegram bots, telemetry pipelines, and real-time APIs—turning raw backend logic into effortless user experiences."'
       },
       sage: {

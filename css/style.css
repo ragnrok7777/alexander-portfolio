@@ -2085,7 +2085,8 @@ html[data-character="astral"] .anime-art-stage {
   color: #ffffff;
 }
 
-.character-card[data-character-choice="crimson"] .character-name {
+.character-card[data-character-choice="crimson"] .character-name,
+.character-card[data-character-choice="phantom"] .character-name {
   margin-top: auto;
   padding-top: 24px;
 }
