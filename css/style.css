@@ -159,32 +159,7 @@ a, button, input, textarea, select, [role="button"], .pixel-btn, .quest-screen-f
 }
 
 /* --------------------------------------------------------------------------
-   3. CRT Scanline Overlay
-   -------------------------------------------------------------------------- */
-.crt-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  pointer-events: none;
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%,
-    rgba(0, 0, 0, 0.2) 50%
-  );
-  background-size: 100% 4px;
-  opacity: 0.35;
-}
-
-html[data-theme="light"] .crt-overlay {
-  opacity: 0.09;
-}
-
-body.crt-enabled .crt-overlay {
-  display: block;
-}
-
-/* --------------------------------------------------------------------------
-   4. Background Canvas (Pixel Stars & Shooting Comets)
+   3. Background Canvas (Pixel Stars & Shooting Comets)
    -------------------------------------------------------------------------- */
 .rpg-canvas {
   position: fixed;
@@ -1126,16 +1101,7 @@ html[data-theme="light"] .dialogue-text {
 }
 
 .quest-screen-scanline {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 2px,
-    transparent 2px,
-    transparent 4px
-  );
+  display: none;
 }
 
 .quest-screen-hover-badge {
@@ -1926,13 +1892,6 @@ html[data-theme="light"] .dialogue-text {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.025) 0px,
-    rgba(255, 255, 255, 0.025) 2px,
-    transparent 2px,
-    transparent 4px
-  );
   box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75);
 }
 

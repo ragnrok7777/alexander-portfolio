@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=min-v7" />
+  <link rel="stylesheet" href="css/style.css?v=min-v8" />
   <script>
     (function () {
       try {
@@ -24,10 +24,7 @@
     })();
   </script>
 </head>
-<body class="crt-enabled">
-  <!-- CRT Screen Scanline Overlay (Toggleable) -->
-  <div class="crt-overlay" id="crt-overlay" aria-hidden="true"></div>
-
+<body>
   <!-- Fullscreen 8-Bit Pixel Starfield Canvas -->
   <canvas id="rpg-canvas" class="rpg-canvas" aria-hidden="true"></canvas>
 
@@ -70,11 +67,6 @@
         <!-- Play Game Arcade Launcher Button -->
         <button type="button" class="pixel-btn pixel-btn-sm pixel-btn-primary arcade-launch-trigger" id="hud-play-game-btn" title="Launch Playable Mario Arcade Machine!">
           <span class="arcade-blink">🕹️ PLAY GAME</span>
-        </button>
-
-        <!-- CRT Filter Toggle -->
-        <button type="button" class="pixel-btn pixel-btn-sm" id="crt-toggle" title="Toggle CRT Arcade Scanline Effect">
-          <span class="btn-text">CRT: ON</span>
         </button>
 
         <!-- Sound FX / BGM Toggle -->
@@ -1061,6 +1053,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=min-v7"></script>
+  <script src="js/script.js?v=min-v8"></script>
 </body>
 </html>

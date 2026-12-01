@@ -313,29 +313,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. CRT Scanline Toggle System
-     ------------------------------------------------------------------------ */
-  function initCRTToggle() {
-    const crtBtn = document.getElementById("crt-toggle");
-    if (!crtBtn) return;
-
-    const savedCRT = localStorage.getItem("rpg-crt");
-    const isCRTActive = savedCRT !== "off";
-
-    document.body.classList.toggle("crt-enabled", isCRTActive);
-    crtBtn.querySelector(".btn-text").textContent = isCRTActive ? "CRT: ON" : "CRT: OFF";
-
-    crtBtn.addEventListener("click", () => {
-      playBeep(900, 0.05);
-      const currentlyOn = document.body.classList.toggle("crt-enabled");
-      crtBtn.querySelector(".btn-text").textContent = currentlyOn ? "CRT: ON" : "CRT: OFF";
-      localStorage.setItem("rpg-crt", currentlyOn ? "on" : "off");
-      showToast(currentlyOn ? "CRT Scanlines Enabled" : "CRT Scanlines Disabled");
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Sound Effects & BGM Control
+     3. Sound Effects & BGM Control
      ------------------------------------------------------------------------ */
   function initAudioControls() {
     const sfxBtn = document.getElementById("sfx-toggle");
@@ -1718,7 +1696,6 @@
     initClickSparkles();
     initResumeModal();
     initPlayableArcadeGame();
-    initCRTToggle();
     initAudioControls();
     initThemeToggle();
     initTypewriter();
