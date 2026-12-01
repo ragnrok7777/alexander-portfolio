@@ -1103,11 +1103,11 @@
         quote: '"Automating intelligence across Telegram bots, telemetry pipelines, and real-time APIs—turning raw backend logic into effortless user experiences."'
       },
       sage: {
-        name: "Jade Sage",
+        name: "Tanjiro",
         seal: "風",
-        code: "ID // AG-JADE",
+        code: "ID // AG-TANJIRO",
         role: "Motion & UI Sage",
-        speaker: "ALEXANDER // JADE SAGE",
+        speaker: "ALEXANDER // TANJIRO",
         quote: '"Obsessed with silky-smooth 60fps UI choreography, minimal architecture, and clean Python-to-JavaScript craftsmanship from database to browser."'
       },
       astral: {
