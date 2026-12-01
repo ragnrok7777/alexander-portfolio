@@ -1046,7 +1046,7 @@
      ------------------------------------------------------------------------ */
   function initScrollReveals() {
     const targets = document.querySelectorAll(
-      ".section-head, .anime-panel, .pillar-card, .work-showcase, .chapter-card"
+      ".section-head, .anime-panel:not(.anime-modal-card), .pillar-card, .work-showcase, .chapter-card"
     );
     if (!targets.length) return;
 
@@ -1141,7 +1141,7 @@
       if (codeEl) codeEl.textContent = cfg.code;
       if (roleEl) roleEl.textContent = cfg.role;
       if (speakerEl) speakerEl.textContent = cfg.speaker;
-      if (hudText) hudText.textContent = `${cfg.seal} ${cfg.name}`;
+      if (hudText) hudText.textContent = `${cfg.seal} Character`;
 
       if (typeEl) {
         if (animate) {

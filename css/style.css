@@ -1943,6 +1943,21 @@ html[data-character="astral"] .anime-art-stage {
 
 .character-modal-card {
   width: min(100%, 740px);
+  opacity: 1 !important;
+}
+
+.character-modal-heading {
+  font-family: var(--font-cursive);
+  font-size: clamp(1.65rem, 3.6vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.anime-modal-backdrop.is-open .anime-modal-card {
+  opacity: 1 !important;
+  visibility: visible;
 }
 
 .character-intro-text {
