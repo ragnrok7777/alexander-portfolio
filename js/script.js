@@ -18,7 +18,6 @@
   let bgmPlaying = false;
   let bgmIntervalId = null;
   let currentVol = 0.75; // Louder, punchier arcade volume
-  let triggerMarioJumpRef = null;
 
   function initAudioContext() {
     if (!audioCtx) {
@@ -130,6 +129,14 @@
     if (scoreEl) {
       scoreEl.textContent = String(totalScore).padStart(6, "0");
     }
+  }
+
+  function addScore(points = 100) {
+    totalScore += points;
+    try {
+      localStorage.setItem("rpg-score", totalScore);
+    } catch (e) {}
+    updateHudCounters();
   }
 
   function addCoin(points = 100) {
@@ -444,7 +451,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Fullscreen 8-Bit Pixel Starfield & Animated Mario Runner Canvas
+     7. Fullscreen 8-Bit Pixel Starfield & Shooting Comets Canvas
      ------------------------------------------------------------------------ */
   function initPixelCanvas() {
     const canvas = document.getElementById("rpg-canvas");
@@ -457,110 +464,15 @@
     let stars = [];
     let shootingPixels = [];
     let clouds = [];
-    let mysteryBlocks = [];
-    let activeCoins = [];
     let animId = null;
 
-    const PIXEL_SCALE = 3; // Star scale
-    const SPRITE_SCALE = 3; // Mario pixel block size (3px per sprite pixel = 48px tall)
-
-    // Classic 16x12 Authentic 8-Bit Mario Sprite Matrices
-    const MARIO_F1 = [
-      "....RRRRR...",
-      "...RRRRRRRRR",
-      "...DDDSSDS..",
-      "..DSDSSSDSSS",
-      "..DSDDSSDS..",
-      "..DDSSSSD...",
-      "....SSSSSS..",
-      "...RRBRR....",
-      "..RRRBRRR...",
-      ".RRRRBRRRR..",
-      ".SSBBYBBSS..",
-      ".SSBBBBBBSS.",
-      "...BBBBBB...",
-      "..DDD..DDD..",
-      ".DDD....DDD.",
-      "............"
-    ];
-
-    const MARIO_F2 = [
-      "....RRRRR...",
-      "...RRRRRRRRR",
-      "...DDDSSDS..",
-      "..DSDSSSDSSS",
-      "..DSDDSSDS..",
-      "..DDSSSSD...",
-      "....SSSSSS..",
-      "...RRBRR....",
-      "..RRRBRRR...",
-      ".RRRRBRRRR..",
-      ".SSBBYBBSS..",
-      ".SSBBBBBBSS.",
-      "...BBBBBB...",
-      "...DDD..DDD.",
-      "....DDD..DD.",
-      "............"
-    ];
-
-    const MARIO_F3 = [
-      "....RRRRR...",
-      "...RRRRRRRRR",
-      "...DDDSSDS..",
-      "..DSDSSSDSSS",
-      "..DSDDSSDS..",
-      "..DDSSSSD...",
-      "....SSSSSS..",
-      "...RRBRR....",
-      "..RRRBRRR...",
-      ".RRRRBRRRR..",
-      ".SSBBYBBSS..",
-      ".SSBBBBBBSS.",
-      "...BBBBBB...",
-      "..DDD....DDD",
-      ".DDD......DDD",
-      "............"
-    ];
-
-    const MARIO_JUMP = [
-      "....RRRRR...",
-      "...RRRRRRRRR",
-      "...DDDSSDS..",
-      "..DSDSSSDSSS",
-      "..DSDDSSDS..",
-      "..DDSSSSD...",
-      "....SSSSSS..",
-      "..SSRRBRRSS.",
-      ".SSRRRBRRRSS",
-      ".SSRRRBRRRSS",
-      "...BBBYBBB..",
-      "...BBBBBBB..",
-      "..BBBB.BBBB.",
-      ".DDD.....DDD",
-      ".DD.......DD",
-      "............"
-    ];
-
-    // Mario Runner State
-    const mario = {
-      x: -60,
-      y: 0,
-      groundY: 0,
-      vx: 3.2,
-      vy: 0,
-      gravity: 0.55,
-      isJumping: false,
-      frameTick: 0,
-      currentFrame: 0,
-      width: 12 * SPRITE_SCALE,
-      height: 16 * SPRITE_SCALE,
-    };
+    const PIXEL_SCALE = 3;
 
     function createStars() {
       const count = Math.min(110, Math.floor((width * height) / 15000));
       stars = Array.from({ length: count }, () => ({
         x: Math.floor((Math.random() * width) / PIXEL_SCALE) * PIXEL_SCALE,
-        y: Math.floor((Math.random() * (height - 80)) / PIXEL_SCALE) * PIXEL_SCALE,
+        y: Math.floor((Math.random() * height) / PIXEL_SCALE) * PIXEL_SCALE,
         size: Math.random() > 0.82 ? PIXEL_SCALE * 2 : PIXEL_SCALE,
         twinkleRate: Math.random() * 0.04 + 0.015,
         twinklePhase: Math.random() * Math.PI * 2,
@@ -574,22 +486,6 @@
         { x: width * 0.55, y: 110, speed: 0.25, size: 5 },
         { x: width * 0.88, y: 55, speed: 0.4, size: 3.5 },
       ];
-    }
-
-    function createBlocks() {
-      mysteryBlocks = [];
-      const count = Math.max(2, Math.floor(width / 380));
-      for (let i = 0; i < count; i += 1) {
-        mysteryBlocks.push({
-          x: 220 + i * 360,
-          y: mario.groundY - 78,
-          w: 16 * SPRITE_SCALE,
-          h: 16 * SPRITE_SCALE,
-          bounceY: 0,
-          isHit: false,
-          animPhase: Math.random() * Math.PI,
-        });
-      }
     }
 
     function spawnShootingPixel() {
@@ -607,111 +503,23 @@
       });
     }
 
-    function triggerMarioJump() {
-      if (!mario.isJumping) {
-        mario.isJumping = true;
-        mario.vy = -12.5;
-        playBeep(480, 0.08, "square");
-      }
-    }
-    triggerMarioJumpRef = triggerMarioJump;
-
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width;
       canvas.height = height;
 
-      // Ground sits 22px from bottom of screen
-      mario.groundY = height - 24 - mario.height;
-      if (!mario.isJumping) {
-        mario.y = mario.groundY;
-      }
-
       createStars();
       createClouds();
-      createBlocks();
     }
 
     // Draw an authentic 8-bit cloud with pixel blocks (GTA VI Dusk Tint)
     function drawPixelCloud(cx, cy, s) {
       ctx.fillStyle = "rgba(255, 42, 141, 0.14)";
       const p = s;
-      // Cloud shape
       ctx.fillRect(cx, cy, p * 8, p * 4);
       ctx.fillRect(cx - p * 3, cy + p * 2, p * 14, p * 3);
       ctx.fillRect(cx + p * 2, cy - p * 2, p * 5, p * 3);
-    }
-
-    // Draw 8-Bit Mario Sprite
-    function drawMarioSprite(x, y, isLight) {
-      let matrix = MARIO_F1;
-      if (mario.isJumping) {
-        matrix = MARIO_JUMP;
-      } else {
-        const runCycle = [MARIO_F1, MARIO_F2, MARIO_F3, MARIO_F2];
-        matrix = runCycle[mario.currentFrame % runCycle.length];
-      }
-
-      // Color palette mappings
-      const colorMap = {
-        R: isLight ? "#c92a2a" : "#e52521", // Classic Mario Red
-        B: isLight ? "#1864ab" : "#2b4cde", // Classic Overalls Blue
-        S: isLight ? "#e0a96d" : "#fcc082", // Peach / Skin Tone
-        D: isLight ? "#5c3d1e" : "#5c2c0e", // Hair / Boots
-        Y: "#fcc419",                       // Gold button
-      };
-
-      for (let r = 0; r < matrix.length; r += 1) {
-        const row = matrix[r];
-        for (let c = 0; c < row.length; c += 1) {
-          const char = row[c];
-          if (char !== "." && colorMap[char]) {
-            ctx.fillStyle = colorMap[char];
-            ctx.fillRect(
-              Math.floor(x + c * SPRITE_SCALE),
-              Math.floor(y + r * SPRITE_SCALE),
-              SPRITE_SCALE,
-              SPRITE_SCALE
-            );
-          }
-        }
-      }
-    }
-
-    // Draw [?] Mystery Block
-    function drawMysteryBlock(block, isLight) {
-      const bx = block.x;
-      const by = block.y + block.bounceY;
-      const bw = block.w;
-      const bh = block.h;
-
-      // Block body
-      ctx.fillStyle = block.isHit
-        ? (isLight ? "#9e8065" : "#634731")
-        : (isLight ? "#d48806" : "#e59b12");
-      ctx.fillRect(bx, by, bw, bh);
-
-      // Block pixel borders
-      ctx.strokeStyle = isLight ? "#5c3c12" : "#382006";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(bx, by, bw, bh);
-
-      // 4 corner bolts
-      ctx.fillStyle = isLight ? "#ffd591" : "#ffe7ba";
-      ctx.fillRect(bx + 4, by + 4, 3, 3);
-      ctx.fillRect(bx + bw - 7, by + 4, 3, 3);
-      ctx.fillRect(bx + 4, by + bh - 7, 3, 3);
-      ctx.fillRect(bx + bw - 7, by + bh - 7, 3, 3);
-
-      // Animated '?' sign
-      if (!block.isHit) {
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 18px 'Press Start 2P', monospace";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("?", bx + bw / 2, by + bh / 2);
-      }
     }
 
     let time = 0;
@@ -773,150 +581,8 @@
         sh.life -= sh.decay;
       });
 
-      // 5. Draw 8-Bit Ground Terrain Along Bottom (Vice City Purple Bricks)
-      const groundH = 24;
-      const groundY = height - groundH;
-
-      ctx.fillStyle = isLight ? "#9c428a" : "#49156e"; // Brick surface
-      ctx.fillRect(0, groundY, width, groundH);
-
-      ctx.fillStyle = isLight ? "#d9006c" : "#ff2a8d"; // Neon pink mortar line
-      ctx.fillRect(0, groundY, width, 3);
-
-      // Checkered brick vertical notches
-      ctx.fillStyle = isLight ? "#5c1b50" : "#28083e";
-      for (let bx = 0; bx < width; bx += 32) {
-        ctx.fillRect(bx, groundY + 3, 3, groundH - 3);
-      }
-
-      // 6. Update & Draw Mystery [?] Blocks
-      mysteryBlocks.forEach((block) => {
-        // Smooth bounce return
-        if (block.bounceY < 0) {
-          block.bounceY += 1.2;
-          if (block.bounceY > 0) block.bounceY = 0;
-        }
-
-        drawMysteryBlock(block, isLight);
-
-        // Check Mario hit under block!
-        const marioMidX = mario.x + mario.width / 2;
-        if (
-          !block.isHit &&
-          mario.isJumping &&
-          mario.vy < 0 &&
-          marioMidX >= block.x - 10 &&
-          marioMidX <= block.x + block.w + 10 &&
-          Math.abs(mario.y - (block.y + block.h)) < 16
-        ) {
-          block.isHit = true;
-          block.bounceY = -9;
-          mario.vy = 2; // Bounce head down
-
-          // Spawn Golden Coin & Increment Score
-          activeCoins.push({
-            x: block.x + block.w / 2,
-            y: block.y - 10,
-            vy: -7.5,
-            life: 1.0,
-            rot: 0,
-          });
-
-          addCoin(100); // Coin sound + HUD counter increment!
-        }
-      });
-
-      // 7. Update & Draw Flying Coins
-      activeCoins = activeCoins.filter((c) => c.life > 0);
-      activeCoins.forEach((c) => {
-        c.y += c.vy;
-        c.vy += 0.45; // gravity
-        c.rot += 0.25;
-        c.life -= 0.024;
-
-        ctx.save();
-        ctx.translate(c.x, c.y);
-        ctx.fillStyle = isLight ? "#faad14" : "#ffec3d";
-
-        // Pixel coin ellipse
-        const coinW = Math.max(3, Math.abs(Math.cos(c.rot)) * 12);
-        ctx.fillRect(-coinW / 2, -10, coinW, 20);
-
-        // "+100" Points popup
-        ctx.fillStyle = isLight ? "#d9006c" : "#00f0ff";
-        ctx.font = "bold 11px 'Press Start 2P', monospace";
-        ctx.textAlign = "center";
-        ctx.fillText("+100", 0, -18);
-
-        ctx.restore();
-      });
-
-      // 8. Update & Draw Mario Runner
-      mario.x += mario.vx;
-
-      // Running cycle tick
-      mario.frameTick += 1;
-      if (mario.frameTick % 7 === 0) {
-        mario.currentFrame += 1;
-      }
-
-      // Physics (Jumping / Gravity)
-      if (mario.isJumping) {
-        mario.y += mario.vy;
-        mario.vy += mario.gravity;
-
-        if (mario.y >= mario.groundY) {
-          mario.y = mario.groundY;
-          mario.isJumping = false;
-          mario.vy = 0;
-        }
-      } else {
-        mario.y = mario.groundY;
-
-        // Auto-jump to hit [?] blocks as Mario runs near them
-        mysteryBlocks.forEach((block) => {
-          if (!block.isHit && Math.abs(mario.x + mario.width / 2 - (block.x + block.w / 2)) < 30) {
-            triggerMarioJump();
-          }
-        });
-      }
-
-      // Loop Mario from right side back to left side
-      if (mario.x > width + 60) {
-        mario.x = -60;
-        // Reset blocks for next loop
-        mysteryBlocks.forEach((b) => {
-          b.isHit = false;
-          b.bounceY = 0;
-        });
-      }
-
-      // Render Mario
-      drawMarioSprite(mario.x, mario.y, isLight);
-
       animId = requestAnimationFrame(render);
     }
-
-    // Interactive jumps on user input!
-    window.addEventListener("click", (e) => {
-      // Skip interactive controls, modals, and audio widget
-      if (!e.target.closest("button, a, input, textarea, select, label, .rpg-modal-backdrop, .arcade-cabinet-backdrop, .rpg-audio-widget")) {
-        triggerMarioJump();
-      }
-    });
-
-    window.addEventListener("keydown", (e) => {
-      const activeTag = document.activeElement?.tagName;
-      const modalOpen = document.querySelector(".rpg-modal-backdrop.is-open, .arcade-cabinet-backdrop.is-open");
-      if (
-        e.code === "Space" &&
-        !modalOpen &&
-        !["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(activeTag)
-      ) {
-        e.preventDefault();
-        triggerMarioJump();
-      }
-    });
 
     window.addEventListener("resize", resize);
     window.addEventListener("rpgthemechange", () => render());
@@ -1130,27 +796,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     14. Mobile [A] Arcade Jump Button
-     ------------------------------------------------------------------------ */
-  function initMobileJumpButton() {
-    const btn = document.getElementById("mobile-jump-btn");
-    if (!btn) return;
-
-    btn.addEventListener("touchstart", (e) => {
-      e.preventDefault();
-      if (typeof triggerMarioJumpRef === "function") triggerMarioJumpRef();
-      if (e.touches && e.touches[0]) {
-        createClickSparkles(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    }, { passive: false });
-
-    btn.addEventListener("click", () => {
-      if (typeof triggerMarioJumpRef === "function") triggerMarioJumpRef();
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     15. Retro RPG Resume / Inventory Scroll Modal
+     14. Retro RPG Resume / Inventory Scroll Modal
      ------------------------------------------------------------------------ */
   function initResumeModal() {
     const modal = document.getElementById("resume-modal");
@@ -1224,6 +870,80 @@
     let isRunning = false;
     let gameLoopId = null;
 
+    // Classic 16x12 Authentic 8-Bit Mario Sprite Matrices
+    const MARIO_F1 = [
+      "....RRRRR...",
+      "...RRRRRRRRR",
+      "...DDDSSDS..",
+      "..DSDSSSDSSS",
+      "..DSDDSSDS..",
+      "..DDSSSSD...",
+      "....SSSSSS..",
+      "...RRBRR....",
+      "..RRRBRRR...",
+      ".RRRRBRRRR..",
+      ".SSBBYBBSS..",
+      ".SSBBBBBBSS.",
+      "...BBBBBB...",
+      "..DDD..DDD..",
+      ".DDD....DDD.",
+      "............"
+    ];
+    const MARIO_F2 = [
+      "....RRRRR...",
+      "...RRRRRRRRR",
+      "...DDDSSDS..",
+      "..DSDSSSDSSS",
+      "..DSDDSSDS..",
+      "..DDSSSSD...",
+      "....SSSSSS..",
+      "...RRBRR....",
+      "..RRRBRRR...",
+      ".RRRRBRRRR..",
+      ".SSBBYBBSS..",
+      ".SSBBBBBBSS.",
+      "...BBBBBB...",
+      "...DDD..DDD.",
+      "....DDD..DD.",
+      "............"
+    ];
+    const MARIO_F3 = [
+      "....RRRRR...",
+      "...RRRRRRRRR",
+      "...DDDSSDS..",
+      "..DSDSSSDSSS",
+      "..DSDDSSDS..",
+      "..DDSSSSD...",
+      "....SSSSSS..",
+      "...RRBRR....",
+      "..RRRBRRR...",
+      ".RRRRBRRRR..",
+      ".SSBBYBBSS..",
+      ".SSBBBBBBSS.",
+      "...BBBBBB...",
+      "..DDD....DDD",
+      ".DDD......DDD",
+      "............"
+    ];
+    const MARIO_JUMP = [
+      "....RRRRR...",
+      "...RRRRRRRRR",
+      "...DDDSSDS..",
+      "..DSDSSSDSSS",
+      "..DSDDSSDS..",
+      "..DDSSSSD...",
+      "....SSSSSS..",
+      "..SSRRBRRSS.",
+      ".SSRRRBRRRSS",
+      ".SSRRRBRRRSS",
+      "...BBBYBBB..",
+      "...BBBBBBB..",
+      "..BBBB.BBBB.",
+      ".DDD.....DDD",
+      ".DD.......DD",
+      "............"
+    ];
+
     // Goomba 12x12 Sprite Matrix
     const GOOMBA_F1 = [
       "....DDDD....",
@@ -1257,14 +977,18 @@
     // Game state
     let player = null;
     let blocks = [];
+    let pipes = [];
+    let pickupCoins = [];
     let enemies = [];
     let coins = [];
+    let popups = [];
     let goalFlag = null;
     let cameraX = 0;
     let gameTime = 300;
     let timeTick = 0;
     let isGameOver = false;
     let isStageClear = false;
+    let stageBonus = 0;
 
     // Controls
     const keys = {
@@ -1276,13 +1000,13 @@
     function resetGame() {
       player = {
         x: 50,
-        y: 260,
-        w: 24,
+        y: 264,
+        w: 28,
         h: 36,
         vx: 0,
         vy: 0,
-        speed: 3.8,
-        jumpPower: -11.2,
+        speed: 3.9,
+        jumpPower: -11.4,
         gravity: 0.58,
         grounded: false,
         facing: "right",
@@ -1297,7 +1021,9 @@
       timeTick = 0;
       isGameOver = false;
       isStageClear = false;
+      stageBonus = 0;
       coins = [];
+      popups = [];
       keys.left = false;
       keys.right = false;
       keys.jump = false;
@@ -1307,35 +1033,54 @@
       // Build Level World 1-1
       blocks = [
         // Mystery [?] blocks & brick platforms
-        { x: 220, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
-        { x: 252, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
-        { x: 284, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
-        { x: 316, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
-        { x: 348, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
+        { x: 200, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
+        { x: 232, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
+        { x: 264, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
+        { x: 296, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
+        { x: 328, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
 
         // Higher floating platform
-        { x: 460, y: 150, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
-        { x: 492, y: 150, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
-        { x: 524, y: 150, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
+        { x: 500, y: 152, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
+        { x: 532, y: 152, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
+        { x: 564, y: 152, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
 
         // Mid section platforms
-        { x: 700, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
-        { x: 732, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
-        { x: 764, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
-        { x: 796, y: 220, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
+        { x: 700, y: 216, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
+        { x: 732, y: 216, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
+        { x: 764, y: 216, w: 32, h: 32, isHit: false, bounceY: 0, type: "brick" },
+        { x: 796, y: 216, w: 32, h: 32, isHit: false, bounceY: 0, type: "mystery" },
 
         // Staircase to Flagpole (flush with ground y=300)
-        { x: 1100, y: 260, w: 32, h: 40, isHit: false, bounceY: 0, type: "brick" },
-        { x: 1132, y: 228, w: 32, h: 72, isHit: false, bounceY: 0, type: "brick" },
-        { x: 1164, y: 196, w: 32, h: 104, isHit: false, bounceY: 0, type: "brick" },
-        { x: 1196, y: 164, w: 32, h: 136, isHit: false, bounceY: 0, type: "brick" }
+        { x: 1110, y: 260, w: 32, h: 40, isHit: false, bounceY: 0, type: "brick" },
+        { x: 1142, y: 228, w: 32, h: 72, isHit: false, bounceY: 0, type: "brick" },
+        { x: 1174, y: 196, w: 32, h: 104, isHit: false, bounceY: 0, type: "brick" },
+        { x: 1206, y: 164, w: 32, h: 136, isHit: false, bounceY: 0, type: "brick" }
+      ];
+
+      // Warp Pipes
+      pipes = [
+        { x: 420, y: 252, w: 40, h: 48 },
+        { x: 890, y: 236, w: 40, h: 64 }
+      ];
+
+      // Floating Collectible Coins
+      pickupCoins = [
+        { x: 248, y: 184, collected: false },
+        { x: 280, y: 184, collected: false },
+        { x: 440, y: 212, collected: false },
+        { x: 548, y: 116, collected: false },
+        { x: 748, y: 180, collected: false },
+        { x: 780, y: 180, collected: false },
+        { x: 910, y: 196, collected: false },
+        { x: 1222, y: 128, collected: false }
       ];
 
       // Enemies (Goombas)
       enemies = [
-        { x: 380, y: 276, w: 24, h: 24, vx: -1.2, minX: 200, maxX: 600, squished: false, squishTimer: 0 },
-        { x: 620, y: 276, w: 24, h: 24, vx: 1.2, minX: 560, maxX: 850, squished: false, squishTimer: 0 },
-        { x: 920, y: 276, w: 24, h: 24, vx: -1.4, minX: 840, maxX: 1080, squished: false, squishTimer: 0 }
+        { x: 350, y: 276, w: 24, h: 24, vx: -1.1, minX: 180, maxX: 394, squished: false, squishTimer: 0 },
+        { x: 560, y: 276, w: 24, h: 24, vx: 1.2, minX: 468, maxX: 680, squished: false, squishTimer: 0 },
+        { x: 760, y: 276, w: 24, h: 24, vx: -1.3, minX: 660, maxX: 864, squished: false, squishTimer: 0 },
+        { x: 1020, y: 276, w: 24, h: 24, vx: -1.4, minX: 936, maxX: 1084, squished: false, squishTimer: 0 }
       ];
 
       // Castle & Flagpole
@@ -1412,8 +1157,20 @@
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
         keys.right = true;
       }
+      if (e.key === "Enter" && (isGameOver || isStageClear) && overlay && overlay.style.display === "flex") {
+        e.preventDefault();
+        resetGame();
+        playBeep(520, 0.1, "square");
+        return;
+      }
       if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.code === "Space") {
         e.preventDefault();
+        if (e.repeat) return;
+        if ((isGameOver || isStageClear) && overlay && overlay.style.display === "flex") {
+          resetGame();
+          playBeep(520, 0.1, "square");
+          return;
+        }
         if (player && player.grounded && !isGameOver && !isStageClear) {
           player.vy = player.jumpPower;
           player.grounded = false;
@@ -1543,6 +1300,11 @@
         if (gameTime <= 0) triggerGameOver();
       }
 
+      // Slide flag down on stage clear
+      if (isStageClear && goalFlag && goalFlag.flagY < goalFlag.poleY + goalFlag.poleH - 40) {
+        goalFlag.flagY = Math.min(goalFlag.poleY + goalFlag.poleH - 40, goalFlag.flagY + 4);
+      }
+
       // Physics & Movement
       if (!isGameOver && !isStageClear) {
         if (keys.left) {
@@ -1567,20 +1329,22 @@
           player.vx = 0;
         }
 
-        // Horizontal collision with blocks (prevents walking through staircase/platforms)
-        blocks.forEach((b) => {
-          const by = b.y + b.bounceY;
+        const solids = [...blocks, ...pipes];
+
+        // Horizontal collision with blocks & pipes
+        solids.forEach((s) => {
+          const sy = s.y + (s.bounceY || 0);
           if (
-            player.y + player.h > by + 4 &&
-            player.y < by + b.h - 4 &&
-            player.x + player.w > b.x &&
-            player.x < b.x + b.w
+            player.y + player.h > sy + 4 &&
+            player.y < sy + s.h - 4 &&
+            player.x + player.w > s.x &&
+            player.x < s.x + s.w
           ) {
             if (player.vx > 0) {
-              player.x = b.x - player.w;
+              player.x = s.x - player.w;
               player.vx = 0;
             } else if (player.vx < 0) {
-              player.x = b.x + b.w;
+              player.x = s.x + s.w;
               player.vx = 0;
             }
           }
@@ -1605,7 +1369,7 @@
           player.grounded = false;
         }
 
-        // Vertical Platform & Block Collisions
+        // Vertical Block & Pipe Collisions
         blocks.forEach((b) => {
           if (b.bounceY < 0) b.bounceY += 1;
 
@@ -1634,18 +1398,35 @@
               playBeep(240, 0.06, "square");
             }
           }
+        });
 
-          // Mario lands on top of block
+        solids.forEach((s) => {
+          const sy = s.y + (s.bounceY || 0);
           if (
             player.vy >= 0 &&
-            player.x + player.w > b.x + 2 &&
-            player.x < b.x + b.w - 2 &&
-            player.y + player.h >= b.y + b.bounceY &&
-            player.y + player.h <= b.y + b.bounceY + 14
+            player.x + player.w > s.x + 2 &&
+            player.x < s.x + s.w - 2 &&
+            player.y + player.h >= sy &&
+            player.y + player.h <= sy + 14
           ) {
-            player.y = b.y + b.bounceY - player.h;
+            player.y = sy - player.h;
             player.vy = 0;
             player.grounded = true;
+          }
+        });
+
+        // Floating Collectible Coins
+        pickupCoins.forEach((pc) => {
+          if (pc.collected) return;
+          if (
+            player.x + player.w > pc.x - 10 &&
+            player.x < pc.x + 10 &&
+            player.y + player.h > pc.y - 12 &&
+            player.y < pc.y + 12
+          ) {
+            pc.collected = true;
+            addCoin(100);
+            popups.push({ x: pc.x, y: pc.y - 10, text: "+100", life: 1.0 });
           }
         });
 
@@ -1661,16 +1442,17 @@
 
           // Check collision with Mario
           if (
-            player.x + player.w > g.x &&
-            player.x < g.x + g.w &&
-            player.y + player.h > g.y &&
+            player.x + player.w > g.x + 2 &&
+            player.x < g.x + g.w - 2 &&
+            player.y + player.h > g.y + 2 &&
             player.y < g.y + g.h
           ) {
             // Stomp on Goomba from above!
-            if (player.vy > 0 && player.y + player.h < g.y + 14) {
+            if (player.vy > 0 && player.y + player.h - player.vy <= g.y + 16) {
               g.squished = true;
-              player.vy = -7.5;
-              addCoin(200); // 200 points for stomp!
+              player.vy = -7.8;
+              addScore(200);
+              popups.push({ x: g.x + g.w / 2, y: g.y - 8, text: "+200", life: 1.0 });
               playBeep(400, 0.1, "sawtooth");
             } else if (player.invulnerable <= 0) {
               // Mario takes damage
@@ -1688,16 +1470,18 @@
         });
 
         // Flagpole Clear Check
-        if (player.x >= goalFlag.x && !goalFlag.cleared) {
+        if (player.x + player.w >= goalFlag.x && !goalFlag.cleared) {
           goalFlag.cleared = true;
           isStageClear = true;
-          addCoin(1000); // 1000 Victory Bonus
+          stageBonus = 1000 + gameTime * 2;
+          addScore(stageBonus);
+          popups.push({ x: goalFlag.x, y: player.y - 12, text: `+${stageBonus}`, life: 1.4 });
           playFanfare();
           setTimeout(() => {
             if (overlay) {
               overlay.style.display = "flex";
               if (overlayTitle) overlayTitle.textContent = "★ STAGE CLEAR! ★";
-              if (overlayScore) overlayScore.textContent = `BONUS +1000 PTS! FINAL SCORE: ${String(totalScore).padStart(6, '0')}`;
+              if (overlayScore) overlayScore.textContent = `BONUS +${stageBonus} PTS! FINAL SCORE: ${String(totalScore).padStart(6, "0")}`;
             }
           }, 1200);
         }
@@ -1706,13 +1490,19 @@
         cameraX = Math.max(0, player.x - 220);
       }
 
-      // Update Flying Coins
+      // Update Flying Coins & Score Popups
       coins = coins.filter((c) => c.life > 0);
       coins.forEach((c) => {
         c.y += c.vy;
         c.vy += 0.35;
         c.rot += 0.25;
         c.life -= 0.024;
+      });
+
+      popups = popups.filter((p) => p.life > 0);
+      popups.forEach((p) => {
+        p.y -= 0.7;
+        p.life -= 0.024;
       });
 
       // RENDER
@@ -1781,7 +1571,42 @@
         }
       });
 
-      // 5. Coins
+      // 4b. Warp Pipes
+      pipes.forEach((p) => {
+        const px = p.x - cameraX;
+        if (px + p.w < 0 || px > GAME_W) return;
+
+        // Pipe body
+        ctx.fillStyle = "#00b874";
+        ctx.fillRect(px + 3, p.y + 12, p.w - 6, p.h - 12);
+        ctx.fillStyle = "#05ffa1";
+        ctx.fillRect(px + 7, p.y + 12, 5, p.h - 12);
+        ctx.strokeStyle = "#033d27";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(px + 3, p.y + 12, p.w - 6, p.h - 12);
+
+        // Pipe rim
+        ctx.fillStyle = "#00d988";
+        ctx.fillRect(px, p.y, p.w, 12);
+        ctx.fillStyle = "#66ffc2";
+        ctx.fillRect(px + 4, p.y + 2, 6, 8);
+        ctx.strokeRect(px, p.y, p.w, 12);
+      });
+
+      // 5. Collectible Floating Coins & Block Coins
+      pickupCoins.forEach((pc) => {
+        if (pc.collected) return;
+        const px = pc.x - cameraX;
+        if (px < -20 || px > GAME_W + 20) return;
+
+        const bob = Math.sin(timeTick * 0.1 + pc.x) * 3;
+        const cw = Math.max(3, Math.abs(Math.cos(timeTick * 0.08)) * 12);
+        ctx.fillStyle = "#ffd000";
+        ctx.fillRect(px - cw / 2, pc.y - 9 + bob, cw, 18);
+        ctx.fillStyle = "#fff4a3";
+        ctx.fillRect(px - cw / 4, pc.y - 6 + bob, Math.max(1, cw / 2), 12);
+      });
+
       coins.forEach((c) => {
         ctx.save();
         ctx.translate(c.x - cameraX, c.y);
@@ -1793,6 +1618,13 @@
         ctx.textAlign = "center";
         ctx.fillText("+100", 0, -14);
         ctx.restore();
+      });
+
+      popups.forEach((p) => {
+        ctx.fillStyle = "#00f0ff";
+        ctx.font = "bold 9px 'Press Start 2P', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(p.text, p.x - cameraX, p.y);
       });
 
       // 6. Flagpole & Castle
@@ -1816,6 +1648,10 @@
         const cX = goalFlag.castleX - cameraX;
         ctx.fillStyle = "#1f0933";
         ctx.fillRect(cX, 200, 100, 100);
+        // Battlements
+        for (let b = 0; b < 5; b++) {
+          ctx.fillRect(cX + b * 22, 186, 12, 14);
+        }
         ctx.fillStyle = "#ff2a8d"; // Neon castle door
         ctx.fillRect(cX + 36, 250, 28, 50);
       }
@@ -1879,7 +1715,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     initArcadeGameCounters();
     initClickSparkles();
-    initMobileJumpButton();
     initResumeModal();
     initPlayableArcadeGame();
     initCRTToggle();
