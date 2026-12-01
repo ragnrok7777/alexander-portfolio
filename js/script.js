@@ -542,13 +542,13 @@
         spawnShootingPixel();
       }
 
-      // 3. Draw Stars (Subtle Champagne Gold & Crisp Slate)
+      // 3. Draw Stars (Subtle Champagne Gold & Crisp Slate / Warm Amber & Cobalt in Day Mode)
       stars.forEach((s) => {
         const alpha = 0.16 + Math.abs(Math.sin(time * s.twinkleRate + s.twinklePhase)) * 0.48;
         if (isLight) {
           ctx.fillStyle = s.isGold
-            ? `rgba(154, 109, 48, ${(alpha * 0.6).toFixed(2)})`
-            : `rgba(82, 82, 91, ${(alpha * 0.35).toFixed(2)})`;
+            ? `rgba(180, 83, 9, ${(alpha * 0.45).toFixed(2)})`
+            : `rgba(29, 78, 216, ${(alpha * 0.35).toFixed(2)})`;
         } else {
           ctx.fillStyle = s.isGold
             ? `rgba(212, 175, 122, ${alpha.toFixed(2)})`
@@ -566,7 +566,7 @@
           const py = sh.y - sh.vy * (i * 0.4);
 
           ctx.fillStyle = isLight
-            ? `rgba(154, 109, 48, ${trailAlpha})`
+            ? `rgba(180, 83, 9, ${trailAlpha})`
             : `rgba(212, 175, 122, ${trailAlpha})`;
 
           ctx.fillRect(
