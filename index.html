@@ -59,13 +59,6 @@
       </nav>
 
       <div class="header-actions">
-        <!-- Compact Mini-Game Launcher Pill -->
-        <button type="button" class="anime-pill-btn arcade-launch-trigger" id="hud-play-game-btn" title="Launch Mini-Game">
-          <span class="pill-dot"></span>
-          <span>Mini-Game</span>
-          <span class="mini-score-chip" id="hud-score-val">000000</span>
-        </button>
-
         <button type="button" class="anime-icon-btn" id="sfx-toggle" title="Toggle Anime UI Sound Effects">
           <span class="btn-text" id="sfx-toggle-text">SFX: ON</span>
         </button>
@@ -93,7 +86,7 @@
       <li><a href="#journey" class="drawer-link mobile-hud-link"><span>04</span>Story Arcs</a></li>
       <li><a href="#contact" class="drawer-link mobile-hud-link"><span>05</span>Send Transmission</a></li>
     </ul>
-    <p class="drawer-tip">Keys [1]–[5] jump chapters &bull; [G] opens mini-game</p>
+    <p class="drawer-tip">Keys [1]–[5] jump chapters</p>
   </nav>
 
   <main id="main-content">
@@ -197,8 +190,8 @@
                 <span class="spec-val">Python &amp; JS</span>
               </div>
               <div class="spec-cell">
-                <span class="spec-label">HIGH SCORE</span>
-                <span class="spec-val" id="card-coins-mirror"><span id="hud-coin-count">x 00</span> Coins</span>
+                <span class="spec-label">DEGREE</span>
+                <span class="spec-val">IMCA</span>
               </div>
             </div>
           </div>
@@ -673,62 +666,6 @@
             <span class="btn-bg"></span>
             <span class="btn-label">Copy Email</span>
           </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       PLAYABLE MINI-GAME MODAL (Optional Bonus Arcade)
-       ===================================================================== -->
-  <div class="arcade-cabinet-backdrop" id="arcade-cabinet-modal" aria-hidden="true" role="dialog" aria-labelledby="arcade-title">
-    <div class="arcade-cabinet-frame">
-      <div class="arcade-marquee">
-        <span class="arcade-marquee-star">🌸</span>
-        <span class="arcade-marquee-title" id="arcade-title">BONUS MINI-GAME // MARIO QUEST</span>
-        <span class="arcade-marquee-star">🌸</span>
-        <button type="button" class="arcade-cabinet-exit" id="arcade-exit-btn" title="Close (Esc)">&times; EXIT</button>
-      </div>
-
-      <div class="arcade-screen-container">
-        <canvas id="arcade-game-canvas" width="640" height="360" class="arcade-game-canvas"></canvas>
-
-        <div class="arcade-overlay" id="arcade-game-overlay" style="display: none;">
-          <h2 class="arcade-overlay-title" id="arcade-overlay-title">GAME OVER</h2>
-          <p class="arcade-overlay-score" id="arcade-overlay-score">FINAL SCORE: 000000</p>
-          <div class="arcade-overlay-actions">
-            <button type="button" class="anime-btn anime-btn-primary" id="arcade-restart-btn">
-              <span class="btn-bg"></span>
-              <span class="btn-label">Play Again</span>
-            </button>
-            <button type="button" class="anime-btn anime-btn-ghost" id="arcade-overlay-exit-btn">
-              <span class="btn-bg"></span>
-              <span class="btn-label">Exit</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="arcade-cabinet-dashboard">
-        <div class="arcade-instruction-strip">
-          <span>[A/D] or [←/→] Run</span>
-          <span class="strip-sep">•</span>
-          <span>[W/↑/Space] Jump</span>
-          <span class="strip-sep">•</span>
-          <span>Stomp Enemies &amp; Reach Flag</span>
-        </div>
-
-        <div class="arcade-mobile-touch-controls">
-          <div class="arcade-touch-dpad">
-            <button type="button" class="arcade-touch-btn" id="dpad-left" aria-label="Move Left">◄</button>
-            <button type="button" class="arcade-touch-btn" id="dpad-right" aria-label="Move Right">►</button>
-          </div>
-          <div class="arcade-touch-actions">
-            <button type="button" class="arcade-touch-btn arcade-touch-btn-jump" id="touch-jump" aria-label="Jump">
-              <span>A</span>
-              <small>JUMP</small>
-            </button>
-          </div>
         </div>
       </div>
     </div>
