@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v19" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v20" />
   <script>
     (function () {
       try {
@@ -29,14 +29,19 @@
   </script>
 </head>
 <body>
-  <!-- Drifting Sakura Petals Canvas -->
+  <!-- Full-Screen Character Atmospheric Backdrop (Only Active in Character Modes) -->
+  <div class="char-ambient-bg" id="char-ambient-bg" aria-hidden="true">
+    <img src="" alt="" class="char-ambient-img" id="char-ambient-img" />
+  </div>
+
+  <!-- Drifting Sakura Petals / Character Particles Canvas -->
   <canvas id="rpg-canvas" class="anime-canvas" aria-hidden="true"></canvas>
 
   <!-- Vertical Japanese Editorial Rail (Desktop Decoration) -->
   <div class="anime-side-rail" aria-hidden="true">
-    <span>アレクサンダー・ジョージ</span>
+    <span id="side-rail-jp">アレクサンダー・ジョージ</span>
     <span class="rail-line"></span>
-    <span>PORTFOLIO // 2026</span>
+    <span id="side-rail-sub">PORTFOLIO // 2026</span>
   </div>
 
   <!-- =====================================================================
@@ -49,7 +54,7 @@
         <span class="brand-seal" id="brand-seal" aria-hidden="true">印</span>
         <div class="brand-meta">
           <span class="brand-title">ALEXANDER</span>
-          <span class="brand-sub">FULL-STACK // 開発者</span>
+          <span class="brand-sub" id="brand-sub">FULL-STACK // 開発者</span>
         </div>
       </a>
 
@@ -871,6 +876,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v19"></script>
+  <script src="js/script.js?v=anime-v20"></script>
 </body>
 </html>

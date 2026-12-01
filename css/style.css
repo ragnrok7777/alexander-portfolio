@@ -93,6 +93,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   min-height: 100vh;
+  transition: background-color 0.45s ease, color 0.3s ease;
 }
 
 html[data-theme="light"] body {
@@ -101,12 +102,49 @@ html[data-theme="light"] body {
     radial-gradient(ellipse 55% 45% at 85% 20%, rgba(2, 132, 199, 0.06), transparent 70%);
 }
 
+/* Full-Screen Character Atmospheric Backdrop */
+.char-ambient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 58%, transparent 100%);
+}
+
+html[data-character="naruto"] .char-ambient-bg,
+html[data-character="phantom"] .char-ambient-bg,
+html[data-character="sage"] .char-ambient-bg {
+  opacity: 1;
+}
+
+.char-ambient-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0.28;
+  filter: saturate(1.18) contrast(1.06);
+  transform: scale(1.03);
+  transition: opacity 0.45s ease, transform 0.8s ease;
+}
+
+html[data-theme="light"] .char-ambient-img {
+  opacity: 0.16;
+}
+
 .anime-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
 }
 
@@ -2102,48 +2140,53 @@ html[data-theme="light"] .anime-frame-card:hover {
    16. Full Naruto Interface Mode & Rasengan Jutsu Animation
    -------------------------------------------------------------------------- */
 html[data-character="naruto"] {
-  --bg: #0f0704;
-  --bg-elevated: #1a0d07;
-  --surface: rgba(28, 14, 8, 0.88);
-  --surface-solid: #1e1009;
-  --surface-hover: #2d160b;
-  --glass: rgba(15, 7, 4, 0.9);
+  --bg: #1e0b04;
+  --bg-elevated: #2e1207;
+  --surface: rgba(46, 17, 6, 0.86);
+  --surface-solid: #2b1106;
+  --surface-hover: #3d180a;
+  --glass: rgba(26, 9, 3, 0.9);
 
   --accent: #ff6b1a;
-  --accent-soft: rgba(255, 107, 26, 0.16);
+  --accent-soft: rgba(255, 107, 26, 0.22);
   --accent-2: #38bdf8;
-  --accent-2-soft: rgba(56, 189, 248, 0.16);
+  --accent-2-soft: rgba(56, 189, 248, 0.2);
   --gold: #fbbf24;
-  --border: rgba(255, 140, 66, 0.22);
-  --border-strong: rgba(255, 107, 26, 0.56);
+  --border: rgba(255, 140, 66, 0.28);
+  --border-strong: rgba(255, 107, 26, 0.65);
 }
 
 html[data-character="naruto"] body {
   background-image:
-    radial-gradient(ellipse 68% 48% at 14% 10%, rgba(255, 107, 26, 0.16), transparent 70%),
-    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(56, 189, 248, 0.12), transparent 70%);
+    radial-gradient(ellipse 75% 55% at 12% 10%, rgba(255, 107, 26, 0.28), transparent 72%),
+    radial-gradient(ellipse 62% 48% at 88% 20%, rgba(56, 189, 248, 0.2), transparent 70%);
+}
+
+html[data-character="naruto"] .anime-header {
+  border-bottom: 1.5px solid rgba(255, 107, 26, 0.65);
+  box-shadow: 0 6px 28px rgba(255, 107, 26, 0.2);
 }
 
 html[data-theme="light"][data-character="naruto"] {
-  --bg: #fff8f1;
-  --bg-elevated: #ffedd5;
-  --surface: #ffffff;
+  --bg: #fff2e2;
+  --bg-elevated: #ffe0bd;
+  --surface: rgba(255, 255, 255, 0.92);
   --surface-solid: #ffffff;
-  --surface-hover: #fff3e6;
-  --glass: rgba(255, 248, 241, 0.94);
+  --surface-hover: #ffedd5;
+  --glass: rgba(255, 242, 226, 0.94);
 
   --accent: #ea580c;
-  --accent-soft: rgba(234, 88, 12, 0.12);
+  --accent-soft: rgba(234, 88, 12, 0.14);
   --accent-2: #0284c7;
-  --accent-2-soft: rgba(2, 132, 199, 0.12);
-  --border: rgba(234, 88, 12, 0.2);
-  --border-strong: rgba(234, 88, 12, 0.48);
+  --accent-2-soft: rgba(2, 132, 199, 0.14);
+  --border: rgba(234, 88, 12, 0.24);
+  --border-strong: rgba(234, 88, 12, 0.55);
 }
 
 html[data-theme="light"][data-character="naruto"] body {
   background-image:
-    radial-gradient(ellipse 68% 48% at 14% 10%, rgba(234, 88, 12, 0.09), transparent 70%),
-    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(2, 132, 199, 0.08), transparent 70%);
+    radial-gradient(ellipse 72% 52% at 14% 10%, rgba(234, 88, 12, 0.16), transparent 70%),
+    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(2, 132, 199, 0.12), transparent 70%);
 }
 
 html[data-character="naruto"] .brand-seal {
@@ -2482,48 +2525,53 @@ main.rasengan-shake {
    17. Full Luffy (Gear 5 Sun God Nika) Mode & Bajrang Gun Animation
    -------------------------------------------------------------------------- */
 html[data-character="phantom"] {
-  --bg: #070614;
-  --bg-elevated: #110f24;
-  --surface: rgba(19, 17, 40, 0.88);
-  --surface-solid: #14122b;
-  --surface-hover: #1e1a3d;
-  --glass: rgba(7, 6, 20, 0.9);
+  --bg: #160e36;
+  --bg-elevated: #211552;
+  --surface: rgba(31, 20, 74, 0.86);
+  --surface-solid: #1e1347;
+  --surface-hover: #2d1e6b;
+  --glass: rgba(18, 11, 44, 0.9);
 
   --accent: #c084fc;
-  --accent-soft: rgba(192, 132, 252, 0.16);
+  --accent-soft: rgba(192, 132, 252, 0.22);
   --accent-2: #ef4444;
-  --accent-2-soft: rgba(239, 68, 68, 0.15);
+  --accent-2-soft: rgba(239, 68, 68, 0.2);
   --gold: #fbbf24;
-  --border: rgba(248, 250, 252, 0.18);
-  --border-strong: rgba(192, 132, 252, 0.52);
+  --border: rgba(248, 250, 252, 0.26);
+  --border-strong: rgba(248, 250, 252, 0.58);
 }
 
 html[data-character="phantom"] body {
   background-image:
-    radial-gradient(ellipse 68% 48% at 15% 10%, rgba(192, 132, 252, 0.16), transparent 70%),
-    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(239, 68, 68, 0.13), transparent 70%);
+    radial-gradient(ellipse 75% 55% at 14% 10%, rgba(192, 132, 252, 0.3), transparent 72%),
+    radial-gradient(ellipse 62% 48% at 88% 20%, rgba(239, 68, 68, 0.22), transparent 70%);
+}
+
+html[data-character="phantom"] .anime-header {
+  border-bottom: 1.5px solid rgba(248, 250, 252, 0.55);
+  box-shadow: 0 6px 28px rgba(192, 132, 252, 0.24);
 }
 
 html[data-theme="light"][data-character="phantom"] {
-  --bg: #f8f7ff;
-  --bg-elevated: #ede9fe;
-  --surface: #ffffff;
+  --bg: #f1ebff;
+  --bg-elevated: #e4d8ff;
+  --surface: rgba(255, 255, 255, 0.94);
   --surface-solid: #ffffff;
   --surface-hover: #f3e8ff;
-  --glass: rgba(248, 247, 255, 0.94);
+  --glass: rgba(241, 235, 255, 0.94);
 
   --accent: #9333ea;
-  --accent-soft: rgba(147, 51, 234, 0.12);
+  --accent-soft: rgba(147, 51, 234, 0.14);
   --accent-2: #dc2626;
-  --accent-2-soft: rgba(220, 38, 38, 0.12);
-  --border: rgba(147, 51, 234, 0.2);
-  --border-strong: rgba(147, 51, 234, 0.48);
+  --accent-2-soft: rgba(220, 38, 38, 0.14);
+  --border: rgba(147, 51, 234, 0.24);
+  --border-strong: rgba(147, 51, 234, 0.55);
 }
 
 html[data-theme="light"][data-character="phantom"] body {
   background-image:
-    radial-gradient(ellipse 68% 48% at 15% 10%, rgba(147, 51, 234, 0.08), transparent 70%),
-    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(220, 38, 38, 0.07), transparent 70%);
+    radial-gradient(ellipse 72% 52% at 14% 10%, rgba(147, 51, 234, 0.14), transparent 70%),
+    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(220, 38, 38, 0.12), transparent 70%);
 }
 
 html[data-character="phantom"] .brand-seal {
@@ -2761,48 +2809,53 @@ html[data-character="phantom"] .luffy-hero-stage {
    18. Full Tanjiro (Hinokami Kagura & Water Breathing) Mode & Slash FX
    -------------------------------------------------------------------------- */
 html[data-character="sage"] {
-  --bg: #050c09;
-  --bg-elevated: #0a1712;
-  --surface: rgba(11, 24, 19, 0.88);
-  --surface-solid: #0d1d17;
-  --surface-hover: #132a21;
-  --glass: rgba(5, 12, 9, 0.9);
+  --bg: #072219;
+  --bg-elevated: #0d3326;
+  --surface: rgba(12, 46, 35, 0.86);
+  --surface-solid: #0c2e23;
+  --surface-hover: #144434;
+  --glass: rgba(6, 26, 19, 0.9);
 
   --accent: #10b981;
-  --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent-soft: rgba(16, 185, 129, 0.22);
   --accent-2: #ef4444;
-  --accent-2-soft: rgba(239, 68, 68, 0.15);
+  --accent-2-soft: rgba(239, 68, 68, 0.2);
   --gold: #f59e0b;
-  --border: rgba(16, 185, 129, 0.22);
-  --border-strong: rgba(16, 185, 129, 0.52);
+  --border: rgba(16, 185, 129, 0.28);
+  --border-strong: rgba(16, 185, 129, 0.6);
 }
 
 html[data-character="sage"] body {
   background-image:
-    radial-gradient(ellipse 68% 48% at 14% 10%, rgba(16, 185, 129, 0.16), transparent 70%),
-    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(239, 68, 68, 0.14), transparent 70%);
+    radial-gradient(ellipse 75% 55% at 14% 10%, rgba(16, 185, 129, 0.28), transparent 72%),
+    radial-gradient(ellipse 62% 48% at 86% 20%, rgba(239, 68, 68, 0.22), transparent 70%);
+}
+
+html[data-character="sage"] .anime-header {
+  border-bottom: 1.5px solid rgba(16, 185, 129, 0.62);
+  box-shadow: 0 6px 28px rgba(239, 68, 68, 0.18);
 }
 
 html[data-theme="light"][data-character="sage"] {
-  --bg: #f3fbf7;
-  --bg-elevated: #dcfce7;
-  --surface: #ffffff;
+  --bg: #e7faf0;
+  --bg-elevated: #cef4df;
+  --surface: rgba(255, 255, 255, 0.92);
   --surface-solid: #ffffff;
-  --surface-hover: #ecfdf5;
-  --glass: rgba(243, 251, 247, 0.94);
+  --surface-hover: #dcfce7;
+  --glass: rgba(231, 250, 240, 0.94);
 
   --accent: #059669;
-  --accent-soft: rgba(5, 150, 105, 0.12);
+  --accent-soft: rgba(5, 150, 105, 0.14);
   --accent-2: #dc2626;
-  --accent-2-soft: rgba(220, 38, 38, 0.12);
-  --border: rgba(5, 150, 105, 0.2);
-  --border-strong: rgba(5, 150, 105, 0.48);
+  --accent-2-soft: rgba(220, 38, 38, 0.14);
+  --border: rgba(5, 150, 105, 0.24);
+  --border-strong: rgba(5, 150, 105, 0.55);
 }
 
 html[data-theme="light"][data-character="sage"] body {
   background-image:
-    radial-gradient(ellipse 68% 48% at 14% 10%, rgba(5, 150, 105, 0.08), transparent 70%),
-    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(220, 38, 38, 0.07), transparent 70%);
+    radial-gradient(ellipse 72% 52% at 14% 10%, rgba(5, 150, 105, 0.14), transparent 70%),
+    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(220, 38, 38, 0.12), transparent 70%);
 }
 
 html[data-character="sage"] .brand-seal {

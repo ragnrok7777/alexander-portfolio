@@ -1761,46 +1761,90 @@
       studio: {
         name: "Default",
         seal: "印",
+        brandSub: "FULL-STACK // 開発者",
+        railJp: "アレクサンダー・ジョージ",
         epPill: "EPISODE 01",
         epJp: "オープニング — FULL-STACK ARCHITECT",
         code: "ID // AG-021",
         status: "● OPEN TO COLLAB",
         role: "IMCA & Full-Stack",
         speaker: "ALEXANDER GEORGE",
-        quote: '"I\'m an IMCA student building clean full-stack web apps, intelligent bots, and expressive digital interfaces with Python, Flask, and modern JavaScript."'
+        quote: '"I\'m an IMCA student building clean full-stack web apps, intelligent bots, and expressive digital interfaces with Python, Flask, and modern JavaScript."',
+        ambientImg: "",
+        sectionTags: [
+          "01 // 人物紹介 — CHARACTER FILE",
+          "02 // 技術一覧 — ARSENAL",
+          "03 // 作品集 — FEATURED EPISODES",
+          "04 // 物語 — STORY ARCS",
+          "05 // お問い合わせ — TRANSMISSION"
+        ],
+        footerJp: "つづく — TO BE CONTINUED"
       },
       naruto: {
         name: "Naruto",
         seal: "火",
+        brandSub: "HOKAGE EDITION // 火影",
+        railJp: "うずまきナルト // KONOHA",
         epPill: "SEVENTH HOKAGE",
         epJp: "木ノ葉隠れの里 — HIDDEN LEAF CHAKRA MODE",
         code: "KONOHA // 7TH HOKAGE",
         status: "● WILL OF FIRE ACTIVE",
         role: "Kurama Full-Stack",
         speaker: "NARUTO UZUMAKI // 七代目火影",
-        quote: '"I never go back on my word—that\'s my nindo! Crafting resilient full-stack web apps, blazing APIs, and Rasengan-powered motion UI with relentless energy."'
+        quote: '"I never go back on my word—that\'s my nindo! Crafting resilient full-stack web apps, blazing APIs, and Rasengan-powered motion UI with relentless energy."',
+        ambientImg: "assets/images/naruto.avif",
+        sectionTags: [
+          "01 // 忍道 — SHINOBI DEVELOPER FILE",
+          "02 // 忍術 — CHAKRA TECH ARSENAL",
+          "03 // 任務 — S-RANK MISSIONS",
+          "04 // 火影の道 — HOKAGE JOURNEY",
+          "05 // 暗号通信 — KONOHA DISPATCH"
+        ],
+        footerJp: "火の意志 — THE WILL OF FIRE BURNS ON"
       },
       phantom: {
         name: "Luffy",
         seal: "麦",
+        brandSub: "SUN GOD NIKA // 太陽の神",
+        railJp: "モンキー・D・ルフィ // GEAR 5",
         epPill: "GEAR FIFTH // NIKA",
         epJp: "解放のドラム — DRUMS OF LIBERATION",
         code: "BOUNTY // 3,000,000,000",
         status: "● DRUMS OF LIBERATION",
         role: "Sun God Full-Stack",
         speaker: "MONKEY D. LUFFY // JOY BOY",
-        quote: '"Shishishi! As long as I\'m alive, there are infinite possibilities! Crafting liberating web apps, fearless AI bots, and elastic 60fps motion that feels free!"'
+        quote: '"Shishishi! As long as I\'m alive, there are infinite possibilities! Crafting liberating web apps, fearless AI bots, and elastic 60fps motion that feels free!"',
+        ambientImg: "assets/images/lufy.avif",
+        sectionTags: [
+          "01 // 麦わらの一味 — CAPTAIN FILE",
+          "02 // 悪魔の実 — NIKA TECH POWERS",
+          "03 // 新世界 — GRAND LINE VOYAGES",
+          "04 // 航海日誌 — CAPTAIN'S LOGBOOK",
+          "05 // 電伝虫 — DEN DEN MUSHI CALL"
+        ],
+        footerJp: "自由の海へ — TOWARD THE SEA OF FREEDOM"
       },
       sage: {
         name: "Tanjiro",
         seal: "滅",
+        brandSub: "HINOKAMI KAGURA // 日の呼吸",
+        railJp: "竈門炭治郎 // 鬼殺隊",
         epPill: "HINOKAMI KAGURA",
         epJp: "日の呼吸・水の呼吸 — SUN & WATER BREATHING",
         code: "RANK // SUN SLAYER",
         status: "● TOTAL CONCENTRATION",
         role: "Sun & Water Full-Stack",
         speaker: "TANJIRO KAMADO // 竈門炭治郎",
-        quote: '"No matter the challenge, focus every breath! Crafting sharp full-stack systems with the fluidity of Water Breathing and the solar intensity of Hinokami Kagura."'
+        quote: '"No matter the challenge, focus every breath! Crafting sharp full-stack systems with the fluidity of Water Breathing and the solar intensity of Hinokami Kagura."',
+        ambientImg: "assets/images/tanjiro.jpg",
+        sectionTags: [
+          "01 // 隊士記録 — SLAYER PROFILE",
+          "02 // 全集中 — BREATHING ARSENAL",
+          "03 // 鬼殺任務 — FORGED BLADES",
+          "04 // 修行記録 — FINAL SELECTION ARCS",
+          "05 // 鎹鴉 — KASUGAI CROW DISPATCH"
+        ],
+        footerJp: "心を燃やせ — SET YOUR HEART ABLAZE"
       }
     };
 
@@ -1825,6 +1869,9 @@
       }
 
       const sealEl = document.getElementById("brand-seal");
+      const brandSubEl = document.getElementById("brand-sub");
+      const railJpEl = document.getElementById("side-rail-jp");
+      const ambientImgEl = document.getElementById("char-ambient-img");
       const epPillEl = document.getElementById("ep-pill");
       const epJpEl = document.getElementById("ep-jp");
       const codeEl = document.getElementById("hero-frame-code");
@@ -1833,8 +1880,19 @@
       const speakerEl = document.getElementById("vn-speaker");
       const typeEl = document.getElementById("typewriter-text");
       const hudText = hudBtn?.querySelector(".btn-text");
+      const sectionTagEls = document.querySelectorAll(".section-tag");
+      const footerJpEl = document.querySelector(".footer-jp");
 
       if (sealEl) sealEl.textContent = cfg.seal;
+      if (brandSubEl) brandSubEl.textContent = cfg.brandSub;
+      if (railJpEl) railJpEl.textContent = cfg.railJp;
+      if (ambientImgEl) {
+        if (cfg.ambientImg) {
+          ambientImgEl.src = cfg.ambientImg;
+        } else {
+          ambientImgEl.removeAttribute("src");
+        }
+      }
       if (epPillEl) epPillEl.textContent = cfg.epPill;
       if (epJpEl) epJpEl.textContent = cfg.epJp;
       if (codeEl) codeEl.textContent = cfg.code;
@@ -1842,6 +1900,13 @@
       if (roleEl) roleEl.textContent = cfg.role;
       if (speakerEl) speakerEl.textContent = cfg.speaker;
       if (hudText) hudText.textContent = `${cfg.seal} Character`;
+      if (footerJpEl) footerJpEl.textContent = cfg.footerJp;
+
+      sectionTagEls.forEach((tagEl, idx) => {
+        if (cfg.sectionTags[idx]) {
+          tagEl.textContent = cfg.sectionTags[idx];
+        }
+      });
 
       // Toggle Naruto-exclusive UI
       if (heroRasenganBtn) heroRasenganBtn.hidden = !isNaruto;
