@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v18" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v19" />
   <script>
     (function () {
       try {
@@ -73,6 +73,11 @@
         <button type="button" class="anime-icon-btn luffy-only-btn" id="hud-luffy-btn" title="Gear 5: Bajrang Gun [R]" hidden>
           <span class="luffy-mini-cloud" aria-hidden="true"></span>
           <span class="btn-text">Gear 5</span>
+        </button>
+
+        <button type="button" class="anime-icon-btn tanjiro-only-btn" id="hud-tanjiro-btn" title="Hinokami Kagura [R]" hidden>
+          <span class="tanjiro-mini-flame" aria-hidden="true"></span>
+          <span class="btn-text">Hinokami</span>
         </button>
 
         <button type="button" class="anime-icon-btn character-select-trigger" id="hud-character-btn" title="Choose Your Character">
@@ -149,6 +154,10 @@
               <span class="btn-bg"></span>
               <span class="btn-label">⚡ Gear 5: Bajrang Gun</span>
             </button>
+            <button type="button" class="anime-btn anime-btn-tanjiro tanjiro-only-btn" id="hero-tanjiro-btn" hidden>
+              <span class="btn-bg"></span>
+              <span class="btn-label">🔥 Hinokami Kagura</span>
+            </button>
             <button type="button" class="anime-btn anime-btn-ghost character-select-trigger" id="character-open-btn">
               <span class="btn-bg"></span>
               <span class="btn-label">Choose Your Character</span>
@@ -183,6 +192,11 @@
                 <img src="assets/images/lufy.avif" alt="Monkey D. Luffy Gear 5 Nika" class="luffy-hero-img" />
                 <div class="luffy-cloud-halo" aria-hidden="true"></div>
                 <div class="luffy-stage-badge">太陽の神ニカ // GEAR 5</div>
+              </div>
+              <div class="tanjiro-hero-stage" id="tanjiro-hero-stage" hidden>
+                <img src="assets/images/tanjiro.jpg" alt="Tanjiro Kamado Hinokami Kagura" class="tanjiro-hero-img" />
+                <div class="tanjiro-breath-ring" aria-hidden="true"></div>
+                <div class="tanjiro-stage-badge">ヒノカミ神楽 // SUN BREATHING</div>
               </div>
               <svg viewBox="0 0 360 220" class="anime-hero-svg" id="default-hero-svg" aria-hidden="true">
                 <defs>
@@ -819,6 +833,20 @@
     </div>
   </div>
 
+  <!-- Fullscreen Tanjiro Hinokami Kagura Solar Slash Stage -->
+  <div class="tanjiro-stage" id="tanjiro-stage" aria-hidden="true">
+    <canvas id="tanjiro-canvas" class="rasengan-canvas"></canvas>
+    <div class="rasengan-core-wrap">
+      <div class="rasengan-shockwave"></div>
+      <div class="tanjiro-sun-ring"></div>
+      <div class="tanjiro-flame-orb"></div>
+      <div class="rasengan-caption">
+        <span class="rasengan-jp">ヒノカミ神楽 // 円舞</span>
+        <span class="rasengan-en">HINOKAMI KAGURA!</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="anime-toast" id="rpg-toast" role="status" aria-live="polite">
     <span id="toast-message">System Ready</span>
@@ -843,6 +871,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v18"></script>
+  <script src="js/script.js?v=anime-v19"></script>
 </body>
 </html>

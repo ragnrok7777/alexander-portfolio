@@ -215,6 +215,76 @@
     } catch (e) {}
   }
 
+  // Tanjiro Nichirin Katana Draw + Water-to-Hinokami Solar Flame Slash SFX
+  function playTanjiroHinokamiSFX() {
+    if (!sfxEnabled) return;
+    try {
+      initAudioContext();
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+
+      // 1. Metallic Nichirin katana draw shimmer (0.00s - 0.55s)
+      const bladeOsc = audioCtx.createOscillator();
+      const bladeGain = audioCtx.createGain();
+      bladeOsc.type = "triangle";
+      bladeOsc.frequency.setValueAtTime(1650, now);
+      bladeOsc.frequency.exponentialRampToValueAtTime(2480, now + 0.35);
+      bladeGain.gain.setValueAtTime(0.01, now);
+      bladeGain.gain.linearRampToValueAtTime(0.11, now + 0.08);
+      bladeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+      bladeOsc.connect(bladeGain);
+      bladeGain.connect(masterGain);
+      bladeOsc.start(now);
+      bladeOsc.stop(now + 0.68);
+
+      // 2. Total Concentration inhale & roaring solar flame whoosh (filtered noise)
+      const bufferSize = Math.floor(audioCtx.sampleRate * 1.45);
+      const noiseBuf = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const noiseSrc = audioCtx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.value = 2.4;
+      filter.frequency.setValueAtTime(360, now);
+      filter.frequency.exponentialRampToValueAtTime(1850, now + 0.88);
+      filter.frequency.exponentialRampToValueAtTime(280, now + 1.4);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.01, now);
+      noiseGain.gain.linearRampToValueAtTime(0.24, now + 0.85);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.42);
+
+      noiseSrc.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      noiseSrc.start(now);
+      noiseSrc.stop(now + 1.44);
+
+      // 3. Sharp Sun-Flame slash strike at 0.90s + Japanese Yo-scale chord
+      const strikeOsc = audioCtx.createOscillator();
+      const strikeGain = audioCtx.createGain();
+      strikeOsc.type = "sine";
+      strikeOsc.frequency.setValueAtTime(165, now + 0.9);
+      strikeOsc.frequency.exponentialRampToValueAtTime(44, now + 1.45);
+      strikeGain.gain.setValueAtTime(0.001, now + 0.9);
+      strikeGain.gain.linearRampToValueAtTime(0.36, now + 0.92);
+      strikeGain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+      strikeOsc.connect(strikeGain);
+      strikeGain.connect(masterGain);
+      strikeOsc.start(now + 0.9);
+      strikeOsc.stop(now + 1.52);
+
+      const kaguraChord = [587.33, 659.25, 880.0, 1174.66]; // D5 E5 A5 D6
+      kaguraChord.forEach((f, idx) => {
+        playAnimeTone(f, 0.4, 0.09, "sine", 0.9 + idx * 0.04);
+      });
+    } catch (e) {}
+  }
+
   /* ------------------------------------------------------------------------
      Original Anime City-Pop / Lo-Fi Synth Soundtrack
      4 Layers: Rhodes Maj7 Chords + Bell/Flute Melody + Sub Bass + Soft Groove
@@ -686,13 +756,13 @@
         studio: "255, 117, 143",
         naruto: idx % 4 === 0 ? "56, 189, 248" : "255, 128, 36",
         phantom: idx % 4 === 0 ? "239, 68, 68" : "248, 250, 252",
-        sage: "52, 211, 153"
+        sage: idx % 3 === 0 ? "45, 212, 191" : idx % 2 === 0 ? "239, 68, 68" : "245, 158, 11"
       }[charId] || "255, 117, 143";
       let lightRgb = {
         studio: "225, 29, 72",
         naruto: idx % 4 === 0 ? "2, 132, 199" : "234, 88, 12",
         phantom: idx % 4 === 0 ? "220, 38, 38" : "147, 51, 234",
-        sage: "5, 150, 105"
+        sage: idx % 3 === 0 ? "5, 150, 105" : "220, 38, 38"
       }[charId] || "225, 29, 72";
 
       ctx.save();
@@ -713,6 +783,15 @@
         ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
         ctx.arc(p.size * 0.45, 1, p.size * 0.45, 0, Math.PI * 2);
         ctx.fill();
+      } else if (charId === "sage") {
+        // Hinokami Kagura solar spark / Water Breathing droplet
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.lineTo(p.size * 0.52, 0);
+        ctx.lineTo(0, p.size * 0.95);
+        ctx.lineTo(-p.size * 0.52, 0);
+        ctx.closePath();
+        ctx.fill();
       } else {
         ctx.beginPath();
         ctx.moveTo(0, -p.size);
@@ -729,7 +808,7 @@
       if (!document.hidden) {
         const isLight = document.documentElement.getAttribute("data-theme") === "light";
         const charId = document.documentElement.getAttribute("data-character") || "studio";
-        const risesUp = charId === "naruto" || charId === "phantom";
+        const risesUp = charId === "naruto" || charId === "phantom" || charId === "sage";
         petals.forEach((p, idx) => {
           p.swayPhase += p.swaySpeed;
           p.x += (risesUp ? -p.vx * 0.6 : p.vx) + Math.sin(p.swayPhase) * 0.4;
@@ -1512,6 +1591,153 @@
   }
 
   /* ------------------------------------------------------------------------
+     Tanjiro Hinokami Kagura & Water Breathing Slash Animation Engine
+     ------------------------------------------------------------------------ */
+  let triggerTanjiroFn = null;
+
+  function initTanjiroJutsu() {
+    const stage = document.getElementById("tanjiro-stage");
+    const canvas = document.getElementById("tanjiro-canvas");
+    const heroBtn = document.getElementById("hero-tanjiro-btn");
+    const hudBtn = document.getElementById("hud-tanjiro-btn");
+    const mainEl = document.getElementById("main-content");
+    if (!stage || !canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    let animId = null;
+    let timeoutId = null;
+    let isRunning = false;
+
+    function launchHinokami() {
+      if (isRunning) return;
+      isRunning = true;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+
+      stage.classList.remove("is-active");
+      void stage.offsetWidth;
+      stage.classList.add("is-active");
+
+      playTanjiroHinokamiSFX();
+
+      // Fiery solar embers + turquoise water droplets
+      const sparks = Array.from({ length: 72 }, (_, i) => ({
+        angle: (Math.PI * 2 * i) / 72 + Math.random() * 0.4,
+        radius: 140 + Math.random() * 240,
+        size: 2.2 + Math.random() * 4.5,
+        color: i % 5 === 0 ? "#2dd4bf" : i % 3 === 0 ? "#fef08a" : i % 2 === 0 ? "#f97316" : "#ef4444"
+      }));
+
+      const startTime = performance.now();
+      let shook = false;
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / 1850);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Sweeping Water Breathing arc -> Hinokami Kagura circular flame slashes
+        const slashPhase = Math.min(1, elapsed / 920);
+        if (elapsed < 1350) {
+          ctx.save();
+          // Outer Water-Breathing turquoise slash trail
+          ctx.strokeStyle = elapsed < 650 ? "rgba(45, 212, 191, 0.85)" : "rgba(249, 115, 22, 0.9)";
+          ctx.lineWidth = 8 * (1 - progress * 0.6);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          const aStart = -Math.PI * 0.8 + slashPhase * 1.4;
+          const aEnd = aStart + Math.PI * 1.15;
+          ctx.arc(cx, cy, 170 + progress * 110, aStart, aEnd);
+          ctx.stroke();
+
+          // Inner blazing Hinokami crimson-gold blade arc
+          ctx.strokeStyle = "#fef08a";
+          ctx.shadowColor = "#ef4444";
+          ctx.shadowBlur = 18;
+          ctx.lineWidth = 5 * (1 - progress * 0.5);
+          ctx.beginPath();
+          const bStart = Math.PI * 0.2 - slashPhase * 1.8;
+          ctx.arc(cx, cy, 125 + progress * 90, bStart, bStart + Math.PI * 1.2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (elapsed >= 900 && !shook && mainEl) {
+          shook = true;
+          mainEl.classList.remove("rasengan-shake");
+          void mainEl.offsetWidth;
+          mainEl.classList.add("rasengan-shake");
+        }
+
+        sparks.forEach((s) => {
+          ctx.save();
+          if (elapsed < 900) {
+            const t = elapsed / 900;
+            const px = cx + Math.cos(s.angle + t * 3.1) * (s.radius * (1 - t * 0.72));
+            const py = cy + Math.sin(s.angle + t * 3.1) * (s.radius * (1 - t * 0.72));
+            ctx.fillStyle = s.color;
+            ctx.globalAlpha = 0.35 + t * 0.65;
+            ctx.beginPath();
+            ctx.arc(px, py, s.size * 0.75, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const bt = (elapsed - 900) / 950;
+            const px = cx + Math.cos(s.angle + 1.2) * (32 + bt * 580);
+            const py = cy + Math.sin(s.angle + 1.2) * (32 + bt * 580);
+            ctx.fillStyle = s.color;
+            ctx.globalAlpha = Math.max(0, 1 - bt * 1.15);
+            ctx.beginPath();
+            ctx.arc(px, py, s.size * (1.3 - bt * 0.55), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        if (progress < 1) {
+          animId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      if (animId) cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(frame);
+
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        stage.classList.remove("is-active");
+        if (mainEl) mainEl.classList.remove("rasengan-shake");
+        isRunning = false;
+      }, 1860);
+    }
+
+    triggerTanjiroFn = launchHinokami;
+
+    [heroBtn, hudBtn].forEach((btn) => {
+      if (btn) {
+        btn.addEventListener("click", (e) => {
+          const rect = btn.getBoundingClientRect();
+          createClickSparkles(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
+          launchHinokami();
+        });
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector(".anime-modal-backdrop.is-open")) return;
+      if ((e.key === "r" || e.key === "R") && document.documentElement.getAttribute("data-character") === "sage") {
+        e.preventDefault();
+        launchHinokami();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Choose Your Character Persona Selector
      ------------------------------------------------------------------------ */
   function initCharacterSelector() {
@@ -1525,6 +1751,9 @@
     const heroLuffyBtn = document.getElementById("hero-luffy-btn");
     const hudLuffyBtn = document.getElementById("hud-luffy-btn");
     const luffyStage = document.getElementById("luffy-hero-stage");
+    const heroTanjiroBtn = document.getElementById("hero-tanjiro-btn");
+    const hudTanjiroBtn = document.getElementById("hud-tanjiro-btn");
+    const tanjiroStage = document.getElementById("tanjiro-hero-stage");
     const triggers = document.querySelectorAll(".character-select-trigger");
     const cards = document.querySelectorAll(".character-card[data-character-choice]");
 
@@ -1564,14 +1793,14 @@
       },
       sage: {
         name: "Tanjiro",
-        seal: "風",
-        epPill: "HINOKAMI",
-        epJp: "鬼殺隊 — MOTION & UI CRAFTSMAN",
-        code: "ID // AG-TANJIRO",
-        status: "● WATER & FLAME",
-        role: "Motion & UI Sage",
-        speaker: "ALEXANDER // TANJIRO",
-        quote: '"Obsessed with silky-smooth 60fps UI choreography, minimal architecture, and clean Python-to-JavaScript craftsmanship from database to browser."'
+        seal: "滅",
+        epPill: "HINOKAMI KAGURA",
+        epJp: "日の呼吸・水の呼吸 — SUN & WATER BREATHING",
+        code: "RANK // SUN SLAYER",
+        status: "● TOTAL CONCENTRATION",
+        role: "Sun & Water Full-Stack",
+        speaker: "TANJIRO KAMADO // 竈門炭治郎",
+        quote: '"No matter the challenge, focus every breath! Crafting sharp full-stack systems with the fluidity of Water Breathing and the solar intensity of Hinokami Kagura."'
       }
     };
 
@@ -1581,6 +1810,7 @@
       const cfg = CHARACTERS[key];
       const isNaruto = key === "naruto";
       const isLuffy = key === "phantom";
+      const isTanjiro = key === "sage";
 
       if (key === "studio") {
         document.documentElement.removeAttribute("data-character");
@@ -1623,6 +1853,11 @@
       if (hudLuffyBtn) hudLuffyBtn.hidden = !isLuffy;
       if (luffyStage) luffyStage.hidden = !isLuffy;
 
+      // Toggle Tanjiro-exclusive UI
+      if (heroTanjiroBtn) heroTanjiroBtn.hidden = !isTanjiro;
+      if (hudTanjiroBtn) hudTanjiroBtn.hidden = !isTanjiro;
+      if (tanjiroStage) tanjiroStage.hidden = !isTanjiro;
+
       if (typeEl) {
         if (animate) {
           runTypewriter(cfg.quote);
@@ -1645,6 +1880,9 @@
         } else if (isLuffy && triggerLuffyFn) {
           triggerLuffyFn();
           showToast("GEAR 5 NIKA ACTIVATED // PRESS [R] OR GEAR 5!");
+        } else if (isTanjiro && triggerTanjiroFn) {
+          triggerTanjiroFn();
+          showToast("HINOKAMI KAGURA ACTIVATED // PRESS [R] OR HINOKAMI!");
         } else {
           playAnimeSuccess();
           showToast(key === "studio" ? "THEME // DEFAULT ANIME STUDIO" : `CHARACTER // ${cfg.name.toUpperCase()}`);
@@ -1720,6 +1958,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     initRasenganJutsu();
     initLuffyJutsu();
+    initTanjiroJutsu();
     initCharacterSelector();
     initNavMotion();
     initHeroCardTilt();
