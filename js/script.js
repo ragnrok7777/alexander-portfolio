@@ -872,9 +872,180 @@
   }
 
   /* ------------------------------------------------------------------------
+     Anime Navigation Spring Slider, Scroll-Spy & Progress Motion
+     ------------------------------------------------------------------------ */
+  function initNavMotion() {
+    const header = document.getElementById("hud-header");
+    const progressBar = document.getElementById("scroll-progress");
+    const navList = document.getElementById("nav-list");
+    const slider = document.getElementById("nav-slider");
+    const navLinks = Array.from(document.querySelectorAll(".nav-list .nav-link"));
+
+    function moveSliderTo(el) {
+      if (!navList || !slider) return;
+      if (!el) {
+        slider.style.opacity = "0";
+        return;
+      }
+      const listRect = navList.getBoundingClientRect();
+      const itemRect = el.getBoundingClientRect();
+      const leftOffset = itemRect.left - listRect.left - navList.clientLeft;
+      slider.style.width = `${itemRect.width}px`;
+      slider.style.transform = `translateX(${leftOffset}px)`;
+      slider.style.opacity = "1";
+    }
+
+    function setActiveLink(id) {
+      let matched = null;
+      navLinks.forEach((link) => {
+        const isMatch = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("is-active", isMatch);
+        if (isMatch) matched = link;
+      });
+      moveSliderTo(matched);
+    }
+
+    if (navList && navLinks.length) {
+      navLinks.forEach((link) => {
+        link.addEventListener("mouseenter", () => moveSliderTo(link));
+        link.addEventListener("focus", () => moveSliderTo(link));
+        link.addEventListener("click", () => {
+          const targetId = (link.getAttribute("href") || "").replace("#", "");
+          if (targetId) setActiveLink(targetId);
+        });
+      });
+
+      navList.addEventListener("mouseleave", () => {
+        const active = navList.querySelector(".nav-link.is-active");
+        moveSliderTo(active);
+      });
+
+      window.addEventListener("resize", () => {
+        const active = navList.querySelector(".nav-link.is-active");
+        moveSliderTo(active);
+      });
+    }
+
+    // Track active section smoothly while scrolling
+    const trackedSections = Array.from(
+      document.querySelectorAll("#hero, #about, #skills, #projects, #journey, #contact")
+    );
+
+    if ("IntersectionObserver" in window && trackedSections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            if (id === "hero") {
+              navLinks.forEach((l) => l.classList.remove("is-active"));
+              moveSliderTo(null);
+            } else {
+              setActiveLink(id);
+            }
+          });
+        },
+        {
+          rootMargin: "-35% 0px -50% 0px",
+          threshold: 0.05
+        }
+      );
+
+      trackedSections.forEach((sec) => observer.observe(sec));
+    }
+
+    // Scroll progress bar + condensed floating header shadow
+    let scrollTicking = false;
+    function updateScrollUI() {
+      scrollTicking = false;
+      const scrollTop = window.scrollY || window.pageYOffset || 0;
+      if (header) {
+        header.classList.toggle("is-scrolled", scrollTop > 24);
+      }
+      if (progressBar) {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        progressBar.style.width = `${pct.toFixed(2)}%`;
+      }
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      },
+      { passive: true }
+    );
+    updateScrollUI();
+  }
+
+  /* ------------------------------------------------------------------------
+     Hero 3D Card Pointer Parallax
+     ------------------------------------------------------------------------ */
+  function initHeroCardTilt() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const wrapper = document.querySelector(".hero-visual-card");
+    const card = wrapper?.querySelector(".anime-frame-card");
+    if (!wrapper || !card) return;
+
+    wrapper.addEventListener("mousemove", (e) => {
+      const rect = wrapper.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.animation = "none";
+      card.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg) translateY(-4px)`;
+    });
+
+    wrapper.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+      card.style.animation = "";
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Staggered Anime Scroll Reveals
+     ------------------------------------------------------------------------ */
+  function initScrollReveals() {
+    const targets = document.querySelectorAll(
+      ".section-head, .anime-panel, .pillar-card, .work-showcase, .chapter-card"
+    );
+    if (!targets.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+
+    targets.forEach((el, idx) => {
+      el.classList.add("reveal-target");
+      el.style.setProperty("--reveal-delay", `${Math.min(idx % 4, 3) * 70}ms`);
+    });
+
+    const revealObs = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -60px 0px", threshold: 0.08 }
+    );
+
+    targets.forEach((el) => revealObs.observe(el));
+  }
+
+  /* ------------------------------------------------------------------------
      Initialization
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
+    initNavMotion();
+    initHeroCardTilt();
+    initScrollReveals();
     initClickSparkles();
     initSkillChips();
     initResumeModal();

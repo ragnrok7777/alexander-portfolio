@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v2" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v3" />
   <script>
     (function () {
       try {
@@ -39,6 +39,7 @@
        ANIME FLOATING NAVIGATION BAR
        ===================================================================== -->
   <header class="anime-header" id="hud-header">
+    <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a href="#hero" class="brand-lockup" aria-label="Home">
         <span class="brand-seal" aria-hidden="true">印</span>
@@ -49,7 +50,8 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
+        <ul class="nav-list" id="nav-list">
+          <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
           <li><a href="#about" class="nav-link hud-link"><span class="nav-num">01</span>Profile</a></li>
           <li><a href="#skills" class="nav-link hud-link"><span class="nav-num">02</span>Stack</a></li>
           <li><a href="#projects" class="nav-link hud-link"><span class="nav-num">03</span>Works</a></li>
@@ -155,9 +157,23 @@
                     <stop offset="65%" stop-color="#fb7185"/>
                     <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
                   </radialGradient>
+                  <linearGradient id="meteorGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#fde68a" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#fff1f2" stop-opacity="0.95"/>
+                  </linearGradient>
                 </defs>
                 <rect width="360" height="220" rx="12" fill="url(#animeSky)"/>
-                <circle cx="180" cy="112" r="64" fill="url(#animeSun)"/>
+                <!-- Animated Sun Halo -->
+                <circle cx="180" cy="112" r="64" fill="url(#animeSun)" class="svg-sun"/>
+                <!-- Shooting Meteor -->
+                <line x1="-50" y1="32" x2="8" y2="54" stroke="url(#meteorGrad)" stroke-width="2" stroke-linecap="round" class="svg-meteor"/>
+                <!-- Drifting Anime Clouds -->
+                <g class="svg-cloud-a" opacity="0.22" fill="#fff1f2">
+                  <path d="M-60 66 Q-35 56 -10 66 Q14 58 38 68 L-60 68 Z"/>
+                </g>
+                <g class="svg-cloud-b" opacity="0.16" fill="#fda4af">
+                  <path d="M250 86 Q282 74 315 84 Q342 78 368 88 L250 88 Z"/>
+                </g>
                 <!-- Distant Mt. Fuji Silhouette -->
                 <path d="M20 185 L115 110 L145 128 L185 88 L225 128 L255 112 L340 185 Z" fill="#0d101f" opacity="0.88"/>
                 <path d="M167 106 L185 88 L203 106 L193 102 L185 108 L177 102 Z" fill="#fff1f2" opacity="0.85"/>
@@ -167,12 +183,13 @@
                 <rect x="148" y="127" width="8" height="58" fill="#090b14"/>
                 <rect x="204" y="127" width="8" height="58" fill="#090b14"/>
                 <rect x="176" y="127" width="8" height="10" fill="#090b14"/>
-                <!-- Water Reflection -->
+                <!-- Animated Water Reflection -->
                 <rect x="0" y="185" width="360" height="35" fill="#090b14" opacity="0.92"/>
-                <line x1="120" y1="195" x2="240" y2="195" stroke="#ff758f" stroke-width="1.5" stroke-opacity="0.45"/>
-                <line x1="140" y1="203" x2="220" y2="203" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.35"/>
+                <line x1="120" y1="194" x2="240" y2="194" stroke="#ff758f" stroke-width="1.6" stroke-opacity="0.5" class="svg-ripple-1"/>
+                <line x1="140" y1="202" x2="220" y2="202" stroke="#fde68a" stroke-width="1.3" stroke-opacity="0.4" class="svg-ripple-2"/>
+                <line x1="156" y1="210" x2="204" y2="210" stroke="#38bdf8" stroke-width="1.1" stroke-opacity="0.35" class="svg-ripple-3"/>
                 <!-- Subtle Kanji Watermark -->
-                <text x="336" y="34" text-anchor="end" fill="#fff1f2" fill-opacity="0.32" font-size="14" font-family="sans-serif">夢と創造</text>
+                <text x="336" y="34" text-anchor="end" fill="#fff1f2" fill-opacity="0.35" font-size="14" font-family="sans-serif">夢と創造</text>
               </svg>
             </div>
 
@@ -695,6 +712,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v2"></script>
+  <script src="js/script.js?v=anime-v3"></script>
 </body>
 </html>
