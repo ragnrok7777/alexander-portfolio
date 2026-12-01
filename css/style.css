@@ -1981,6 +1981,7 @@ html[data-character="astral"] .anime-art-stage {
   position: relative;
   text-align: left;
   width: 100%;
+  min-height: 248px;
   padding: 18px;
   border-radius: 14px;
   background: var(--bg-elevated);

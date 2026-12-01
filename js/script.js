@@ -1087,11 +1087,11 @@
 
     const CHARACTERS = {
       crimson: {
-        name: "Crimson Blade",
+        name: "Naruto",
         seal: "印",
-        code: "ID // AG-CRIMSON",
+        code: "ID // AG-NARUTO",
         role: "IMCA & Full-Stack",
-        speaker: "ALEXANDER // CRIMSON BLADE",
+        speaker: "ALEXANDER // NARUTO",
         quote: '"I\'m an IMCA student building clean full-stack web apps, intelligent bots, and expressive digital interfaces with Python, Flask, and modern JavaScript."'
       },
       phantom: {
