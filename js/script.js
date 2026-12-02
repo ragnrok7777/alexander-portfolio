@@ -1153,7 +1153,7 @@
         status: "● WILL OF FIRE ACTIVE",
         role: "Kurama Full-Stack",
         speaker: "NARUTO UZUMAKI // 七代目火影",
-        quote: '"I never go back on my word—that\'s my nindo! Crafting resilient full-stack web apps, blazing APIs, and Rasengan-powered motion UI with relentless energy."',
+        quote: '"I never go back on my word—that\'s my nindo!"',
         ambientImg: "assets/images/naruto.avif",
         sectionTags: [
           "01 // 忍道 — SHINOBI DEVELOPER FILE",
@@ -1175,7 +1175,7 @@
         status: "● DRUMS OF LIBERATION",
         role: "Sun God Full-Stack",
         speaker: "MONKEY D. LUFFY // JOY BOY",
-        quote: '"Shishishi! As long as I\'m alive, there are infinite possibilities! Crafting liberating web apps, fearless AI bots, and elastic 60fps motion that feels free!"',
+        quote: '"Shishishi! As long as I\'m alive, there are infinite possibilities!"',
         ambientImg: "assets/images/lufy.avif",
         sectionTags: [
           "01 // 麦わらの一味 — CAPTAIN FILE",
@@ -1197,7 +1197,7 @@
         status: "● TOTAL CONCENTRATION",
         role: "Sun & Water Full-Stack",
         speaker: "TANJIRO KAMADO // 竈門炭治郎",
-        quote: '"No matter the challenge, focus every breath! Crafting sharp full-stack systems with the fluidity of Water Breathing and the solar intensity of Hinokami Kagura."',
+        quote: '"No matter the challenge, focus every breath!"',
         ambientImg: "assets/images/tanjiro.jpg",
         sectionTags: [
           "01 // 隊士記録 — SLAYER PROFILE",
