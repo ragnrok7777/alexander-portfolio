@@ -2092,33 +2092,10 @@ html[data-theme="light"] .anime-frame-card:hover {
   color: #f1f5f9;
 }
 
-.character-card-has-bg:not(.is-selected) .character-state-pill {
-  background: rgba(9, 11, 20, 0.65);
-  color: #e2e8f0;
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
 .character-card-has-bg .tag-chip {
   background: rgba(9, 11, 20, 0.72);
   border-color: rgba(255, 255, 255, 0.16);
   color: #e2e8f0;
-}
-
-.character-state-pill {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  letter-spacing: 0.06em;
-}
-
-.character-card.is-selected .character-state-pill {
-  background: var(--char-color, var(--accent));
-  border-color: transparent;
-  color: #ffffff;
 }
 
 .character-name {

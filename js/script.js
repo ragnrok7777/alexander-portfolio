@@ -1287,8 +1287,6 @@
       cards.forEach((card) => {
         const isMatch = card.getAttribute("data-character-choice") === key;
         card.classList.toggle("is-selected", isMatch);
-        const pill = card.querySelector(".character-state-pill");
-        if (pill) pill.textContent = isMatch ? "ACTIVE FORM" : "SELECT";
       });
 
       if (!silent) {
