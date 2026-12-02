@@ -431,14 +431,20 @@
     const bgmBtn = document.getElementById("bgm-play-btn");
     const volSlider = document.getElementById("bgm-volume");
 
-    try {
-      bgmUserPaused = localStorage.getItem("rpg-bgm") === "off";
-    } catch (e) {}
-
     const charEntranceOpen = () => {
       const charModal = document.getElementById("character-modal");
       return Boolean(charModal && charModal.classList.contains("is-entrance"));
     };
+
+    if (charEntranceOpen()) {
+      bgmUserPaused = false;
+      bgmPausedBySpotify = false;
+      try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
+    } else {
+      try {
+        bgmUserPaused = localStorage.getItem("rpg-bgm") === "off";
+      } catch (e) {}
+    }
 
     if (!bgmUserPaused && !charEntranceOpen()) {
       startActiveBGM();
@@ -1504,15 +1510,11 @@
       }
 
       if (!silent) {
-        if (!bgmUserPaused || bgmPausedBySpotify) {
-          bgmPausedBySpotify = false;
-          startActiveBGM();
-        } else {
-          stopCharacterTrack(true);
-          stopChiptuneIntervalOnly();
-          updateBGMUI();
-        }
-        if (!(CHARACTER_BGM_TRACKS[key] && !bgmUserPaused)) {
+        bgmUserPaused = false;
+        bgmPausedBySpotify = false;
+        try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
+        startActiveBGM();
+        if (!CHARACTER_BGM_TRACKS[key]) {
           playAnimeSuccess();
         }
         showToast(`CHARACTER // ${cfg.name.toUpperCase()}`);
