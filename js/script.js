@@ -19,10 +19,11 @@
   let bgmIntervalId = null;
   let currentVol = 0.9;
 
-  // Per-character custom BGM audio tracks (add Tanjiro MP3 here when ready)
+  // Per-character custom BGM audio tracks
   const CHARACTER_BGM_TRACKS = {
     naruto: "assets/audio/naruto.mp3",
-    phantom: "assets/audio/luffy.mp3"
+    phantom: "assets/audio/luffy.mp3",
+    sage: "assets/audio/tanjiro.mp3"
   };
   let activeCharacterTrackKey = "studio";
   let charAudioEl = null;
