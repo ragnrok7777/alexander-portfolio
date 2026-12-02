@@ -17,7 +17,15 @@
   let sfxEnabled = true;
   let bgmPlaying = false;
   let bgmIntervalId = null;
-  let currentVol = 0.75; // Louder, punchier arcade volume
+  let currentVol = 0.9;
+
+  // Per-character custom BGM audio tracks (add Luffy/Tanjiro MP3s here when ready)
+  const CHARACTER_BGM_TRACKS = {
+    naruto: "assets/audio/naruto.mp3"
+  };
+  let activeCharacterTrackKey = "studio";
+  let charAudioEl = null;
+  let charAudioTrackSrc = "";
 
   function initAudioContext() {
     if (!audioCtx) {
@@ -291,19 +299,73 @@
     bgmIntervalId = window.setInterval(step, STEP_LEN * 1000);
   }
 
-  function stopChiptuneBGM() {
-    bgmPlaying = false;
+  function stopChiptuneIntervalOnly() {
     if (bgmIntervalId) {
       clearInterval(bgmIntervalId);
       bgmIntervalId = null;
     }
+  }
+
+  function stopCharacterTrack(resetTime = false) {
+    if (charAudioEl) {
+      charAudioEl.pause();
+      if (resetTime) {
+        try { charAudioEl.currentTime = 0; } catch (e) {}
+      }
+    }
+  }
+
+  function stopChiptuneBGM() {
+    bgmPlaying = false;
+    stopChiptuneIntervalOnly();
+    updateBGMUI();
+  }
+
+  function startActiveBGM() {
+    const trackSrc = CHARACTER_BGM_TRACKS[activeCharacterTrackKey] || "";
+    if (trackSrc) {
+      stopChiptuneIntervalOnly();
+      if (!charAudioEl) {
+        charAudioEl = new Audio();
+        charAudioEl.loop = true;
+        charAudioEl.preload = "auto";
+        charAudioEl.addEventListener("play", updateBGMUI);
+        charAudioEl.addEventListener("pause", updateBGMUI);
+      }
+      if (charAudioTrackSrc !== trackSrc) {
+        stopCharacterTrack(true);
+        charAudioTrackSrc = trackSrc;
+        charAudioEl.src = trackSrc;
+      }
+      charAudioEl.volume = currentVol;
+      bgmPlaying = true;
+      updateBGMUI();
+      const playPromise = charAudioEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(updateBGMUI).catch(updateBGMUI);
+      }
+      return;
+    }
+
+    stopCharacterTrack(true);
+    charAudioTrackSrc = "";
+    startChiptuneBGM();
+  }
+
+  function stopActiveBGM() {
+    bgmPlaying = false;
+    stopChiptuneIntervalOnly();
+    stopCharacterTrack(false);
     updateBGMUI();
   }
 
   function updateBGMUI() {
     const icon = document.getElementById("bgm-btn-icon");
     const label = document.getElementById("bgm-btn-label");
-    const isAudible = bgmPlaying && audioCtx && audioCtx.state === "running";
+    const hasCustomTrack = Boolean(CHARACTER_BGM_TRACKS[activeCharacterTrackKey]);
+    const isAudible = hasCustomTrack
+      ? bgmPlaying && charAudioEl && !charAudioEl.paused
+      : bgmPlaying && audioCtx && audioCtx.state === "running";
     if (icon) icon.textContent = isAudible ? "⏹" : "▶";
     if (label) {
       if (isAudible) {
@@ -347,23 +409,33 @@
       bgmUserPaused = localStorage.getItem("rpg-bgm") === "off";
     } catch (e) {}
 
-    if (!bgmUserPaused) {
-      startChiptuneBGM();
+    const charEntranceOpen = () => {
+      const charModal = document.getElementById("character-modal");
+      return Boolean(charModal && charModal.classList.contains("is-entrance"));
+    };
+
+    if (!bgmUserPaused && !charEntranceOpen()) {
+      startActiveBGM();
     }
 
     let justUnlockedAudio = false;
 
     function unlockAudioOnGesture(e) {
-      const wasSuspended = !audioCtx || audioCtx.state === "suspended";
+      const hasCustomTrack = Boolean(CHARACTER_BGM_TRACKS[activeCharacterTrackKey]);
+      const wasSuspended = hasCustomTrack
+        ? !charAudioEl || charAudioEl.paused
+        : !audioCtx || audioCtx.state === "suspended";
       initAudioContext();
-      if (!bgmUserPaused && !bgmPlaying) {
-        startChiptuneBGM();
+      if (!bgmUserPaused && !charEntranceOpen()) {
+        if (!bgmPlaying || (hasCustomTrack && charAudioEl && charAudioEl.paused)) {
+          startActiveBGM();
+        }
       }
       if (wasSuspended && e?.target?.closest?.("#bgm-play-btn")) {
         justUnlockedAudio = true;
         window.setTimeout(() => { justUnlockedAudio = false; }, 200);
       }
-      if (audioCtx && audioCtx.state === "running") {
+      if (!charEntranceOpen() && audioCtx && audioCtx.state === "running") {
         window.removeEventListener("pointerdown", unlockAudioOnGesture);
         window.removeEventListener("keydown", unlockAudioOnGesture);
         window.removeEventListener("touchstart", unlockAudioOnGesture);
@@ -388,24 +460,28 @@
     if (bgmBtn) {
       bgmBtn.addEventListener("click", () => {
         playAnimeClick();
-        if (justUnlockedAudio || (bgmPlaying && audioCtx && audioCtx.state === "suspended")) {
+        const hasCustomTrack = Boolean(CHARACTER_BGM_TRACKS[activeCharacterTrackKey]);
+        const isPausedAudio = hasCustomTrack
+          ? !charAudioEl || charAudioEl.paused
+          : audioCtx && audioCtx.state === "suspended";
+        if (justUnlockedAudio || (bgmPlaying && isPausedAudio)) {
           justUnlockedAudio = false;
           bgmUserPaused = false;
           try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
           initAudioContext();
-          updateBGMUI();
+          startActiveBGM();
           showToast("Anime Soundtrack Playing");
           return;
         }
         if (bgmPlaying) {
           bgmUserPaused = true;
           try { localStorage.setItem("rpg-bgm", "off"); } catch (e) {}
-          stopChiptuneBGM();
+          stopActiveBGM();
           showToast("Soundtrack Paused");
         } else {
           bgmUserPaused = false;
           try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
-          startChiptuneBGM();
+          startActiveBGM();
           showToast("Anime Soundtrack Playing");
         }
       });
@@ -414,6 +490,9 @@
     if (volSlider) {
       volSlider.addEventListener("input", (e) => {
         currentVol = Number(e.target.value) / 100;
+        if (charAudioEl) {
+          charAudioEl.volume = currentVol;
+        }
         if (masterGain && audioCtx) {
           masterGain.gain.setValueAtTime(currentVol, audioCtx.currentTime);
         }
@@ -480,7 +559,7 @@
       if (charIdx < fullText.length) {
         el.textContent += fullText[charIdx];
         charIdx += 1;
-        if (charIdx % 5 === 0) {
+        if (charIdx % 5 === 0 && !(CHARACTER_BGM_TRACKS[activeCharacterTrackKey] && !bgmUserPaused)) {
           playAnimeTone(880, 0.03, 0.025, "sine");
         }
         activeTypingTimer = setTimeout(typeChar, 18);
@@ -1286,8 +1365,24 @@
         card.classList.toggle("is-selected", isMatch);
       });
 
+      activeCharacterTrackKey = key;
+
+      const volEl = document.getElementById("bgm-volume");
+      if (volEl) {
+        currentVol = Number(volEl.value) / 100;
+      }
+
       if (!silent) {
-        playAnimeSuccess();
+        if (!bgmUserPaused) {
+          startActiveBGM();
+        } else {
+          stopCharacterTrack(true);
+          stopChiptuneIntervalOnly();
+          updateBGMUI();
+        }
+        if (!(CHARACTER_BGM_TRACKS[key] && !bgmUserPaused)) {
+          playAnimeSuccess();
+        }
         showToast(`CHARACTER // ${cfg.name.toUpperCase()}`);
       }
     }
@@ -1306,7 +1401,7 @@
       if (modal.classList.contains("is-entrance") && !force) return;
       modal.classList.remove("is-open", "is-entrance");
       modal.setAttribute("aria-hidden", "true");
-      playAnimeClick();
+      if (!force) playAnimeClick();
       document.body.style.overflow = "";
     }
 
