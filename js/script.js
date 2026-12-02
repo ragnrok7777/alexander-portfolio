@@ -28,6 +28,29 @@
   let activeCharacterTrackKey = "studio";
   let charAudioEl = null;
   let charAudioTrackSrc = "";
+  let spotifyEmbedController = null;
+  let spotifyIsPlaying = false;
+  let spotifyFallbackActive = false;
+  let bgmPausedBySpotify = false;
+
+  function pauseSpotifyPlayback() {
+    if (spotifyEmbedController && typeof spotifyEmbedController.pause === "function") {
+      try {
+        if (spotifyIsPlaying) {
+          spotifyEmbedController.pause();
+        }
+      } catch (e) {}
+      spotifyIsPlaying = false;
+      return;
+    }
+    if (spotifyFallbackActive) {
+      spotifyFallbackActive = false;
+      const iframeEl = document.getElementById("spotify-embed");
+      if (iframeEl && iframeEl.src) {
+        iframeEl.src = iframeEl.src;
+      }
+    }
+  }
 
   function initAudioContext() {
     if (!audioCtx) {
@@ -324,6 +347,7 @@
   }
 
   function startActiveBGM() {
+    pauseSpotifyPlayback();
     const trackSrc = CHARACTER_BGM_TRACKS[activeCharacterTrackKey] || "";
     if (trackSrc) {
       stopChiptuneIntervalOnly();
@@ -428,7 +452,7 @@
         ? !charAudioEl || charAudioEl.paused
         : !audioCtx || audioCtx.state === "suspended";
       initAudioContext();
-      if (!bgmUserPaused && !charEntranceOpen()) {
+      if (!bgmUserPaused && !bgmPausedBySpotify && !spotifyIsPlaying && !charEntranceOpen()) {
         if (!bgmPlaying || (hasCustomTrack && charAudioEl && charAudioEl.paused)) {
           startActiveBGM();
         }
@@ -469,6 +493,7 @@
         if (justUnlockedAudio || (bgmPlaying && isPausedAudio)) {
           justUnlockedAudio = false;
           bgmUserPaused = false;
+          bgmPausedBySpotify = false;
           try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
           initAudioContext();
           startActiveBGM();
@@ -477,11 +502,13 @@
         }
         if (bgmPlaying) {
           bgmUserPaused = true;
+          bgmPausedBySpotify = false;
           try { localStorage.setItem("rpg-bgm", "off"); } catch (e) {}
           stopActiveBGM();
           showToast("Soundtrack Paused");
         } else {
           bgmUserPaused = false;
+          bgmPausedBySpotify = false;
           try { localStorage.setItem("rpg-bgm", "on"); } catch (e) {}
           startActiveBGM();
           showToast("Anime Soundtrack Playing");
@@ -855,14 +882,109 @@
      11. Live Spotify Tavern Jukebox Sync
      ------------------------------------------------------------------------ */
   function initSpotifySync() {
-    if (window.location.protocol === "file:") return;
-
     const SPOTIFY_API_URL = "/api/spotify";
     const statusEl = document.getElementById("spotify-status");
     const iframeEl = document.getElementById("spotify-embed");
+    const embedWrap = iframeEl?.closest(".radio-embed-wrap");
     if (!statusEl || !iframeEl) return;
 
     let currentTrackId = "4COy5i3OryqUNAJMvE6Lfv";
+
+    function onSpotifyStartedPlaying() {
+      const wasActive = spotifyIsPlaying;
+      spotifyIsPlaying = true;
+      if (bgmPlaying) {
+        bgmPausedBySpotify = true;
+        stopActiveBGM();
+        if (!wasActive) {
+          showToast("Spotify Playing — Character BGM Paused");
+        }
+      }
+    }
+
+    // Connect official Spotify Embed IFrame API for accurate play/pause sync
+    function bindSpotifyIframeAPI() {
+      if (window.__spotifyApiLoading) return;
+      window.__spotifyApiLoading = true;
+
+      const setupController = (IFrameAPI) => {
+        const target = document.getElementById("spotify-embed");
+        if (!target || spotifyEmbedController) return;
+        try {
+          IFrameAPI.createController(
+            target,
+            {
+              width: "100%",
+              height: "80",
+              uri: `spotify:track:${currentTrackId}`,
+              theme: "dark"
+            },
+            (controller) => {
+              spotifyEmbedController = controller;
+              const liveFrame = embedWrap?.querySelector("iframe");
+              if (liveFrame) {
+                liveFrame.id = "spotify-embed";
+                liveFrame.className = "spotify-iframe";
+                liveFrame.title = "Alexander's Spotify Soundtrack";
+              }
+              controller.addListener("playback_started", () => {
+                onSpotifyStartedPlaying();
+              });
+              controller.addListener("playback_update", (ev) => {
+                const paused = ev?.data?.isPaused;
+                if (paused === false) {
+                  onSpotifyStartedPlaying();
+                } else if (paused === true) {
+                  spotifyIsPlaying = false;
+                }
+              });
+            }
+          );
+        } catch (e) {}
+      };
+
+      const prevReady = window.onSpotifyIframeApiReady;
+      window.onSpotifyIframeApiReady = (IFrameAPI) => {
+        if (typeof prevReady === "function") prevReady(IFrameAPI);
+        setupController(IFrameAPI);
+      };
+
+      if (!document.querySelector('script[src*="open.spotify.com/embed/iframe-api"]')) {
+        const apiScript = document.createElement("script");
+        apiScript.src = "https://open.spotify.com/embed/iframe-api/v1";
+        apiScript.async = true;
+        document.head.appendChild(apiScript);
+      }
+    }
+
+    // Fallback listener if Spotify embed posts events or user interacts with iframe directly
+    window.addEventListener("message", (e) => {
+      if (e.origin !== "https://open.spotify.com") return;
+      try {
+        const msg = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+        if (msg?.type === "playback_started" || (msg?.type === "playback_update" && msg?.payload?.isPaused === false)) {
+          spotifyFallbackActive = true;
+          onSpotifyStartedPlaying();
+        } else if (msg?.type === "playback_update" && msg?.payload?.isPaused === true) {
+          spotifyIsPlaying = false;
+          spotifyFallbackActive = false;
+        }
+      } catch (err) {}
+    });
+
+    window.addEventListener("blur", () => {
+      setTimeout(() => {
+        const liveFrame = document.getElementById("spotify-embed");
+        if (!spotifyEmbedController && liveFrame && document.activeElement === liveFrame) {
+          spotifyFallbackActive = true;
+          onSpotifyStartedPlaying();
+        }
+      }, 60);
+    });
+
+    bindSpotifyIframeAPI();
+
+    if (window.location.protocol === "file:") return;
 
     async function sync() {
       if (document.hidden) return;
@@ -878,9 +1000,16 @@
 
         if (data.trackId !== currentTrackId) {
           currentTrackId = data.trackId;
-          iframeEl.src = `https://open.spotify.com/embed/track/${encodeURIComponent(
-            data.trackId
-          )}?utm_source=generator&theme=0`;
+          if (spotifyEmbedController && typeof spotifyEmbedController.loadUri === "function") {
+            spotifyEmbedController.loadUri(`spotify:track:${currentTrackId}`);
+          } else {
+            const liveFrame = document.getElementById("spotify-embed");
+            if (liveFrame) {
+              liveFrame.src = `https://open.spotify.com/embed/track/${encodeURIComponent(
+                data.trackId
+              )}?utm_source=generator&theme=0`;
+            }
+          }
         }
       } catch (e) {}
     }
@@ -1375,7 +1504,8 @@
       }
 
       if (!silent) {
-        if (!bgmUserPaused) {
+        if (!bgmUserPaused || bgmPausedBySpotify) {
+          bgmPausedBySpotify = false;
           startActiveBGM();
         } else {
           stopCharacterTrack(true);

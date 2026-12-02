@@ -1109,12 +1109,14 @@ html[data-theme="light"] .anime-panel.radio-panel {
   line-height: 0;
 }
 
+.radio-embed-wrap iframe,
 .spotify-iframe {
   display: block;
-  width: calc(100% + 6px);
-  height: 80px;
-  margin: -3px 0 0 -3px;
-  border: 0;
+  width: calc(100% + 6px) !important;
+  height: 80px !important;
+  margin: -3px 0 0 -3px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: transparent;
   color-scheme: dark;
   mix-blend-mode: screen;
@@ -1123,16 +1125,19 @@ html[data-theme="light"] .anime-panel.radio-panel {
   transition: opacity 0.25s ease, filter 0.25s ease;
 }
 
+html[data-theme="light"] .radio-embed-wrap iframe,
 html[data-theme="light"] .spotify-iframe {
   mix-blend-mode: normal;
   filter: none;
   opacity: 0.72;
 }
 
+.radio-embed-wrap:hover iframe,
 .radio-embed-wrap:hover .spotify-iframe {
   opacity: 1;
 }
 
+html[data-theme="light"] .radio-embed-wrap:hover iframe,
 html[data-theme="light"] .radio-embed-wrap:hover .spotify-iframe {
   opacity: 0.86;
 }
