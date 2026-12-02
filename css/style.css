@@ -28,10 +28,10 @@
   --border: rgba(148, 163, 184, 0.16);
   --border-strong: rgba(255, 77, 109, 0.45);
 
-  --font-display: "Syne", sans-serif;
-  --font-cursive: "Kaushan Script", "Dancing Script", cursive;
-  --font-sans: "Plus Jakarta Sans", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Amatic SC", sans-serif;
+  --font-cursive: "Amatic SC", sans-serif;
+  --font-sans: "Amatic SC", sans-serif;
+  --font-mono: "Amatic SC", sans-serif;
 
   --header-h: 72px;
   --container-w: 1180px;
@@ -71,10 +71,17 @@ html[data-theme="light"] {
 }
 
 html {
+  font-size: 18px;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 24px);
   background-color: var(--bg);
   color-scheme: dark;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 20px;
+  }
 }
 
 html[data-theme="light"] {
@@ -88,8 +95,10 @@ body {
     radial-gradient(ellipse 55% 45% at 85% 20%, rgba(56, 189, 248, 0.08), transparent 70%);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   min-height: 100vh;
@@ -3096,4 +3105,105 @@ html[data-character="sage"] .tanjiro-hero-stage {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   19. Neat Global Amatic SC Bold Typography Polish
+   -------------------------------------------------------------------------- */
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, li, label,
+input, textarea, select, button,
+::placeholder {
+  font-family: "Amatic SC", sans-serif;
+  font-weight: 700;
+}
+
+.hero-title {
+  font-size: clamp(2.85rem, 5.6vw, 4.3rem);
+  line-height: 1.06;
+  letter-spacing: 0.04em;
+}
+
+.section-heading {
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+}
+
+.work-title,
+.pillar-title,
+.timeline-title {
+  font-size: 1.52rem;
+  line-height: 1.16;
+  letter-spacing: 0.04em;
+}
+
+.section-tag,
+.mini-head-title {
+  font-size: 0.92rem;
+  letter-spacing: 0.09em;
+}
+
+.brand-title {
+  font-size: 1.32rem;
+  letter-spacing: 0.04em;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+}
+
+.nav-link {
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  padding: 5px 14px;
+}
+
+.anime-btn {
+  font-size: 1.14rem;
+  letter-spacing: 0.05em;
+  padding: 9px 22px;
+}
+
+.anime-icon-btn {
+  font-size: 0.96rem;
+  letter-spacing: 0.05em;
+}
+
+.episode-badge,
+.vn-speaker,
+.radio-status,
+.frame-top-bar,
+.tag-chip,
+.character-class,
+.naruto-stage-badge,
+.luffy-stage-badge,
+.tanjiro-stage-badge,
+.footer-links a,
+.footer-copy {
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+.vn-text,
+.work-summary,
+.about-lead,
+.character-intro-text,
+.anime-input {
+  font-size: 1.12rem;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+}
+
+.character-name {
+  font-size: 1.75rem;
+  letter-spacing: 0.05em;
+}
+
+.character-modal-heading {
+  font-size: clamp(1.95rem, 3.8vw, 2.55rem);
+  letter-spacing: 0.05em;
 }
