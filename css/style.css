@@ -2473,67 +2473,236 @@ html[data-character="naruto"] .naruto-hero-stage {
 }
 
 /* --------------------------------------------------------------------------
-   17. Full Luffy (Gear 5 Sun God Nika) Mode
+   17. Full Luffy (Gear 5 Nika / Straw Hat Crimson & Violet Edition)
+   Palette: #F5F5F5, #E7EBEC, #8868A7, #C4223D, #A44365, #C08384, #E9B08A, #BFAA8B, #60584D, #C9B377
    -------------------------------------------------------------------------- */
 html[data-character="phantom"] {
-  --bg: #160e36;
-  --bg-elevated: #211552;
-  --surface: rgba(31, 20, 74, 0.86);
-  --surface-solid: #1e1347;
-  --surface-hover: #2d1e6b;
-  --glass: rgba(18, 11, 44, 0.9);
+  --bg: #26221e;
+  --bg-elevated: #36312b;
+  --surface: rgba(58, 52, 46, 0.88);
+  --surface-solid: #36312b;
+  --surface-hover: #49423a;
+  --glass: rgba(38, 34, 30, 0.92);
 
-  --accent: #c084fc;
-  --accent-soft: rgba(192, 132, 252, 0.22);
-  --accent-2: #ef4444;
-  --accent-2-soft: rgba(239, 68, 68, 0.2);
-  --gold: #fbbf24;
-  --border: rgba(248, 250, 252, 0.26);
-  --border-strong: rgba(248, 250, 252, 0.58);
+  --accent: #C4223D;
+  --accent-soft: rgba(196, 34, 61, 0.22);
+  --accent-2: #8868A7;
+  --accent-2-soft: rgba(136, 104, 167, 0.24);
+  --gold: #C9B377;
+  --emerald: #E9B08A;
+
+  --text: #F5F5F5;
+  --text-muted: #E7EBEC;
+  --text-dim: #BFAA8B;
+  --border: rgba(191, 170, 139, 0.26);
+  --border-strong: rgba(196, 34, 61, 0.65);
 }
 
 html[data-character="phantom"] body {
   background-image:
-    radial-gradient(ellipse 75% 55% at 14% 10%, rgba(192, 132, 252, 0.3), transparent 72%),
-    radial-gradient(ellipse 62% 48% at 88% 20%, rgba(239, 68, 68, 0.22), transparent 70%);
+    radial-gradient(ellipse 74% 54% at 14% 10%, rgba(136, 104, 167, 0.26), transparent 72%),
+    radial-gradient(ellipse 62% 48% at 88% 18%, rgba(196, 34, 61, 0.22), transparent 70%),
+    radial-gradient(ellipse 58% 45% at 50% 90%, rgba(164, 67, 101, 0.22), transparent 74%);
 }
 
 html[data-character="phantom"] .anime-header {
-  border-bottom: 1.5px solid rgba(248, 250, 252, 0.55);
-  box-shadow: 0 6px 28px rgba(192, 132, 252, 0.24);
+  background: rgba(38, 34, 30, 0.88);
+  border-bottom: 1.5px solid rgba(196, 34, 61, 0.58);
+  box-shadow: 0 8px 30px rgba(136, 104, 167, 0.22);
 }
 
 html[data-theme="light"][data-character="phantom"] {
-  --bg: #f1ebff;
-  --bg-elevated: #e4d8ff;
-  --surface: rgba(255, 255, 255, 0.94);
-  --surface-solid: #ffffff;
-  --surface-hover: #f3e8ff;
-  --glass: rgba(241, 235, 255, 0.94);
+  --bg: #E7EBEC;
+  --bg-elevated: #F5F5F5;
+  --surface: rgba(245, 245, 245, 0.92);
+  --surface-solid: #F5F5F5;
+  --surface-hover: #edf1f2;
+  --glass: rgba(231, 235, 236, 0.94);
 
-  --accent: #9333ea;
-  --accent-soft: rgba(147, 51, 234, 0.14);
-  --accent-2: #dc2626;
-  --accent-2-soft: rgba(220, 38, 38, 0.14);
-  --border: rgba(147, 51, 234, 0.24);
-  --border-strong: rgba(147, 51, 234, 0.55);
+  --accent: #C4223D;
+  --accent-soft: rgba(196, 34, 61, 0.14);
+  --accent-2: #8868A7;
+  --accent-2-soft: rgba(136, 104, 167, 0.16);
+  --gold: #A44365;
+  --emerald: #60584D;
+
+  --text: #60584D;
+  --text-muted: #766c5f;
+  --text-dim: #928778;
+  --border: rgba(96, 88, 77, 0.22);
+  --border-strong: rgba(196, 34, 61, 0.55);
 }
 
 html[data-theme="light"][data-character="phantom"] body {
   background-image:
-    radial-gradient(ellipse 72% 52% at 14% 10%, rgba(147, 51, 234, 0.14), transparent 70%),
-    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(220, 38, 38, 0.12), transparent 70%);
+    radial-gradient(ellipse 72% 52% at 14% 10%, rgba(136, 104, 167, 0.14), transparent 70%),
+    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(233, 176, 138, 0.22), transparent 70%);
+}
+
+html[data-theme="light"][data-character="phantom"] .anime-header {
+  background: rgba(231, 235, 236, 0.92);
+  border-bottom: 1.5px solid rgba(196, 34, 61, 0.45);
+  box-shadow: 0 6px 24px rgba(96, 88, 77, 0.08);
 }
 
 html[data-character="phantom"] .brand-seal {
-  background: linear-gradient(135deg, #f8fafc, #c084fc);
-  color: #1e1b4b;
-  box-shadow: 0 0 22px rgba(248, 250, 252, 0.45), 0 0 12px rgba(192, 132, 252, 0.55);
+  background: linear-gradient(135deg, #C4223D, #A44365, #8868A7);
+  color: #F5F5F5;
+  box-shadow: 0 0 22px rgba(196, 34, 61, 0.48), 0 0 12px rgba(233, 176, 138, 0.35);
+}
+
+html[data-character="phantom"] .brand-name,
+html[data-character="phantom"] .section-title,
+html[data-character="phantom"] .work-title,
+html[data-character="phantom"] .pillar-title,
+html[data-character="phantom"] .timeline-title {
+  color: var(--text);
+}
+
+html[data-character="phantom"] .brand-sub,
+html[data-character="phantom"] .ep-jp {
+  color: #E9B08A;
+}
+
+html[data-character="phantom"] .mini-head-title {
+  color: #C08384;
+}
+
+html[data-theme="light"][data-character="phantom"] .brand-sub,
+html[data-theme="light"][data-character="phantom"] .ep-jp,
+html[data-theme="light"][data-character="phantom"] .mini-head-title {
+  color: #A44365;
+}
+
+html[data-character="phantom"] .section-tag {
+  color: #E9B08A;
+}
+
+html[data-theme="light"][data-character="phantom"] .section-tag {
+  color: #C4223D;
+}
+
+html[data-character="phantom"] .ep-pill {
+  background: linear-gradient(135deg, #C4223D, #A44365);
+  color: #F5F5F5;
+  border: 1px solid rgba(201, 179, 119, 0.55);
+}
+
+html[data-character="phantom"] .nav-link:hover,
+html[data-character="phantom"] .nav-link.is-active {
+  color: #F5F5F5;
+}
+
+html[data-theme="light"][data-character="phantom"] .nav-link:hover,
+html[data-theme="light"][data-character="phantom"] .nav-link.is-active {
+  color: #60584D;
+}
+
+html[data-character="phantom"] .nav-slider {
+  background: rgba(196, 34, 61, 0.22);
+  border-color: rgba(201, 179, 119, 0.6);
+  box-shadow: 0 0 18px rgba(136, 104, 167, 0.32);
+}
+
+html[data-character="phantom"] .anime-btn-primary {
+  background: linear-gradient(135deg, #C4223D, #A44365);
+  border-color: #C9B377;
+  color: #F5F5F5;
+  box-shadow: 0 10px 26px rgba(196, 34, 61, 0.32);
+}
+
+html[data-character="phantom"] .anime-btn-primary .btn-bg {
+  background: linear-gradient(135deg, #8868A7, #60584D);
+}
+
+html[data-character="phantom"] .anime-btn-primary:hover {
+  border-color: #E9B08A;
+  color: #F5F5F5;
+}
+
+html[data-character="phantom"] .anime-btn-ghost {
+  background: rgba(96, 88, 77, 0.42);
+  border-color: rgba(191, 170, 139, 0.48);
+  color: #F5F5F5;
+}
+
+html[data-character="phantom"] .anime-btn-ghost .btn-bg {
+  background: linear-gradient(135deg, rgba(196, 34, 61, 0.24), rgba(136, 104, 167, 0.32));
+}
+
+html[data-character="phantom"] .anime-btn-ghost:hover {
+  border-color: #E9B08A;
+  color: #E9B08A;
+}
+
+html[data-theme="light"][data-character="phantom"] .anime-btn-ghost {
+  background: #F5F5F5;
+  border-color: rgba(96, 88, 77, 0.32);
+  color: #60584D;
+}
+
+html[data-theme="light"][data-character="phantom"] .anime-btn-ghost:hover {
+  border-color: #C4223D;
+  color: #C4223D;
+}
+
+html[data-character="phantom"] .vn-quote-strip {
+  background: rgba(54, 49, 43, 0.9);
+  border-color: rgba(191, 170, 139, 0.22);
+  border-left: 4px solid #C4223D;
+  box-shadow: -8px 0 24px rgba(164, 67, 101, 0.28);
+}
+
+html[data-theme="light"][data-character="phantom"] .vn-quote-strip {
+  background: rgba(245, 245, 245, 0.94);
+  border-color: rgba(96, 88, 77, 0.18);
+  border-left: 4px solid #C4223D;
+  box-shadow: -6px 0 20px rgba(164, 67, 101, 0.12);
+}
+
+html[data-character="phantom"] .vn-speaker {
+  color: #C9B377;
+}
+
+html[data-theme="light"][data-character="phantom"] .vn-speaker {
+  color: #A44365;
+}
+
+html[data-character="phantom"] .anime-panel:not(.anime-modal-card) {
+  border-color: rgba(192, 131, 132, 0.28);
+  box-shadow: 0 18px 42px rgba(96, 88, 77, 0.22), inset 0 1px 0 rgba(245, 245, 245, 0.1);
+}
+
+html[data-character="phantom"] .anime-panel:not(.anime-modal-card):hover {
+  border-color: #C4223D;
+  box-shadow: 0 22px 50px rgba(136, 104, 167, 0.28), 0 0 22px rgba(196, 34, 61, 0.22);
+}
+
+html[data-character="phantom"] .tag-chip {
+  background: rgba(136, 104, 167, 0.22);
+  border-color: rgba(192, 131, 132, 0.36);
+  color: #E7EBEC;
+}
+
+html[data-character="phantom"] .tag-chip:hover {
+  border-color: #C9B377;
+  color: #E9B08A;
+}
+
+html[data-theme="light"][data-character="phantom"] .tag-chip {
+  background: rgba(136, 104, 167, 0.12);
+  border-color: rgba(136, 104, 167, 0.28);
+  color: #60584D;
+}
+
+html[data-theme="light"][data-character="phantom"] .tag-chip:hover {
+  border-color: #C4223D;
+  color: #C4223D;
 }
 
 html[data-character="phantom"] .anime-frame-card {
-  border-color: rgba(248, 250, 252, 0.35);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48), 0 0 32px rgba(192, 132, 252, 0.24);
+  border-color: rgba(201, 179, 119, 0.45);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.46), 0 0 32px rgba(136, 104, 167, 0.26);
 }
 
 /* Rubber-hose elastic bounce physics across panels in Gear 5 */
@@ -2543,11 +2712,35 @@ html[data-character="phantom"] .anime-panel:hover {
 }
 
 html[data-character="phantom"] .title-accent {
-  background: linear-gradient(90deg, #ffffff, #e9d5ff, #fbbf24, #ef4444, #ffffff);
+  background: linear-gradient(90deg, #F5F5F5, #E9B08A, #C9B377, #C4223D, #8868A7);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+html[data-theme="light"][data-character="phantom"] .title-accent {
+  background: linear-gradient(90deg, #C4223D, #A44365, #8868A7, #60584D);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-character="phantom"] .footer-jp {
+  color: #C9B377;
+}
+
+html[data-theme="light"][data-character="phantom"] .footer-jp {
+  color: #A44365;
+}
+
+html[data-character="phantom"] .footer-links a:hover {
+  color: #E9B08A;
+}
+
+html[data-theme="light"][data-character="phantom"] .footer-links a:hover {
+  color: #C4223D;
 }
 
 .luffy-hero-stage {
@@ -2555,7 +2748,7 @@ html[data-character="phantom"] .title-accent {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #070614;
+  background: #60584D;
 }
 
 .luffy-hero-stage[hidden] {
@@ -2589,9 +2782,9 @@ html[data-character="phantom"] .luffy-hero-stage {
   left: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(7, 6, 20, 0.86);
-  border: 1px solid rgba(248, 250, 252, 0.5);
-  color: #f8fafc;
+  background: rgba(96, 88, 77, 0.9);
+  border: 1px solid #C9B377;
+  color: #F5F5F5;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
