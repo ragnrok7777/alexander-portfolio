@@ -2792,92 +2792,262 @@ html[data-character="phantom"] .luffy-hero-stage {
 }
 
 /* --------------------------------------------------------------------------
-   18. Full Tanjiro (Hinokami Kagura & Water Breathing) Mode
+   18. Full Tanjiro (Demon Slayer Haori Emerald, Charcoal & Maroon Edition)
+   Palette: #57A380, #2A2623, #EFEFED, #79424C, #D4A090, #F7DDC4, #392328
    -------------------------------------------------------------------------- */
 html[data-character="sage"] {
-  --bg: #072219;
-  --bg-elevated: #0d3326;
-  --surface: rgba(12, 46, 35, 0.86);
-  --surface-solid: #0c2e23;
-  --surface-hover: #144434;
-  --glass: rgba(6, 26, 19, 0.9);
+  --bg: #2A2623;
+  --bg-elevated: #392328;
+  --surface: rgba(57, 35, 40, 0.86);
+  --surface-solid: #392328;
+  --surface-hover: #492e34;
+  --glass: rgba(42, 38, 35, 0.92);
 
-  --accent: #10b981;
-  --accent-soft: rgba(16, 185, 129, 0.22);
-  --accent-2: #ef4444;
-  --accent-2-soft: rgba(239, 68, 68, 0.2);
-  --gold: #f59e0b;
-  --border: rgba(16, 185, 129, 0.28);
-  --border-strong: rgba(16, 185, 129, 0.6);
+  --accent: #57A380;
+  --accent-soft: rgba(87, 163, 128, 0.22);
+  --accent-2: #D4A090;
+  --accent-2-soft: rgba(212, 160, 144, 0.22);
+  --gold: #F7DDC4;
+  --emerald: #57A380;
+
+  --text: #EFEFED;
+  --text-muted: #F7DDC4;
+  --text-dim: #D4A090;
+  --border: rgba(212, 160, 144, 0.24);
+  --border-strong: rgba(87, 163, 128, 0.65);
 }
 
 html[data-character="sage"] body {
   background-image:
-    radial-gradient(ellipse 75% 55% at 14% 10%, rgba(16, 185, 129, 0.28), transparent 72%),
-    radial-gradient(ellipse 62% 48% at 86% 20%, rgba(239, 68, 68, 0.22), transparent 70%);
+    radial-gradient(ellipse 75% 55% at 14% 10%, rgba(87, 163, 128, 0.26), transparent 72%),
+    radial-gradient(ellipse 62% 48% at 86% 20%, rgba(121, 66, 76, 0.28), transparent 70%),
+    radial-gradient(ellipse 58% 44% at 50% 90%, rgba(212, 160, 144, 0.14), transparent 74%);
 }
 
 html[data-character="sage"] .anime-header {
-  border-bottom: 1.5px solid rgba(16, 185, 129, 0.62);
-  box-shadow: 0 6px 28px rgba(239, 68, 68, 0.18);
+  background: rgba(42, 38, 35, 0.88);
+  border-bottom: 1.5px solid rgba(87, 163, 128, 0.6);
+  box-shadow: 0 8px 30px rgba(57, 35, 40, 0.34);
 }
 
 html[data-theme="light"][data-character="sage"] {
-  --bg: #e7faf0;
-  --bg-elevated: #cef4df;
-  --surface: rgba(255, 255, 255, 0.92);
-  --surface-solid: #ffffff;
-  --surface-hover: #dcfce7;
-  --glass: rgba(231, 250, 240, 0.94);
+  --bg: #EFEFED;
+  --bg-elevated: #e5e2dd;
+  --surface: rgba(255, 253, 250, 0.9);
+  --surface-solid: #fffdfa;
+  --surface-hover: #F7DDC4;
+  --glass: rgba(239, 239, 237, 0.94);
 
-  --accent: #059669;
-  --accent-soft: rgba(5, 150, 105, 0.14);
-  --accent-2: #dc2626;
-  --accent-2-soft: rgba(220, 38, 38, 0.14);
-  --border: rgba(5, 150, 105, 0.24);
-  --border-strong: rgba(5, 150, 105, 0.55);
+  --accent: #57A380;
+  --accent-soft: rgba(87, 163, 128, 0.16);
+  --accent-2: #79424C;
+  --accent-2-soft: rgba(121, 66, 76, 0.14);
+  --gold: #79424C;
+  --emerald: #57A380;
+
+  --text: #2A2623;
+  --text-muted: #392328;
+  --text-dim: #79424C;
+  --border: rgba(57, 35, 40, 0.2);
+  --border-strong: rgba(87, 163, 128, 0.6);
 }
 
 html[data-theme="light"][data-character="sage"] body {
   background-image:
-    radial-gradient(ellipse 72% 52% at 14% 10%, rgba(5, 150, 105, 0.14), transparent 70%),
-    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(220, 38, 38, 0.12), transparent 70%);
+    radial-gradient(ellipse 72% 52% at 14% 10%, rgba(87, 163, 128, 0.16), transparent 70%),
+    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(247, 221, 196, 0.42), transparent 70%);
+}
+
+html[data-theme="light"][data-character="sage"] .anime-header {
+  background: rgba(239, 239, 237, 0.92);
+  border-bottom: 1.5px solid rgba(87, 163, 128, 0.5);
+  box-shadow: 0 6px 24px rgba(42, 38, 35, 0.08);
 }
 
 html[data-character="sage"] .brand-seal {
-  background: linear-gradient(135deg, #10b981 0%, #10b981 48%, #ef4444 52%, #f59e0b 100%);
-  color: #ffffff;
-  box-shadow: 0 0 22px rgba(16, 185, 129, 0.55), 0 0 16px rgba(239, 68, 68, 0.5);
+  background: linear-gradient(135deg, #57A380 0%, #57A380 48%, #79424C 52%, #392328 100%);
+  color: #EFEFED;
+  box-shadow: 0 0 22px rgba(87, 163, 128, 0.45), 0 0 14px rgba(121, 66, 76, 0.45);
+}
+
+html[data-character="sage"] .brand-name,
+html[data-character="sage"] .section-title,
+html[data-character="sage"] .work-title,
+html[data-character="sage"] .pillar-title,
+html[data-character="sage"] .timeline-title {
+  color: var(--text);
+}
+
+html[data-character="sage"] .brand-sub,
+html[data-character="sage"] .ep-jp {
+  color: #F7DDC4;
+}
+
+html[data-character="sage"] .mini-head-title {
+  color: #D4A090;
+}
+
+html[data-theme="light"][data-character="sage"] .brand-sub,
+html[data-theme="light"][data-character="sage"] .ep-jp,
+html[data-theme="light"][data-character="sage"] .mini-head-title {
+  color: #79424C;
+}
+
+html[data-character="sage"] .section-tag {
+  color: #57A380;
+}
+
+html[data-character="sage"] .ep-pill {
+  background: linear-gradient(135deg, #57A380, #79424C);
+  color: #EFEFED;
+  border: 1px solid rgba(247, 221, 196, 0.45);
+}
+
+html[data-character="sage"] .nav-link:hover,
+html[data-character="sage"] .nav-link.is-active {
+  color: #EFEFED;
+}
+
+html[data-theme="light"][data-character="sage"] .nav-link:hover,
+html[data-theme="light"][data-character="sage"] .nav-link.is-active {
+  color: #2A2623;
+}
+
+html[data-character="sage"] .nav-slider {
+  background: rgba(87, 163, 128, 0.22);
+  border-color: rgba(87, 163, 128, 0.65);
+  box-shadow: 0 0 18px rgba(121, 66, 76, 0.28);
+}
+
+html[data-character="sage"] .anime-btn-primary {
+  background: linear-gradient(135deg, #57A380, #428365);
+  border-color: #F7DDC4;
+  color: #EFEFED;
+  box-shadow: 0 10px 26px rgba(87, 163, 128, 0.3);
+}
+
+html[data-character="sage"] .anime-btn-primary .btn-bg {
+  background: linear-gradient(135deg, #79424C, #392328);
+}
+
+html[data-character="sage"] .anime-btn-primary:hover {
+  border-color: #D4A090;
+  color: #EFEFED;
+}
+
+html[data-character="sage"] .anime-btn-ghost {
+  background: rgba(57, 35, 40, 0.72);
+  border-color: rgba(212, 160, 144, 0.45);
+  color: #EFEFED;
+}
+
+html[data-character="sage"] .anime-btn-ghost .btn-bg {
+  background: linear-gradient(135deg, rgba(87, 163, 128, 0.24), rgba(121, 66, 76, 0.35));
+}
+
+html[data-character="sage"] .anime-btn-ghost:hover {
+  border-color: #57A380;
+  color: #F7DDC4;
+}
+
+html[data-theme="light"][data-character="sage"] .anime-btn-ghost {
+  background: #EFEFED;
+  border-color: rgba(121, 66, 76, 0.35);
+  color: #2A2623;
+}
+
+html[data-theme="light"][data-character="sage"] .anime-btn-ghost:hover {
+  border-color: #57A380;
+  color: #57A380;
 }
 
 html[data-character="sage"] .anime-panel:not(.anime-modal-card) {
   position: relative;
   overflow: hidden;
-  border-color: rgba(16, 185, 129, 0.34);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(45, 212, 191, 0.2);
+  border-color: rgba(87, 163, 128, 0.34);
+  box-shadow: 0 18px 42px rgba(42, 38, 35, 0.36), inset 0 1px 0 rgba(247, 221, 196, 0.14);
 }
 
 html[data-character="sage"] .anime-panel:not(.anime-modal-card):hover {
-  border-color: #ef4444;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42), 0 0 24px rgba(239, 68, 68, 0.24), 0 0 14px rgba(16, 185, 129, 0.22);
+  border-color: #D4A090;
+  box-shadow: 0 22px 50px rgba(42, 38, 35, 0.44), 0 0 24px rgba(121, 66, 76, 0.26), 0 0 14px rgba(87, 163, 128, 0.24);
 }
 
 html[data-character="sage"] .vn-quote-strip {
-  border-left: 4px solid #ef4444;
-  box-shadow: -8px 0 24px rgba(239, 68, 68, 0.22);
+  background: rgba(57, 35, 40, 0.9);
+  border-color: rgba(212, 160, 144, 0.22);
+  border-left: 4px solid #57A380;
+  box-shadow: -8px 0 24px rgba(121, 66, 76, 0.26);
+}
+
+html[data-theme="light"][data-character="sage"] .vn-quote-strip {
+  background: rgba(255, 253, 250, 0.92);
+  border-color: rgba(57, 35, 40, 0.18);
+  border-left: 4px solid #57A380;
+  box-shadow: -6px 0 20px rgba(121, 66, 76, 0.12);
+}
+
+html[data-character="sage"] .vn-speaker {
+  color: #F7DDC4;
+}
+
+html[data-theme="light"][data-character="sage"] .vn-speaker {
+  color: #79424C;
+}
+
+html[data-character="sage"] .tag-chip {
+  background: rgba(121, 66, 76, 0.28);
+  border-color: rgba(212, 160, 144, 0.34);
+  color: #F7DDC4;
+}
+
+html[data-character="sage"] .tag-chip:hover {
+  border-color: #57A380;
+  color: #EFEFED;
+}
+
+html[data-theme="light"][data-character="sage"] .tag-chip {
+  background: rgba(87, 163, 128, 0.12);
+  border-color: rgba(87, 163, 128, 0.32);
+  color: #2A2623;
+}
+
+html[data-theme="light"][data-character="sage"] .tag-chip:hover {
+  border-color: #79424C;
+  color: #79424C;
 }
 
 html[data-character="sage"] .anime-frame-card {
-  border-color: rgba(16, 185, 129, 0.55);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 36px rgba(239, 68, 68, 0.25), 0 0 18px rgba(16, 185, 129, 0.22);
+  border-color: rgba(87, 163, 128, 0.55);
+  box-shadow: 0 24px 64px rgba(42, 38, 35, 0.52), 0 0 32px rgba(121, 66, 76, 0.28), 0 0 18px rgba(87, 163, 128, 0.24);
 }
 
 html[data-character="sage"] .title-accent {
-  background: linear-gradient(90deg, #10b981, #38bdf8, #f59e0b, #ef4444, #10b981);
+  background: linear-gradient(90deg, #57A380, #F7DDC4, #D4A090, #79424C, #57A380);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+html[data-theme="light"][data-character="sage"] .title-accent {
+  background: linear-gradient(90deg, #57A380, #79424C, #392328, #57A380);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-character="sage"] .footer-jp {
+  color: #F7DDC4;
+}
+
+html[data-theme="light"][data-character="sage"] .footer-jp {
+  color: #79424C;
+}
+
+html[data-character="sage"] .footer-links a:hover {
+  color: #57A380;
 }
 
 .tanjiro-hero-stage {
@@ -2885,7 +3055,7 @@ html[data-character="sage"] .title-accent {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #050c09;
+  background: #2A2623;
 }
 
 .tanjiro-hero-stage[hidden] {
@@ -2919,9 +3089,9 @@ html[data-character="sage"] .tanjiro-hero-stage {
   left: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(5, 12, 9, 0.86);
-  border: 1px solid rgba(239, 68, 68, 0.62);
-  color: #fde68a;
+  background: rgba(57, 35, 40, 0.9);
+  border: 1px solid #57A380;
+  color: #F7DDC4;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
