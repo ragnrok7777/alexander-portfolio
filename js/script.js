@@ -507,6 +507,8 @@
   }
 
   function initTypewriter() {
+    const charModal = document.getElementById("character-modal");
+    if (charModal && charModal.classList.contains("is-entrance")) return;
     runTypewriter();
   }
 
@@ -1298,15 +1300,17 @@
 
     function openCharacterModal() {
       if (!modal) return;
+      modal.classList.remove("is-entrance");
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
       playAnimeChime();
       document.body.style.overflow = "hidden";
     }
 
-    function closeCharacterModal() {
+    function closeCharacterModal(force = false) {
       if (!modal) return;
-      modal.classList.remove("is-open");
+      if (modal.classList.contains("is-entrance") && !force) return;
+      modal.classList.remove("is-open", "is-entrance");
       modal.setAttribute("aria-hidden", "true");
       playAnimeClick();
       document.body.style.overflow = "";
@@ -1316,12 +1320,12 @@
       btn.addEventListener("click", openCharacterModal);
     });
 
-    if (closeBtn) closeBtn.addEventListener("click", closeCharacterModal);
+    if (closeBtn) closeBtn.addEventListener("click", () => closeCharacterModal());
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         applyCharacter("studio", { animate: true, silent: false });
-        setTimeout(closeCharacterModal, 220);
+        setTimeout(() => closeCharacterModal(true), 180);
       });
     }
 
@@ -1345,17 +1349,15 @@
         const rect = card.getBoundingClientRect();
         createClickSparkles(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + rect.height / 2);
         applyCharacter(choice, { animate: true, silent: false });
-        setTimeout(closeCharacterModal, 220);
+        setTimeout(() => closeCharacterModal(true), 180);
       });
     });
 
-    // Apply persisted persona quietly before initTypewriter runs
-    let savedChar = "studio";
-    try {
-      const stored = localStorage.getItem("anime-character");
-      if (stored && CHARACTERS[stored]) savedChar = stored;
-    } catch (e) {}
-    applyCharacter(savedChar, { animate: false, silent: true });
+    // Always greet visitors on initial page load with the Select Your Character screen
+    applyCharacter("studio", { animate: false, silent: true });
+    if (modal && modal.classList.contains("is-entrance")) {
+      document.body.style.overflow = "hidden";
+    }
   }
 
   /* ------------------------------------------------------------------------

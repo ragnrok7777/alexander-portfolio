@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v23" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v24" />
   <script>
     (function () {
       try {
@@ -719,7 +719,7 @@
   <!-- =====================================================================
        CHOOSE YOUR CHARACTER MODAL
        ===================================================================== -->
-  <div class="anime-modal-backdrop" id="character-modal" aria-hidden="true" role="dialog" aria-labelledby="character-modal-heading">
+  <div class="anime-modal-backdrop is-open is-entrance" id="character-modal" aria-hidden="false" role="dialog" aria-modal="true" aria-labelledby="character-modal-heading">
     <div class="anime-panel anime-modal-card character-modal-card">
       <div class="panel-mini-head">
         <span class="mini-head-title" id="character-modal-title">⚔ CHARACTER SELECT // PERSONA</span>
@@ -728,7 +728,7 @@
       <div class="modal-body-pad">
         <h2 class="character-modal-heading" id="character-modal-heading">Select Your Character</h2>
         <p class="character-intro-text">
-          Choose which persona of Alexander leads this portfolio. Switching character transforms the anime aura, Torii scene tint, seal emblem, and opening quote.
+          Choose your character to enter the portfolio. Your selection transforms the entire interface, color theme, artwork, and profile to match that character.
         </p>
 
         <div class="character-grid" id="character-grid">
@@ -772,7 +772,7 @@
         <div class="dossier-actions">
           <button type="button" class="anime-btn anime-btn-ghost" id="character-reset-btn">
             <span class="btn-bg"></span>
-            <span class="btn-label">↺ Reset Default Theme</span>
+            <span class="btn-label">Continue with Default Theme</span>
           </button>
         </div>
       </div>
@@ -803,6 +803,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v23"></script>
+  <script src="js/script.js?v=anime-v24"></script>
 </body>
 </html>

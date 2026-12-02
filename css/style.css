@@ -1927,6 +1927,20 @@ html[data-theme="light"] .anime-frame-card:hover {
   opacity: 1 !important;
 }
 
+#character-modal.is-entrance {
+  z-index: 1200;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 107, 26, 0.2), transparent 44%),
+    radial-gradient(circle at 82% 24%, rgba(6, 182, 212, 0.16), transparent 44%),
+    radial-gradient(circle at 52% 84%, rgba(16, 185, 129, 0.18), transparent 48%),
+    rgba(7, 9, 17, 0.98);
+  backdrop-filter: blur(22px);
+}
+
+#character-modal.is-entrance .modal-close-btn {
+  display: none;
+}
+
 .character-modal-heading {
   font-family: var(--font-cursive);
   font-size: clamp(1.65rem, 3.6vw, 2.25rem);
