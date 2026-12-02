@@ -2179,74 +2179,249 @@ html[data-theme="light"] .radio-embed-wrap:hover .spotify-iframe {
 }
 
 /* --------------------------------------------------------------------------
-   16. Full Naruto Interface Mode & Rasengan Jutsu Animation
+   16. Full Naruto Interface Mode (Official Slate / Orange / Gold / Cream / Royal Blue)
+   Palette: #363641, #F66C2D, #E7E419, #F0EBDF, #4691CC, #082C8C
    -------------------------------------------------------------------------- */
 html[data-character="naruto"] {
-  --bg: #1e0b04;
-  --bg-elevated: #2e1207;
-  --surface: rgba(46, 17, 6, 0.86);
-  --surface-solid: #2b1106;
-  --surface-hover: #3d180a;
-  --glass: rgba(26, 9, 3, 0.9);
+  --bg: #262630;
+  --bg-elevated: #363641;
+  --surface: rgba(54, 54, 65, 0.88);
+  --surface-solid: #363641;
+  --surface-hover: #42424f;
+  --glass: rgba(38, 38, 48, 0.92);
 
-  --accent: #ff6b1a;
-  --accent-soft: rgba(255, 107, 26, 0.22);
-  --accent-2: #38bdf8;
-  --accent-2-soft: rgba(56, 189, 248, 0.2);
-  --gold: #fbbf24;
-  --border: rgba(255, 140, 66, 0.28);
-  --border-strong: rgba(255, 107, 26, 0.65);
+  --accent: #F66C2D;
+  --accent-soft: rgba(246, 108, 45, 0.22);
+  --accent-2: #4691CC;
+  --accent-2-soft: rgba(70, 145, 204, 0.22);
+  --gold: #E7E419;
+  --emerald: #4691CC;
+
+  --text: #F0EBDF;
+  --text-muted: rgba(240, 235, 223, 0.8);
+  --text-dim: rgba(240, 235, 223, 0.58);
+  --border: rgba(240, 235, 223, 0.16);
+  --border-strong: rgba(246, 108, 45, 0.68);
 }
 
 html[data-character="naruto"] body {
   background-image:
-    radial-gradient(ellipse 75% 55% at 12% 10%, rgba(255, 107, 26, 0.28), transparent 72%),
-    radial-gradient(ellipse 62% 48% at 88% 20%, rgba(56, 189, 248, 0.2), transparent 70%);
+    radial-gradient(ellipse 75% 55% at 12% 10%, rgba(246, 108, 45, 0.24), transparent 72%),
+    radial-gradient(ellipse 65% 50% at 88% 18%, rgba(70, 145, 204, 0.2), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 90%, rgba(8, 44, 140, 0.26), transparent 74%);
 }
 
 html[data-character="naruto"] .anime-header {
-  border-bottom: 1.5px solid rgba(255, 107, 26, 0.65);
-  box-shadow: 0 6px 28px rgba(255, 107, 26, 0.2);
+  background: rgba(38, 38, 48, 0.88);
+  border-bottom: 1.5px solid rgba(246, 108, 45, 0.62);
+  box-shadow: 0 8px 30px rgba(8, 44, 140, 0.28);
 }
 
 html[data-theme="light"][data-character="naruto"] {
-  --bg: #fff2e2;
-  --bg-elevated: #ffe0bd;
-  --surface: rgba(255, 255, 255, 0.92);
-  --surface-solid: #ffffff;
-  --surface-hover: #ffedd5;
-  --glass: rgba(255, 242, 226, 0.94);
+  --bg: #F0EBDF;
+  --bg-elevated: #e5dfd0;
+  --surface: rgba(255, 252, 246, 0.9);
+  --surface-solid: #fffcf6;
+  --surface-hover: #f7f1e3;
+  --glass: rgba(240, 235, 223, 0.94);
 
-  --accent: #ea580c;
-  --accent-soft: rgba(234, 88, 12, 0.14);
-  --accent-2: #0284c7;
-  --accent-2-soft: rgba(2, 132, 199, 0.14);
-  --border: rgba(234, 88, 12, 0.24);
-  --border-strong: rgba(234, 88, 12, 0.55);
+  --accent: #F66C2D;
+  --accent-soft: rgba(246, 108, 45, 0.16);
+  --accent-2: #082C8C;
+  --accent-2-soft: rgba(8, 44, 140, 0.12);
+  --gold: #b59400;
+  --emerald: #4691CC;
+
+  --text: #363641;
+  --text-muted: #4b4b59;
+  --text-dim: #646476;
+  --border: rgba(54, 54, 65, 0.18);
+  --border-strong: rgba(246, 108, 45, 0.6);
 }
 
 html[data-theme="light"][data-character="naruto"] body {
   background-image:
-    radial-gradient(ellipse 72% 52% at 14% 10%, rgba(234, 88, 12, 0.16), transparent 70%),
-    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(2, 132, 199, 0.12), transparent 70%);
+    radial-gradient(ellipse 72% 52% at 14% 10%, rgba(246, 108, 45, 0.15), transparent 70%),
+    radial-gradient(ellipse 56% 45% at 86% 22%, rgba(70, 145, 204, 0.14), transparent 70%);
+}
+
+html[data-theme="light"][data-character="naruto"] .anime-header {
+  background: rgba(240, 235, 223, 0.92);
+  border-bottom: 1.5px solid rgba(246, 108, 45, 0.48);
+  box-shadow: 0 6px 24px rgba(54, 54, 65, 0.08);
 }
 
 html[data-character="naruto"] .brand-seal {
-  background: linear-gradient(135deg, #ff6b1a, #fbbf24);
-  box-shadow: 0 0 20px rgba(255, 107, 26, 0.55);
+  background: linear-gradient(135deg, #F66C2D, #E7E419);
+  color: #363641;
+  box-shadow: 0 0 22px rgba(246, 108, 45, 0.5);
+}
+
+html[data-character="naruto"] .brand-name,
+html[data-character="naruto"] .section-title,
+html[data-character="naruto"] .work-title,
+html[data-character="naruto"] .pillar-title,
+html[data-character="naruto"] .timeline-title {
+  color: var(--text);
+}
+
+html[data-character="naruto"] .brand-sub,
+html[data-character="naruto"] .ep-jp,
+html[data-character="naruto"] .mini-head-title {
+  color: #4691CC;
+}
+
+html[data-theme="light"][data-character="naruto"] .brand-sub,
+html[data-theme="light"][data-character="naruto"] .ep-jp,
+html[data-theme="light"][data-character="naruto"] .mini-head-title {
+  color: #082C8C;
+}
+
+html[data-character="naruto"] .section-tag {
+  color: #F66C2D;
+}
+
+html[data-character="naruto"] .ep-pill {
+  background: linear-gradient(135deg, #F66C2D, #082C8C);
+  color: #F0EBDF;
+  border: 1px solid rgba(231, 228, 25, 0.45);
+}
+
+html[data-character="naruto"] .nav-link:hover,
+html[data-character="naruto"] .nav-link.is-active {
+  color: #F0EBDF;
+}
+
+html[data-theme="light"][data-character="naruto"] .nav-link:hover,
+html[data-theme="light"][data-character="naruto"] .nav-link.is-active {
+  color: #363641;
+}
+
+html[data-character="naruto"] .nav-slider {
+  background: rgba(246, 108, 45, 0.22);
+  border-color: rgba(246, 108, 45, 0.65);
+  box-shadow: 0 0 18px rgba(8, 44, 140, 0.3);
+}
+
+html[data-character="naruto"] .anime-btn-primary {
+  background: linear-gradient(135deg, #F66C2D, #d95218);
+  border-color: rgba(231, 228, 25, 0.65);
+  color: #F0EBDF;
+  box-shadow: 0 10px 26px rgba(246, 108, 45, 0.34);
+}
+
+html[data-character="naruto"] .anime-btn-primary .btn-bg {
+  background: linear-gradient(135deg, #082C8C, #4691CC);
+}
+
+html[data-character="naruto"] .anime-btn-primary:hover {
+  border-color: #4691CC;
+  color: #F0EBDF;
+}
+
+html[data-character="naruto"] .anime-btn-ghost {
+  background: rgba(54, 54, 65, 0.72);
+  border-color: rgba(70, 145, 204, 0.45);
+  color: #F0EBDF;
+}
+
+html[data-character="naruto"] .anime-btn-ghost .btn-bg {
+  background: linear-gradient(135deg, rgba(246, 108, 45, 0.22), rgba(8, 44, 140, 0.38));
+}
+
+html[data-character="naruto"] .anime-btn-ghost:hover {
+  border-color: #F66C2D;
+  color: #E7E419;
+}
+
+html[data-theme="light"][data-character="naruto"] .anime-btn-ghost {
+  background: rgba(240, 235, 223, 0.85);
+  border-color: rgba(8, 44, 140, 0.35);
+  color: #363641;
+}
+
+html[data-theme="light"][data-character="naruto"] .anime-btn-ghost:hover {
+  border-color: #F66C2D;
+  color: #082C8C;
+}
+
+html[data-character="naruto"] .vn-quote-strip {
+  background: rgba(54, 54, 65, 0.9);
+  border-color: rgba(240, 235, 223, 0.16);
+  border-left: 4px solid #F66C2D;
+  box-shadow: -8px 0 24px rgba(8, 44, 140, 0.35);
+}
+
+html[data-theme="light"][data-character="naruto"] .vn-quote-strip {
+  background: rgba(255, 252, 246, 0.92);
+  border-color: rgba(54, 54, 65, 0.16);
+  border-left: 4px solid #F66C2D;
+  box-shadow: -6px 0 20px rgba(8, 44, 140, 0.1);
+}
+
+html[data-character="naruto"] .vn-speaker {
+  color: #E7E419;
+}
+
+html[data-theme="light"][data-character="naruto"] .vn-speaker {
+  color: #082C8C;
+}
+
+html[data-character="naruto"] .anime-panel:not(.anime-modal-card) {
+  border-color: rgba(70, 145, 204, 0.28);
+  box-shadow: 0 18px 42px rgba(8, 44, 140, 0.24), inset 0 1px 0 rgba(240, 235, 223, 0.1);
+}
+
+html[data-character="naruto"] .anime-panel:not(.anime-modal-card):hover {
+  border-color: #F66C2D;
+  box-shadow: 0 22px 50px rgba(8, 44, 140, 0.36), 0 0 24px rgba(246, 108, 45, 0.22);
+}
+
+html[data-character="naruto"] .tag-chip {
+  background: rgba(8, 44, 140, 0.28);
+  border-color: rgba(70, 145, 204, 0.35);
+  color: #F0EBDF;
+}
+
+html[data-character="naruto"] .tag-chip:hover {
+  border-color: #F66C2D;
+  color: #E7E419;
+}
+
+html[data-theme="light"][data-character="naruto"] .tag-chip {
+  background: rgba(8, 44, 140, 0.08);
+  border-color: rgba(8, 44, 140, 0.25);
+  color: #363641;
+}
+
+html[data-theme="light"][data-character="naruto"] .tag-chip:hover {
+  border-color: #F66C2D;
+  color: #F66C2D;
 }
 
 html[data-character="naruto"] .anime-frame-card {
-  border-color: rgba(255, 107, 26, 0.45);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), 0 0 32px rgba(255, 107, 26, 0.2);
+  border-color: rgba(246, 108, 45, 0.55);
+  box-shadow: 0 24px 64px rgba(8, 44, 140, 0.42), 0 0 30px rgba(246, 108, 45, 0.2);
 }
 
 html[data-character="naruto"] .title-accent {
-  background: linear-gradient(90deg, #ff6b1a, #fbbf24, #38bdf8, #ff6b1a);
+  background: linear-gradient(90deg, #F66C2D, #E7E419, #4691CC, #F66C2D);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+html[data-character="naruto"] .footer-jp {
+  color: #E7E419;
+}
+
+html[data-theme="light"][data-character="naruto"] .footer-jp {
+  color: #082C8C;
+}
+
+html[data-character="naruto"] .footer-links a:hover {
+  color: #F66C2D;
 }
 
 .naruto-hero-stage {
@@ -2254,7 +2429,7 @@ html[data-character="naruto"] .title-accent {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #0f0704;
+  background: #363641;
 }
 
 .naruto-hero-stage[hidden] {
@@ -2288,9 +2463,9 @@ html[data-character="naruto"] .naruto-hero-stage {
   left: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(15, 7, 4, 0.84);
-  border: 1px solid rgba(255, 107, 26, 0.6);
-  color: #fbbf24;
+  background: rgba(8, 44, 140, 0.88);
+  border: 1px solid #F66C2D;
+  color: #E7E419;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;

@@ -672,13 +672,13 @@
       const charId = document.documentElement.getAttribute("data-character") || "studio";
       let darkRgb = {
         studio: "255, 117, 143",
-        naruto: idx % 4 === 0 ? "56, 189, 248" : "255, 128, 36",
+        naruto: idx % 4 === 0 ? "70, 145, 204" : idx % 3 === 0 ? "231, 228, 25" : "246, 108, 45",
         phantom: idx % 4 === 0 ? "239, 68, 68" : "248, 250, 252",
         sage: idx % 3 === 0 ? "45, 212, 191" : idx % 2 === 0 ? "239, 68, 68" : "245, 158, 11"
       }[charId] || "255, 117, 143";
       let lightRgb = {
         studio: "225, 29, 72",
-        naruto: idx % 4 === 0 ? "2, 132, 199" : "234, 88, 12",
+        naruto: idx % 3 === 0 ? "8, 44, 140" : "246, 108, 45",
         phantom: idx % 4 === 0 ? "220, 38, 38" : "147, 51, 234",
         sage: idx % 3 === 0 ? "5, 150, 105" : "220, 38, 38"
       }[charId] || "225, 29, 72";
