@@ -1113,7 +1113,6 @@
   function initCharacterSelector() {
     const modal = document.getElementById("character-modal");
     const closeBtn = document.getElementById("character-modal-close");
-    const resetBtn = document.getElementById("character-reset-btn");
     const hudBtn = document.getElementById("hud-character-btn");
     const narutoStage = document.getElementById("naruto-hero-stage");
     const luffyStage = document.getElementById("luffy-hero-stage");
@@ -1294,7 +1293,7 @@
 
       if (!silent) {
         playAnimeSuccess();
-        showToast(key === "studio" ? "THEME // DEFAULT ANIME STUDIO" : `CHARACTER // ${cfg.name.toUpperCase()}`);
+        showToast(`CHARACTER // ${cfg.name.toUpperCase()}`);
       }
     }
 
@@ -1321,13 +1320,6 @@
     });
 
     if (closeBtn) closeBtn.addEventListener("click", () => closeCharacterModal());
-
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        applyCharacter("studio", { animate: true, silent: false });
-        setTimeout(() => closeCharacterModal(true), 180);
-      });
-    }
 
     if (modal) {
       modal.addEventListener("click", (e) => {
