@@ -1080,7 +1080,7 @@ html[data-theme="light"] .anime-frame-card:hover {
 }
 
 .radio-embed-wrap {
-  height: 80px;
+  height: 75px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -1092,8 +1092,8 @@ html[data-theme="light"] .anime-frame-card:hover {
 .spotify-iframe {
   display: block;
   width: calc(100% + 6px);
-  height: 86px;
-  margin: -3px;
+  height: 80px;
+  margin: -3px 0 0 -3px;
   border: 0;
   background: #1f1f1f;
   color-scheme: dark;
