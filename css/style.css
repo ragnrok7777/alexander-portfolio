@@ -2015,11 +2015,6 @@ html[data-theme="light"] .radio-embed-wrap:hover .spotify-iframe {
   visibility: visible;
 }
 
-.character-intro-text {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-}
-
 .character-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -3191,7 +3186,6 @@ input, textarea, select, button,
 .vn-text,
 .work-summary,
 .about-lead,
-.character-intro-text,
 .anime-input {
   font-size: 1.12rem;
   line-height: 1.45;
