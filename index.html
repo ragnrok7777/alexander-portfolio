@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=anime-v20" />
+  <link rel="stylesheet" href="css/style.css?v=anime-v22" />
   <script>
     (function () {
       try {
@@ -201,6 +201,7 @@
               <div class="tanjiro-hero-stage" id="tanjiro-hero-stage" hidden>
                 <img src="assets/images/tanjiro.jpg" alt="Tanjiro Kamado Hinokami Kagura" class="tanjiro-hero-img" />
                 <div class="tanjiro-breath-ring" aria-hidden="true"></div>
+                <div class="tanjiro-water-ring" aria-hidden="true"></div>
                 <div class="tanjiro-stage-badge">ヒノカミ神楽 // SUN BREATHING</div>
               </div>
               <svg viewBox="0 0 360 220" class="anime-hero-svg" id="default-hero-svg" aria-hidden="true">
@@ -838,13 +839,14 @@
     </div>
   </div>
 
-  <!-- Fullscreen Tanjiro Hinokami Kagura Solar Slash Stage -->
+  <!-- Fullscreen Tanjiro Demon Slayer Katana Slash Stage -->
   <div class="tanjiro-stage" id="tanjiro-stage" aria-hidden="true">
+    <div class="tanjiro-impact-flash"></div>
     <canvas id="tanjiro-canvas" class="rasengan-canvas"></canvas>
     <div class="rasengan-core-wrap">
-      <div class="rasengan-shockwave"></div>
-      <div class="tanjiro-sun-ring"></div>
-      <div class="tanjiro-flame-orb"></div>
+      <div class="tanjiro-slash tanjiro-slash-a"></div>
+      <div class="tanjiro-slash tanjiro-slash-b"></div>
+      <div class="tanjiro-slash tanjiro-slash-c"></div>
       <div class="rasengan-caption">
         <span class="rasengan-jp">ヒノカミ神楽 // 円舞</span>
         <span class="rasengan-en">HINOKAMI KAGURA!</span>
@@ -876,6 +878,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=anime-v20"></script>
+  <script src="js/script.js?v=anime-v22"></script>
 </body>
 </html>

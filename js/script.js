@@ -215,7 +215,7 @@
     } catch (e) {}
   }
 
-  // Tanjiro Nichirin Katana Draw + Water-to-Hinokami Solar Flame Slash SFX
+  // Tanjiro Nichirin Katana Draw + 3-Hit Water-to-Hinokami Katana Slash SFX
   function playTanjiroHinokamiSFX() {
     if (!sfxEnabled) return;
     try {
@@ -223,64 +223,63 @@
       if (!audioCtx || !masterGain) return;
       const now = audioCtx.currentTime;
 
-      // 1. Metallic Nichirin katana draw shimmer (0.00s - 0.55s)
-      const bladeOsc = audioCtx.createOscillator();
-      const bladeGain = audioCtx.createGain();
-      bladeOsc.type = "triangle";
-      bladeOsc.frequency.setValueAtTime(1650, now);
-      bladeOsc.frequency.exponentialRampToValueAtTime(2480, now + 0.35);
-      bladeGain.gain.setValueAtTime(0.01, now);
-      bladeGain.gain.linearRampToValueAtTime(0.11, now + 0.08);
-      bladeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-      bladeOsc.connect(bladeGain);
-      bladeGain.connect(masterGain);
-      bladeOsc.start(now);
-      bladeOsc.stop(now + 0.68);
+      // Helper: Filtered katana air-cut whoosh for a single slash
+      function playSwordWhoosh(startOffset, peakGain, startHz, peakHz, duration) {
+        const len = Math.floor(audioCtx.sampleRate * duration);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          ch[i] = Math.random() * 2 - 1;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
 
-      // 2. Total Concentration inhale & roaring solar flame whoosh (filtered noise)
-      const bufferSize = Math.floor(audioCtx.sampleRate * 1.45);
-      const noiseBuf = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = noiseBuf.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = Math.random() * 2 - 1;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.value = 3.2;
+        filter.frequency.setValueAtTime(startHz, now + startOffset);
+        filter.frequency.exponentialRampToValueAtTime(peakHz, now + startOffset + duration * 0.42);
+        filter.frequency.exponentialRampToValueAtTime(startHz * 0.65, now + startOffset + duration);
+
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.001, now + startOffset);
+        g.gain.linearRampToValueAtTime(peakGain, now + startOffset + 0.045);
+        g.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(masterGain);
+        src.start(now + startOffset);
+        src.stop(now + startOffset + duration + 0.02);
       }
-      const noiseSrc = audioCtx.createBufferSource();
-      noiseSrc.buffer = noiseBuf;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.Q.value = 2.4;
-      filter.frequency.setValueAtTime(360, now);
-      filter.frequency.exponentialRampToValueAtTime(1850, now + 0.88);
-      filter.frequency.exponentialRampToValueAtTime(280, now + 1.4);
 
-      const noiseGain = audioCtx.createGain();
-      noiseGain.gain.setValueAtTime(0.01, now);
-      noiseGain.gain.linearRampToValueAtTime(0.24, now + 0.85);
-      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.42);
+      // 1. Metallic Nichirin blade draw (0.00s) + sheath finish ring (1.46s)
+      playAnimeTone(1960, 0.22, 0.07, "triangle", 0.0);
+      playAnimeTone(2640, 0.3, 0.06, "sine", 0.03);
+      playAnimeTone(3135, 0.28, 0.07, "sine", 1.46);
 
-      noiseSrc.connect(filter);
-      filter.connect(noiseGain);
-      noiseGain.connect(masterGain);
-      noiseSrc.start(now);
-      noiseSrc.stop(now + 1.44);
+      // 2. Three staggered Demon Slayer slash whooshes (Water -> Flame -> Finisher)
+      playSwordWhoosh(0.06, 0.2, 520, 2300, 0.34);
+      playSwordWhoosh(0.42, 0.24, 460, 2750, 0.38);
+      playSwordWhoosh(0.84, 0.32, 320, 3200, 0.56);
 
-      // 3. Sharp Sun-Flame slash strike at 0.90s + Japanese Yo-scale chord
+      // 3. Finisher impact punch at 0.86s + Yo-scale Kagura chord
       const strikeOsc = audioCtx.createOscillator();
       const strikeGain = audioCtx.createGain();
       strikeOsc.type = "sine";
-      strikeOsc.frequency.setValueAtTime(165, now + 0.9);
-      strikeOsc.frequency.exponentialRampToValueAtTime(44, now + 1.45);
-      strikeGain.gain.setValueAtTime(0.001, now + 0.9);
-      strikeGain.gain.linearRampToValueAtTime(0.36, now + 0.92);
-      strikeGain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+      strikeOsc.frequency.setValueAtTime(175, now + 0.86);
+      strikeOsc.frequency.exponentialRampToValueAtTime(42, now + 1.42);
+      strikeGain.gain.setValueAtTime(0.001, now + 0.86);
+      strikeGain.gain.linearRampToValueAtTime(0.36, now + 0.88);
+      strikeGain.gain.exponentialRampToValueAtTime(0.001, now + 1.46);
       strikeOsc.connect(strikeGain);
       strikeGain.connect(masterGain);
-      strikeOsc.start(now + 0.9);
-      strikeOsc.stop(now + 1.52);
+      strikeOsc.start(now + 0.86);
+      strikeOsc.stop(now + 1.48);
 
       const kaguraChord = [587.33, 659.25, 880.0, 1174.66]; // D5 E5 A5 D6
       kaguraChord.forEach((f, idx) => {
-        playAnimeTone(f, 0.4, 0.09, "sine", 0.9 + idx * 0.04);
+        playAnimeTone(f, 0.38, 0.085, "sine", 0.86 + idx * 0.035);
       });
     } catch (e) {}
   }
@@ -1608,14 +1607,113 @@
     let timeoutId = null;
     let isRunning = false;
 
+    function quadPoint(p0, p1, p2, t) {
+      const mt = 1 - t;
+      return {
+        x: mt * mt * p0.x + 2 * mt * t * p1.x + t * t * p2.x,
+        y: mt * mt * p0.y + 2 * mt * t * p1.y + t * t * p2.y
+      };
+    }
+
+    function quadNormal(p0, p1, p2, t) {
+      const dx = 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
+      const dy = 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
+      const len = Math.hypot(dx, dy) || 1;
+      return { x: -dy / len, y: dx / len };
+    }
+
+    function drawCrescentSlash(p0, p1, p2, localTime, duration, maxWidth, outerColor, midColor, styleType) {
+      if (localTime < 0 || localTime > duration) return;
+      const p = localTime / duration;
+      const headT = Math.min(1, p * 2.35);
+      const tailT = Math.max(0, (p - 0.16) * 1.18);
+      if (headT <= tailT) return;
+
+      const fade = p < 0.55 ? 1 : Math.max(0, 1 - (p - 0.55) / 0.45);
+      const steps = 28;
+      const upper = [];
+      const lower = [];
+
+      for (let i = 0; i <= steps; i++) {
+        const t = tailT + (headT - tailT) * (i / steps);
+        const pt = quadPoint(p0, p1, p2, t);
+        const n = quadNormal(p0, p1, p2, t);
+        const env = Math.sin((i / steps) * Math.PI);
+        const waveMod = styleType === "water"
+          ? 1 + 0.18 * Math.sin(t * 22 - p * 8)
+          : 1 + 0.24 * Math.sin(t * 28 - p * 12);
+        const halfW = maxWidth * Math.pow(env, 0.72) * waveMod * (0.4 + 0.6 * fade);
+        upper.push({ x: pt.x + n.x * halfW, y: pt.y + n.y * halfW });
+        lower.push({ x: pt.x - n.x * halfW * 0.48, y: pt.y - n.y * halfW * 0.48 });
+      }
+
+      ctx.save();
+      ctx.globalAlpha = fade;
+
+      // Outer ink-ribbon blade arc (Water wave or Hinokami flame)
+      ctx.beginPath();
+      ctx.moveTo(upper[0].x, upper[0].y);
+      for (let i = 1; i < upper.length; i++) ctx.lineTo(upper[i].x, upper[i].y);
+      for (let i = lower.length - 1; i >= 0; i--) ctx.lineTo(lower[i].x, lower[i].y);
+      ctx.closePath();
+      ctx.fillStyle = outerColor;
+      ctx.shadowColor = midColor;
+      ctx.shadowBlur = 28;
+      ctx.fill();
+
+      // Inner razor white-hot blade spine
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const t = tailT + (headT - tailT) * (i / steps);
+        const pt = quadPoint(p0, p1, p2, t);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = Math.max(2, maxWidth * 0.18 * fade);
+      ctx.lineCap = "round";
+      ctx.shadowColor = midColor;
+      ctx.shadowBlur = 16;
+      ctx.stroke();
+
+      // Ukiyo-e water curls or Hinokami flame licks along the slash trail
+      for (let k = 1; k <= 5; k++) {
+        const ct = tailT + (headT - tailT) * (k / 6);
+        const pt = quadPoint(p0, p1, p2, ct);
+        const n = quadNormal(p0, p1, p2, ct);
+        const curlR = (10 + (k % 3) * 8) * fade;
+        ctx.beginPath();
+        if (styleType === "water") {
+          ctx.arc(pt.x + n.x * maxWidth * 0.55, pt.y + n.y * maxWidth * 0.55, curlR, 0.2, Math.PI * 1.45);
+          ctx.strokeStyle = "#99f6e4";
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        } else {
+          ctx.moveTo(pt.x + n.x * maxWidth * 0.3, pt.y + n.y * maxWidth * 0.3);
+          ctx.quadraticCurveTo(
+            pt.x + n.x * (maxWidth * 0.95 + curlR),
+            pt.y + n.y * (maxWidth * 0.95 + curlR) - curlR,
+            pt.x + n.x * (maxWidth * 0.65),
+            pt.y + n.y * (maxWidth * 0.65) - curlR * 1.6
+          );
+          ctx.strokeStyle = midColor;
+          ctx.lineWidth = 3 * fade;
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
     function launchHinokami() {
-      if (isRunning) return;
+      if (animId) cancelAnimationFrame(animId);
+      if (timeoutId) clearTimeout(timeoutId);
       isRunning = true;
 
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
+      const w = canvas.width;
+      const h = canvas.height;
 
       stage.classList.remove("is-active");
       void stage.offsetWidth;
@@ -1623,13 +1721,63 @@
 
       playTanjiroHinokamiSFX();
 
-      // Fiery solar embers + turquoise water droplets
-      const sparks = Array.from({ length: 72 }, (_, i) => ({
-        angle: (Math.PI * 2 * i) / 72 + Math.random() * 0.4,
-        radius: 140 + Math.random() * 240,
-        size: 2.2 + Math.random() * 4.5,
-        color: i % 5 === 0 ? "#2dd4bf" : i % 3 === 0 ? "#fef08a" : i % 2 === 0 ? "#f97316" : "#ef4444"
-      }));
+      // 3 Demon Slayer katana slash curves across the viewport
+      const slashes = [
+        {
+          startMs: 40,
+          durMs: 680,
+          width: Math.min(54, w * 0.048),
+          outer: "rgba(14, 165, 233, 0.88)",
+          mid: "#2dd4bf",
+          style: "water",
+          p0: { x: -w * 0.08, y: h * 0.16 },
+          p1: { x: w * 0.54, y: h * 0.22 },
+          p2: { x: w * 1.08, y: h * 0.84 }
+        },
+        {
+          startMs: 400,
+          durMs: 720,
+          width: Math.min(62, w * 0.055),
+          outer: "rgba(220, 38, 38, 0.9)",
+          mid: "#f97316",
+          style: "fire",
+          p0: { x: -w * 0.08, y: h * 0.86 },
+          p1: { x: w * 0.46, y: h * 0.24 },
+          p2: { x: w * 1.08, y: h * 0.18 }
+        },
+        {
+          startMs: 830,
+          durMs: 990,
+          width: Math.min(82, w * 0.072),
+          outer: "rgba(234, 88, 12, 0.94)",
+          mid: "#fef08a",
+          style: "fire",
+          p0: { x: w * 1.08, y: h * 0.72 },
+          p1: { x: w * 0.48, y: h * 0.76 },
+          p2: { x: -w * 0.08, y: h * 0.28 }
+        }
+      ];
+
+      // Embers & water droplets bound directly to each slash curve
+      const sparks = Array.from({ length: 110 }, (_, i) => {
+        const sIdx = i < 32 ? 0 : i < 66 ? 1 : 2;
+        const slash = slashes[sIdx];
+        const t = 0.08 + Math.random() * 0.84;
+        const origin = quadPoint(slash.p0, slash.p1, slash.p2, t);
+        const normal = quadNormal(slash.p0, slash.p1, slash.p2, t);
+        const side = i % 2 === 0 ? 1 : -1;
+        return {
+          origin,
+          vx: normal.x * side * (90 + Math.random() * 240) + (Math.random() - 0.5) * 140,
+          vy: normal.y * side * (90 + Math.random() * 240) - Math.random() * 90,
+          spawnMs: slash.startMs + t * (slash.durMs * 0.45),
+          lifeMs: 420 + Math.random() * 480,
+          size: 2.2 + Math.random() * 4.4,
+          color: sIdx === 0
+            ? (i % 2 === 0 ? "#2dd4bf" : "#e0f2fe")
+            : (i % 3 === 0 ? "#fef08a" : i % 2 === 0 ? "#f97316" : "#ef4444")
+        };
+      });
 
       const startTime = performance.now();
       let shook = false;
@@ -1637,76 +1785,48 @@
       function frame(now) {
         const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / 1850);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0, 0, w, h);
 
-        // Sweeping Water Breathing arc -> Hinokami Kagura circular flame slashes
-        const slashPhase = Math.min(1, elapsed / 920);
-        if (elapsed < 1350) {
-          ctx.save();
-          // Outer Water-Breathing turquoise slash trail
-          ctx.strokeStyle = elapsed < 650 ? "rgba(45, 212, 191, 0.85)" : "rgba(249, 115, 22, 0.9)";
-          ctx.lineWidth = 8 * (1 - progress * 0.6);
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          const aStart = -Math.PI * 0.8 + slashPhase * 1.4;
-          const aEnd = aStart + Math.PI * 1.15;
-          ctx.arc(cx, cy, 170 + progress * 110, aStart, aEnd);
-          ctx.stroke();
+        slashes.forEach((s) => {
+          drawCrescentSlash(s.p0, s.p1, s.p2, elapsed - s.startMs, s.durMs, s.width, s.outer, s.mid, s.style);
+        });
 
-          // Inner blazing Hinokami crimson-gold blade arc
-          ctx.strokeStyle = "#fef08a";
-          ctx.shadowColor = "#ef4444";
-          ctx.shadowBlur = 18;
-          ctx.lineWidth = 5 * (1 - progress * 0.5);
-          ctx.beginPath();
-          const bStart = Math.PI * 0.2 - slashPhase * 1.8;
-          ctx.arc(cx, cy, 125 + progress * 90, bStart, bStart + Math.PI * 1.2);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        if (elapsed >= 900 && !shook && mainEl) {
+        if (elapsed >= 860 && !shook && mainEl) {
           shook = true;
           mainEl.classList.remove("rasengan-shake");
           void mainEl.offsetWidth;
           mainEl.classList.add("rasengan-shake");
         }
 
-        sparks.forEach((s) => {
+        sparks.forEach((sp) => {
+          const age = elapsed - sp.spawnMs;
+          if (age < 0 || age > sp.lifeMs) return;
+          const k = age / sp.lifeMs;
+          const px = sp.origin.x + sp.vx * k;
+          const py = sp.origin.y + sp.vy * k + 40 * k * k;
           ctx.save();
-          if (elapsed < 900) {
-            const t = elapsed / 900;
-            const px = cx + Math.cos(s.angle + t * 3.1) * (s.radius * (1 - t * 0.72));
-            const py = cy + Math.sin(s.angle + t * 3.1) * (s.radius * (1 - t * 0.72));
-            ctx.fillStyle = s.color;
-            ctx.globalAlpha = 0.35 + t * 0.65;
-            ctx.beginPath();
-            ctx.arc(px, py, s.size * 0.75, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            const bt = (elapsed - 900) / 950;
-            const px = cx + Math.cos(s.angle + 1.2) * (32 + bt * 580);
-            const py = cy + Math.sin(s.angle + 1.2) * (32 + bt * 580);
-            ctx.fillStyle = s.color;
-            ctx.globalAlpha = Math.max(0, 1 - bt * 1.15);
-            ctx.beginPath();
-            ctx.arc(px, py, s.size * (1.3 - bt * 0.55), 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.globalAlpha = Math.max(0, 1 - k);
+          ctx.strokeStyle = sp.color;
+          ctx.shadowColor = sp.color;
+          ctx.shadowBlur = 10;
+          ctx.lineWidth = sp.size * (1 - k * 0.45);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px - sp.vx * 0.04, py - sp.vy * 0.04);
+          ctx.stroke();
           ctx.restore();
         });
 
         if (progress < 1) {
           animId = requestAnimationFrame(frame);
         } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.clearRect(0, 0, w, h);
         }
       }
 
-      if (animId) cancelAnimationFrame(animId);
       animId = requestAnimationFrame(frame);
 
-      if (timeoutId) clearTimeout(timeoutId);
       timeoutId = setTimeout(() => {
         stage.classList.remove("is-active");
         if (mainEl) mainEl.classList.remove("rasengan-shake");

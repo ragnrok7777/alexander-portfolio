@@ -2861,12 +2861,29 @@ html[data-theme="light"][data-character="sage"] body {
 html[data-character="sage"] .brand-seal {
   background: linear-gradient(135deg, #10b981 0%, #10b981 48%, #ef4444 52%, #f59e0b 100%);
   color: #ffffff;
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.45), 0 0 12px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.55), 0 0 16px rgba(239, 68, 68, 0.5);
+}
+
+html[data-character="sage"] .anime-panel:not(.anime-modal-card) {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(16, 185, 129, 0.34);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(45, 212, 191, 0.2);
+}
+
+html[data-character="sage"] .anime-panel:not(.anime-modal-card):hover {
+  border-color: #ef4444;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42), 0 0 24px rgba(239, 68, 68, 0.24), 0 0 14px rgba(16, 185, 129, 0.22);
+}
+
+html[data-character="sage"] .vn-quote-strip {
+  border-left: 4px solid #ef4444;
+  box-shadow: -8px 0 24px rgba(239, 68, 68, 0.22);
 }
 
 html[data-character="sage"] .anime-frame-card {
-  border-color: rgba(16, 185, 129, 0.42);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.46), 0 0 32px rgba(239, 68, 68, 0.18);
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 36px rgba(239, 68, 68, 0.25), 0 0 18px rgba(16, 185, 129, 0.22);
 }
 
 html[data-character="sage"] .title-accent {
@@ -2965,18 +2982,34 @@ html[data-character="sage"] .tanjiro-hero-stage {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 204px;
-  height: 204px;
-  margin-left: -102px;
-  margin-top: -102px;
+  width: 214px;
+  height: 214px;
+  margin-left: -107px;
+  margin-top: -107px;
   border-radius: 50%;
   border: 2.5px solid transparent;
-  border-top-color: rgba(239, 68, 68, 0.72);
-  border-right-color: rgba(245, 158, 11, 0.65);
-  border-bottom-color: rgba(45, 212, 191, 0.65);
-  border-left-color: rgba(16, 185, 129, 0.72);
-  box-shadow: inset 0 0 28px rgba(239, 68, 68, 0.22), 0 0 26px rgba(16, 185, 129, 0.2);
-  animation: spinCW 8s linear infinite;
+  border-top-color: rgba(239, 68, 68, 0.78);
+  border-right-color: rgba(245, 158, 11, 0.72);
+  border-bottom-color: rgba(45, 212, 191, 0.72);
+  border-left-color: rgba(16, 185, 129, 0.78);
+  box-shadow: inset 0 0 28px rgba(239, 68, 68, 0.25), 0 0 28px rgba(16, 185, 129, 0.24);
+  animation: spinCW 7.5s linear infinite;
+  pointer-events: none;
+}
+
+.tanjiro-water-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 156px;
+  height: 156px;
+  margin-left: -78px;
+  margin-top: -78px;
+  border-radius: 50%;
+  border: 2px dashed rgba(45, 212, 191, 0.55);
+  border-top-color: #fef08a;
+  box-shadow: 0 0 22px rgba(45, 212, 191, 0.3);
+  animation: spinCCW 5.5s linear infinite;
   pointer-events: none;
 }
 
@@ -2995,19 +3028,19 @@ html[data-character="sage"] .tanjiro-hero-stage {
   letter-spacing: 0.08em;
 }
 
-/* Fullscreen Hinokami Kagura Solar Flame Slash Stage */
+/* Fullscreen Tanjiro Demon Slayer Katana Slash Stage */
 .tanjiro-stage {
   position: fixed;
   inset: 0;
   z-index: 2000;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at center, rgba(239, 68, 68, 0.22), rgba(5, 12, 9, 0.9) 70%);
-  backdrop-filter: blur(5px);
+  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.14) 0%, rgba(220, 38, 38, 0.18) 42%, rgba(4, 9, 7, 0.92) 78%);
+  backdrop-filter: blur(4px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.22s ease, visibility 0.22s ease;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
 }
 
 .tanjiro-stage.is-active {
@@ -3015,46 +3048,87 @@ html[data-character="sage"] .tanjiro-hero-stage {
   visibility: visible;
 }
 
-.tanjiro-flame-orb {
-  width: 124px;
-  height: 124px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 38%, #ffffff 0%, #fef08a 28%, #f97316 58%, #dc2626 86%, transparent 100%);
-  box-shadow:
-    0 0 36px #fef08a,
-    0 0 72px #f97316,
-    0 0 130px #dc2626;
-  transform: scale(0.14);
-  opacity: 0;
-}
-
-.tanjiro-stage.is-active .tanjiro-flame-orb {
-  animation: rasenganOrbBurst 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.tanjiro-sun-ring {
+.tanjiro-impact-flash {
   position: absolute;
-  width: 236px;
-  height: 236px;
-  border-radius: 50%;
-  border: 3px solid transparent;
-  border-top-color: #fef08a;
-  border-right-color: #ef4444;
-  border-bottom-color: #2dd4bf;
-  border-left-color: #10b981;
-  box-shadow: 0 0 28px rgba(239, 68, 68, 0.65), inset 0 0 24px rgba(245, 158, 11, 0.5);
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.92) 0%, rgba(254, 240, 138, 0.65) 28%, rgba(239, 68, 68, 0.35) 60%, transparent 90%);
   opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
 }
 
-.tanjiro-stage.is-active .tanjiro-sun-ring {
-  opacity: 1;
-  animation: spinCW 0.38s linear infinite, rasenganRingScale 1.85s ease-out forwards;
+.tanjiro-stage.is-active .tanjiro-impact-flash {
+  animation: tanjiroFlash 1.85s ease-out forwards;
 }
 
-.tanjiro-stage.is-active .rasengan-shockwave {
-  border-color: #fef08a;
-  box-shadow: 0 0 44px #ef4444, inset 0 0 32px #10b981;
-  animation: rasenganWave 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes tanjiroFlash {
+  0%, 44% { opacity: 0; }
+  46% { opacity: 0.72; }
+  54% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.tanjiro-slash {
+  position: absolute;
+  width: 155vw;
+  height: 10px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: polygon(0% 50%, 16% 12%, 50% 0%, 84% 12%, 100% 50%, 84% 88%, 50% 100%, 16% 88%);
+}
+
+.tanjiro-slash-a {
+  background: linear-gradient(90deg, transparent 0%, #0284c7 18%, #2dd4bf 40%, #ffffff 52%, #38bdf8 72%, transparent 100%);
+  box-shadow: 0 0 22px #2dd4bf, 0 0 44px #0ea5e9, 0 0 12px #ffffff;
+  transform: translate(-12%, -8%) rotate(-28deg) scaleX(0);
+}
+
+.tanjiro-slash-b {
+  height: 12px;
+  background: linear-gradient(90deg, transparent 0%, #dc2626 18%, #f97316 40%, #ffffff 52%, #facc15 72%, transparent 100%);
+  box-shadow: 0 0 26px #ef4444, 0 0 56px #f97316, 0 0 14px #fef08a;
+  transform: translate(8%, 6%) rotate(28deg) scaleX(0);
+}
+
+.tanjiro-slash-c {
+  height: 18px;
+  background: linear-gradient(90deg, transparent 0%, #b91c1c 12%, #f97316 34%, #ffffff 50%, #fef08a 66%, #dc2626 88%, transparent 100%);
+  box-shadow: 0 0 36px #fef08a, 0 0 76px #ef4444, 0 0 110px #f97316;
+  transform: rotate(-8deg) scaleX(0);
+}
+
+.tanjiro-stage.is-active .tanjiro-slash-a {
+  animation: tanjiroSlashCutA 0.72s cubic-bezier(0.12, 0.9, 0.24, 1) 0.06s forwards;
+}
+
+.tanjiro-stage.is-active .tanjiro-slash-b {
+  animation: tanjiroSlashCutB 0.76s cubic-bezier(0.12, 0.9, 0.24, 1) 0.42s forwards;
+}
+
+.tanjiro-stage.is-active .tanjiro-slash-c {
+  animation: tanjiroSlashCutC 1.02s cubic-bezier(0.12, 0.9, 0.24, 1) 0.84s forwards;
+}
+
+@keyframes tanjiroSlashCutA {
+  0% { transform: translate(-25%, -14%) rotate(-28deg) scaleX(0); opacity: 0; }
+  18% { transform: translate(0%, -4%) rotate(-28deg) scaleX(1.06); opacity: 1; }
+  60% { transform: translate(6%, 0%) rotate(-28deg) scaleX(1.12); opacity: 0.78; }
+  100% { transform: translate(12%, 4%) rotate(-28deg) scaleX(1.2); opacity: 0; }
+}
+
+@keyframes tanjiroSlashCutB {
+  0% { transform: translate(24%, 14%) rotate(28deg) scaleX(0); opacity: 0; }
+  18% { transform: translate(0%, 4%) rotate(28deg) scaleX(1.06); opacity: 1; }
+  60% { transform: translate(-6%, 0%) rotate(28deg) scaleX(1.12); opacity: 0.78; }
+  100% { transform: translate(-12%, -4%) rotate(28deg) scaleX(1.2); opacity: 0; }
+}
+
+@keyframes tanjiroSlashCutC {
+  0% { transform: rotate(-8deg) scaleX(0) scaleY(0.4); opacity: 0; }
+  16% { transform: rotate(-8deg) scaleX(1.08) scaleY(1.35); opacity: 1; }
+  58% { transform: rotate(-8deg) scaleX(1.15) scaleY(0.9); opacity: 0.88; }
+  100% { transform: rotate(-8deg) scaleX(1.22) scaleY(0.25); opacity: 0; }
 }
 
 .tanjiro-stage.is-active .rasengan-caption {
@@ -3078,8 +3152,11 @@ html[data-character="sage"] .tanjiro-hero-stage {
 
 @media (prefers-reduced-motion: reduce) {
   .tanjiro-breath-ring,
+  .tanjiro-water-ring,
   .tanjiro-mini-flame,
-  .anime-btn-tanjiro {
+  .anime-btn-tanjiro,
+  .tanjiro-slash,
+  .tanjiro-impact-flash {
     animation: none !important;
   }
 }
