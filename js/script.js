@@ -1113,7 +1113,6 @@
   function initCharacterSelector() {
     const modal = document.getElementById("character-modal");
     const closeBtn = document.getElementById("character-modal-close");
-    const hudBtn = document.getElementById("hud-character-btn");
     const narutoStage = document.getElementById("naruto-hero-stage");
     const luffyStage = document.getElementById("luffy-hero-stage");
     const tanjiroStage = document.getElementById("tanjiro-hero-stage");
@@ -1242,7 +1241,6 @@
       const roleEl = document.getElementById("hero-role-spec");
       const speakerEl = document.getElementById("vn-speaker");
       const typeEl = document.getElementById("typewriter-text");
-      const hudText = hudBtn?.querySelector(".btn-text");
       const sectionTagEls = document.querySelectorAll(".section-tag");
       const footerJpEl = document.querySelector(".footer-jp");
 
@@ -1262,7 +1260,6 @@
       if (statusEl) statusEl.textContent = cfg.status;
       if (roleEl) roleEl.textContent = cfg.role;
       if (speakerEl) speakerEl.textContent = cfg.speaker;
-      if (hudText) hudText.textContent = `${cfg.seal} Character`;
       if (footerJpEl) footerJpEl.textContent = cfg.footerJp;
 
       sectionTagEls.forEach((tagEl, idx) => {
